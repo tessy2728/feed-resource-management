@@ -5,6 +5,8 @@ import { showToaster } from '../../slices/toasterSlice';
 import { signIn } from '../../slices/userSlice';
 import { DefaultStore } from '../../core/model/store.model';
 import { SignInError } from '../../core/model/error.model';
+import { FormGroup, MainContainer, ImageContaner } from './LoginStyle';
+import avatar from './../../assets/Avatar.png';
 
 export const EMAIL_REGEX = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*])(?=.{8,})/;
@@ -61,18 +63,32 @@ const LoginComponent = () => {
     };
 
     return (
-        <form onSubmit={onSubmit}>
-            <input autoFocus type="email" placeholder="Enter email" name="email" value={email} onChange={onChange} />
-            <input
-                autoFocus
-                type="password"
-                placeholder="Enter password"
-                name="password"
-                value={password}
-                onChange={onChange}
-            />
-            <button type="submit">Sign in</button>
-        </form>
+        <MainContainer>
+            <FormGroup>
+                <form className="login-form" onSubmit={onSubmit}>
+                    <ImageContaner>
+                        <img src={avatar} alt="Avatar" className="avatar"></img>
+                    </ImageContaner>
+                    <input
+                        autoFocus
+                        type="email"
+                        placeholder="Enter email"
+                        name="email"
+                        value={email}
+                        onChange={onChange}
+                    />
+                    <input
+                        autoFocus
+                        type="password"
+                        placeholder="Enter password"
+                        name="password"
+                        value={password}
+                        onChange={onChange}
+                    />
+                    <button type="submit">Sign in</button>
+                </form>
+            </FormGroup>
+        </MainContainer>
     );
 };
 
