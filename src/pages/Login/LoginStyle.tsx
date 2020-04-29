@@ -1,4 +1,4 @@
-import React from 'react';
+// import React from 'react';
 import styled from 'styled-components';
 
 export const FormGroup = styled.div`
@@ -29,6 +29,11 @@ export const FormGroup = styled.div`
         width: 100%;
         margin-top: 10px;
         padding: 10px;
+        cursor: pointer;
+        &[disabled] {
+            cursor: auto;
+            background: #4367c494;
+        }
     }
     .imgContainer {
         text-align: center;

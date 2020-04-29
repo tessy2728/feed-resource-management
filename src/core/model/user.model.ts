@@ -3,15 +3,6 @@ export interface LoginPayload {
     password: string;
 }
 
-export interface SignupPayload {
-    firstName: string;
-    lastName: string;
-    email: string;
-    phone: string;
-    password: string;
-    cPassword: string;
-}
-
 export interface User {
     _id: string;
     firstName: string;
@@ -29,7 +20,6 @@ export interface User {
 export interface UserAuth {
     name: string;
     accessToken: string;
-    isSignedIn: boolean;
-    isSignedUp: boolean;
-    loading: boolean;
+    isSignedIn?: boolean;
+    loading?: boolean;
 }

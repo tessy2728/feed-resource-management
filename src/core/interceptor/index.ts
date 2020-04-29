@@ -1,15 +1,18 @@
-import BASE_URL from '../config/api';
+import config from '../config/urlConfig';
+import { getAccessToken } from '../utils/sessionHandler';
 
 const fetchAPI = (path, options) => {
+    const headers = getAccessToken() ? { Authorization: `Token ${getAccessToken()}` } : {};
     const requestOptions = {
         method: 'GET',
         headers: {
             'Content-type': 'application/json',
+            ...headers,
         },
         ...options,
     };
 
-    fetch(`${BASE_URL}${path}`, requestOptions)
+    return fetch(`${config.API_BASE}${path}`, requestOptions)
         .then(async (response) => {
             const data = await response.json();
 
@@ -24,6 +27,13 @@ const fetchAPI = (path, options) => {
         .catch((error) => {
             return Promise.reject(error);
         });
+};
+
+export const postRequestHandler = (body) => {
+    return {
+        method: 'POST',
+        body: JSON.stringify(body),
+    };
 };
 
 export default fetchAPI;

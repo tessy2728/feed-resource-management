@@ -1,19 +1,15 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 import { UserAuth } from '../core/model/user.model';
-
-import fetch from '../core/interceptor';
+import { getAccessToken, getUserName, setUserSession, removeUserSession } from '../core/utils/sessionHandler';
+import fetch, { postRequestHandler } from '../core/interceptor';
 import { showToaster } from './toasterSlice';
 
-// const savedName = localStorage.getItem('session.name');
-const savedName = "Reshma";
-// const savedToken = localStorage.getItem('session.token');
-const savedToken = '123456';
+const accessToken = getAccessToken();
 const initialState: UserAuth = {
-    name: savedName || '',
-    accessToken: savedToken || '',
-    isSignedIn: Boolean(savedToken),
-    isSignedUp: false,
+    name: getUserName() || '',
+    accessToken: accessToken || '',
+    isSignedIn: Boolean(accessToken),
     loading: false,
 };
 
@@ -23,31 +19,24 @@ const session = createSlice({
     reducers: {
         getSessionStart(state) {
             state.loading = true;
-            state.isSignedUp = false;
         },
         getLoginSuccess(state, action) {
             const { name, token } = action.payload;
             state.name = name;
             state.accessToken = token;
             state.isSignedIn = true;
-            localStorage.setItem('session.name', name);
-            localStorage.setItem('session.token', token);
+            setUserSession({ name, accessToken: token });
         },
         getLogoutSuccess(state) {
             state.name = '';
             state.accessToken = '';
             state.isSignedIn = false;
-            localStorage.removeItem('session.name');
-            localStorage.removeItem('session.token');
-        },
-        getSignupSuccess(state) {
-            state.loading = false;
-            state.isSignedUp = true;
+            removeUserSession();
         },
     },
 });
 
-export const { getSessionStart, getLoginSuccess, getLogoutSuccess, getSignupSuccess } = session.actions;
+export const { getSessionStart, getLoginSuccess, getLogoutSuccess } = session.actions;
 export default session.reducer;
 
 export const signIn = ({ username, password }) => async (dispatch) => {
@@ -55,13 +44,11 @@ export const signIn = ({ username, password }) => async (dispatch) => {
         dispatch(getSessionStart());
 
         const body = { username, password };
-        const response: any = await fetch('/users/login/', {
-            method: 'post',
-            body,
-        });
+        const options = postRequestHandler(body);
+        //Replace with API
+        const response = await fetch('/login/', options);
 
         dispatch(getLoginSuccess({ ...response }));
-        dispatch(showToaster({ message: `Welcome ${response.name}!` }));
     } catch (error) {
         dispatch(
             showToaster({
@@ -78,35 +65,8 @@ export const logout = () => async (dispatch, getState) => {
     try {
         const token = getState().session.token;
 
-        await fetch('/users/logout/', {
+        await fetch('/logout/', {
             headers: { Authorization: `Token ${token}` },
         });
-    } catch (error) {
-        // no op
-    }
-};
-
-export const signUp = ({ name, email, password }) => async (dispatch) => {
-    try {
-        dispatch(getSessionStart());
-
-        const body = {
-            name,
-            email,
-            password,
-        };
-        await fetch('/users/profile/', {
-            method: 'post',
-            body,
-        });
-
-        dispatch(getSignupSuccess());
-        dispatch(showToaster({ message: `Sign up successful!` }));
-    } catch (error) {
-        dispatch(
-            showToaster({
-                message: 'Unable to sign up. Please try again.',
-            }),
-        );
-    }
+    } catch (error) {}
 };
