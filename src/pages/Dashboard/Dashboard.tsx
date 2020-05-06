@@ -157,8 +157,8 @@ class Dashboard extends React.Component<{}, {}> {
                             </FormGroup>
                           </td>
                           <td className="text-left">
-                            Sign contract for "What are conference organizers afraid
-                            of?"
+                            Sign contract for &quot;What are conference organizers afraid
+                            of?&quot;
                           </td>
                           <td className="td-actions text-right">
                             <Button

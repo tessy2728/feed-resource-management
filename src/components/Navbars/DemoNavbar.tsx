@@ -58,7 +58,6 @@ class Header extends React.Component<{}, HeaderState> {
     var name;
     routes.map((p, key) => {
       let prop;
-      console.log(p                                                                     )
       prop = {...p};
       if (prop.collapse) {
         prop.views.map((prop, key) => {
