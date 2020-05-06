@@ -7,6 +7,10 @@ import App from './App';
 import store from './store';
 import * as serviceWorker from './serviceWorker';
 
+import "bootstrap/dist/css/bootstrap.css";
+import "./assets/scss/now-ui-dashboard.scss?v1.2.0";
+import "./assets/css/demo.css";
+
 ReactDOM.render(
     <React.StrictMode>
         <Provider store={store}>
