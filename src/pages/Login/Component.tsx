@@ -1,21 +1,26 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { useHistory } from "react-router-dom";
+import { useHistory, useLocation } from 'react-router-dom';
 
 import { signIn } from '../../slices/userSlice';
 import { DefaultStore } from '../../core/model/store.model';
-import { FormGroup, MainContainer, ImageContaner } from './LoginStyle';
-import avatar from './../../assets/Avatar.png';
+import qbLogo from '../../assets/img/qburst-logo.png';
+import classes from './LoginStyles.module.scss';
+import fetchAPI from '../../core/interceptor/index';
 
 const LoginComponent = () => {
     const dispatch = useDispatch();
     const history = useHistory();
+    const location = useLocation();
     const { isSignedIn } = useSelector((state: DefaultStore) => state.user);
 
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
 
     useEffect(() => {
+        if (location.search) {
+            const request = fetchAPI('sso/auth/verify/' + location.search, null);
+        }
         if (isSignedIn) {
             setPassword('');
             history.push('/home');
@@ -36,33 +41,28 @@ const LoginComponent = () => {
         dispatch(signIn({ username: email, password }));
     };
 
+    // http://api.feed.qburst.build/api/v1/sso/auth/login?service=feedCentralApp
+    const handleClick = () => {
+        window.location.href = 'http://api.feed.qburst.build/api/v1/sso/auth/login?service=feedCentralApp';
+    };
+
+    const btnClasses = [classes.loginBtngoogle, classes.loginBtn];
+
     return (
-        <MainContainer>
-            <FormGroup>
-                <form className="login-form" onSubmit={onSubmit}>
-                    <ImageContaner>
-                        <img src={avatar} alt="Avatar" className="avatar"></img>
-                    </ImageContaner>
-                    <input
-                        autoFocus
-                        type="email"
-                        placeholder="Enter email"
-                        name="email"
-                        value={email}
-                        onChange={onChange}
-                    />
-                    <input
-                        type="password"
-                        placeholder="Enter password"
-                        name="password"
-                        value={password}
-                        onChange={onChange}
-                    />
-                    <button type="submit" disabled={!email || !password}>Sign in</button>
-                </form>
-            </FormGroup>
-        </MainContainer>
+        <div className={classes.login}>
+            <div className={classes.loginContainer}>
+                <div className={classes.loginqblogo}>
+                    <img src={qbLogo} alt="Qburst Logo"></img>
+                </div>
+                <div className={classes.heading}>Feed Internal Portal</div>
+                <div style={{ paddingTop: '40px' }}>
+                    <button type="button" className={btnClasses.join(' ')} id="googleBtn" onClick={handleClick}>
+                        Login with Google
+                    </button>
+                </div>
+            </div>
+        </div>
     );
 };
 
-export default LoginComponent;
+export default (LoginComponent);

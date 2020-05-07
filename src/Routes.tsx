@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { withRouter, Switch, Route } from 'react-router-dom';
+import { withRouter, Switch, Route, Redirect } from 'react-router-dom';
 import PropTypes from 'prop-types';
 
 const waitFor = (Tag) => (props) => <Tag {...props} />;
@@ -22,11 +22,23 @@ const Routes = (props) => {
     return (
         <Suspense fallback={<div>Loading</div>}>
             <Switch location={location}>
-                <Route path="/home" component={waitFor(Home)} />
+                <PrivateRoute path="/home" component={waitFor(Home)} />
             </Switch>
         </Suspense>
     );
 };
+
+const PrivateRoute = ({ component: Component, ...rest }) => (
+    <Route
+        {...rest}
+        render={(props) => (fakeAuth.isAuthenticated === true ? <Component {...props} /> : <Redirect to="/login" />)}
+    />
+);
+
+const fakeAuth = {
+    isAuthenticated: true,
+};
+
 Routes.propTypes = {
     location: PropTypes.object,
 };

@@ -1,0 +1,101 @@
+.login {
+    background: #3276B1;
+    height: 100vh;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+}
+
+.loginContainer {
+    text-align: center;
+    min-width: 25%;
+    padding: 2rem 0;
+    border-radius: 25px;
+    background: #fff;
+    box-shadow: 0 0 64px rgba(0,0,0,0.22);
+}
+
+.heading {
+    font-size: 25px;
+    font-weight: bold;
+    position: relative;
+}
+
+.heading::after {
+    position: absolute;
+    content: "";
+    height: 5px;
+    bottom: -15px;
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+    width: 40px;
+    background: rgb(50, 118, 177);
+    -o-transition: 0.25s;
+    -ms-transition: 0.25s;
+    -moz-transition: 0.25s;
+    -webkit-transition: 0.25s;
+    transition: 0.25s;
+}
+
+.loginqblogo{
+    img{
+         width: 150px;
+         margin: auto;
+         display: flex;
+        margin-bottom: 15px;
+    }
+}
+
+.primary-btn {
+    width: 270px;
+    max-width: 270px;
+}
+
+
+  /* Google */
+
+  .loginBtn {
+    box-sizing: border-box;
+    position: relative;
+    margin: 0.2em;
+    padding: 5px 25px 5px 46px;
+    border: none;
+    text-align: left;
+    line-height: 34px;
+    white-space: nowrap;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #FFF;
+  }
+  .loginBtn:before {
+    content: "";
+    box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 38px;
+    height: 100%;
+  }
+  .loginBtn:focus {
+    outline: none;
+  }
+  .loginBtn:active {
+    box-shadow: inset 0 0 0 32px rgba(0,0,0,0.1);
+  }
+  
+.loginBtngoogle {
+  background: #DD4B39;
+}
+.loginBtngoogle:before {
+  border-right: #BB3F30 1px solid;
+  background: url('../../assets/img/google.png') 6px 10px no-repeat;
+}
+.loginBtngoogle:hover,
+.loginBtngoogle:focus {
+  background: #E74B37;
+}
