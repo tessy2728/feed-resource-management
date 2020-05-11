@@ -1,11 +1,28 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useSelector } from 'react-redux';
+import { useHistory, useLocation } from 'react-router-dom';
 
+import { DefaultStore } from '../../core/model/store.model';
 import qbLogo from '../../assets/img/qb_logo.png';
 import googleLogo from '../../assets/img/google_signin.png';
 import classes from './LoginStyles.module.scss';
+import fetchAPI from '../../core/interceptor/index';
+
 
 const LoginComponent = () => {
 
+    const history = useHistory();
+    const location = useLocation();
+    const { isSignedIn } = useSelector((state: DefaultStore) => state.user);
+
+    useEffect(() => {
+        if (location.search) {
+            const request = fetchAPI('sso/auth/verify/' + location.search, null);
+        }
+        if (isSignedIn) {
+            history.push('/home');
+        };
+    });
 
     const handleClick = () => {
         window.location.href = 'http://api.feed.qburst.build/api/v1/sso/auth/login?service=feedCentralApp';
@@ -16,16 +33,16 @@ const LoginComponent = () => {
         <div>
             <div className={classes.parentContainer}></div>
             <div className={classes.logoContainer}>
-                <img src={qbLogo} alt="QBurst Logo"/>
+                <img src={qbLogo} alt="QBurst Logo" />
             </div>
             <div className={classes.content}>
                 <div className={[classes.item, classes.titleContainer].join(' ')} >
                     Feed Resource Portal
                 </div>
-                <div className={[classes.item,classes.loginContainer].join(' ')} >
-                    <div className={[classes.login,classes.shadow].join(' ')} >
+                <div className={[classes.item, classes.loginContainer].join(' ')} >
+                    <div className={[classes.login, classes.shadow].join(' ')} >
                         <div className={[classes.loginBt, classes.shadow].join(' ')} onClick={handleClick}>
-                            <img src={googleLogo} alt="Google Logo"/>
+                            <img src={googleLogo} alt="Google Logo" />
                             <span>
                                 Sign in wih Google
                             </span>
