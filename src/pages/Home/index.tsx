@@ -1,8 +1,4 @@
 import React from "react";
-// javascript plugin used to create scrollbars on windows
-import PerfectScrollbar from "perfect-scrollbar";
-// reactstrap components
-import { Route, Switch, Redirect } from "react-router-dom";
 // core components
 import DemoNavbar from "../../components/Navbars/DemoNavbar";
 import Footer from "../../components/Footer/Footer";
@@ -19,8 +15,6 @@ class Dashboard extends React.Component<{}, DashboardState> {
   mainPanel: React.RefObject<HTMLInputElement> = React.createRef();
   componentDidMount() {
     if (navigator.platform.indexOf("Win") > -1) {
-      //Todo
-      // ps = new PerfectScrollbar(this.mainPanel.current);
       document.body.classList.toggle("perfect-scrollbar-on");
     }
   }
@@ -30,13 +24,7 @@ class Dashboard extends React.Component<{}, DashboardState> {
       document.body.classList.toggle("perfect-scrollbar-on");
     }
   }
-  componentDidUpdate(e) {
-    //ToDo
-    // if (e.history.action === "PUSH") {
-    //   this.mainPanel.current.scrollTop = 0;
-    //   document.scrollingElement.scrollTop = 0;
-    // }
-  }
+  
   handleColorClick = color => {
     this.setState({ backgroundColor: color });
   };
