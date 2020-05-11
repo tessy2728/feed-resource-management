@@ -4,7 +4,7 @@ import DemoNavbar from "../../components/Navbars/DemoNavbar";
 import Footer from "../../components/Footer/Footer";
 import Sidebar from "../../components/Sidebar/Sidebar";
 import routes from "../../router";
-var ps;
+
 type DashboardState = {
   backgroundColor: string
 };
@@ -15,12 +15,6 @@ class Dashboard extends React.Component<{}, DashboardState> {
   mainPanel: React.RefObject<HTMLInputElement> = React.createRef();
   componentDidMount() {
     if (navigator.platform.indexOf("Win") > -1) {
-      document.body.classList.toggle("perfect-scrollbar-on");
-    }
-  }
-  componentWillUnmount() {
-    if (navigator.platform.indexOf("Win") > -1) {
-      ps.destroy();
       document.body.classList.toggle("perfect-scrollbar-on");
     }
   }
@@ -38,9 +32,6 @@ class Dashboard extends React.Component<{}, DashboardState> {
         />
         <div className="main-panel" ref={this.mainPanel}>
           <DemoNavbar {...this.props} />
-          {/* <Switch>
-            <Redirect from="/admin" to="/admin/dashboard" />
-          </Switch> */}
           <Footer fluid />
         </div>
       </div>
