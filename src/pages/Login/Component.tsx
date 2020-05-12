@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { useSelector } from 'react-redux';
+import React, { useEffect, useCallback } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
 import { useHistory, useLocation } from 'react-router-dom';
 
 import { DefaultStore } from '../../core/model/store.model';
@@ -7,27 +7,30 @@ import qbLogo from '../../assets/img/qb_logo.png';
 import googleLogo from '../../assets/img/google_signin.png';
 import classes from './LoginStyles.module.scss';
 import fetchAPI from '../../core/interceptor/index';
-
+import * as actions from '../../store/actions/index';
 
 const LoginComponent = () => {
-
     const history = useHistory();
     const location = useLocation();
-    const { isSignedIn } = useSelector((state: DefaultStore) => state.user);
+    const dispatch = useDispatch();
+
+    const  isSignedIn  = useSelector((state: DefaultStore) => state.auth.token !== null);
+
+    const onVerify = useCallback(() => dispatch(actions.auth('sso/auth/verify/' + location.search)), [dispatch]);
+
 
     useEffect(() => {
         if (location.search) {
-            const request = fetchAPI('sso/auth/verify/' + location.search, null);
+            onVerify();
         }
         if (isSignedIn) {
             history.push('/home');
         };
-    });
+    }, [isSignedIn]);
 
     const handleClick = () => {
         window.location.href = 'http://api.feed.qburst.build/api/v1/sso/auth/login?service=feedCentralApp';
     };
-
 
     return (
         <div>
@@ -36,16 +39,12 @@ const LoginComponent = () => {
                 <img src={qbLogo} alt="QBurst Logo" />
             </div>
             <div className={classes.content}>
-                <div className={[classes.item, classes.titleContainer].join(' ')} >
-                    Feed Resource Portal
-                </div>
-                <div className={[classes.item, classes.loginContainer].join(' ')} >
-                    <div className={[classes.login, classes.shadow].join(' ')} >
+                <div className={[classes.item, classes.titleContainer].join(' ')}>Feed Resource Portal</div>
+                <div className={[classes.item, classes.loginContainer].join(' ')}>
+                    <div className={[classes.login, classes.shadow].join(' ')}>
                         <div className={[classes.loginBt, classes.shadow].join(' ')} onClick={handleClick}>
                             <img src={googleLogo} alt="Google Logo" />
-                            <span>
-                                Sign in wih Google
-                            </span>
+                            <span>Sign in wih Google</span>
                         </div>
                     </div>
                 </div>
@@ -54,4 +53,4 @@ const LoginComponent = () => {
     );
 };
 
-export default (LoginComponent);
+export default LoginComponent;

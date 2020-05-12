@@ -1,12 +1,23 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { withRouter, Switch, Route, Redirect } from 'react-router-dom';
 import PropTypes from 'prop-types';
+import { useSelector, useDispatch } from 'react-redux';
+import { DefaultStore } from './core/model/store.model';
+import * as actions from './store/actions/index';
 
 const waitFor = (Tag) => (props) => <Tag {...props} />;
 const Login = lazy(() => import('./pages/Login/index'));
 const Home = lazy(() => import('./pages/Home'));
 
 const Routes = (props) => {
+    const dispatch = useDispatch();
+    const isLoggedInCheck = () => dispatch(actions.authCheckState());
+
+    useEffect(() => {
+        isLoggedInCheck();
+      }, [isLoggedInCheck]);
+
+    const  isSignedIn  = useSelector((state: DefaultStore) => state.auth.token !== null);
     const { location } = props;
     const listofPages = ['/', '/login'];
     if (listofPages.indexOf(location.pathname) > -1) {
@@ -22,22 +33,20 @@ const Routes = (props) => {
     return (
         <Suspense fallback={<div>Loading</div>}>
             <Switch location={location}>
-                <PrivateRoute path="/home" component={waitFor(Home)} />
+                <PrivateRoute path="/home" component={waitFor(Home)} access={isSignedIn} />
             </Switch>
         </Suspense>
     );
 };
 
-const PrivateRoute = ({ component: Component, ...rest }) => (
+const PrivateRoute = ({ component: Component, access: access, ...rest }) => (
     <Route
         {...rest}
-        render={(props) => (fakeAuth.isAuthenticated === true ? <Component {...props} /> : <Redirect to="/login" />)}
+        render={(props) => (access === true ? <Component {...props} /> : <Redirect to="/login" />)}
     />
 );
 
-const fakeAuth = {
-    isAuthenticated: true,
-};
+
 
 Routes.propTypes = {
     location: PropTypes.object,
