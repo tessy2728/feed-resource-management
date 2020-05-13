@@ -6,7 +6,6 @@ import { DefaultStore } from '../../core/model/store.model';
 import qbLogo from '../../assets/img/qb_logo.png';
 import googleLogo from '../../assets/img/google_signin.png';
 import classes from './LoginStyles.module.scss';
-import fetchAPI from '../../core/interceptor/index';
 import * as actions from '../../store/actions/index';
 
 const LoginComponent = () => {
@@ -26,7 +25,7 @@ const LoginComponent = () => {
         if (isSignedIn) {
             history.push('/home');
         };
-    }, [isSignedIn]);
+    }, [isSignedIn, history, onVerify]);
 
     const handleClick = () => {
         window.location.href = 'http://api.feed.qburst.build/api/v1/sso/auth/login?service=feedCentralApp';

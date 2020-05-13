@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useCallback } from 'react';
 import { withRouter, Switch, Route, Redirect } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { useSelector, useDispatch } from 'react-redux';
@@ -11,7 +11,7 @@ const Home = lazy(() => import('./pages/Home'));
 
 const Routes = (props) => {
     const dispatch = useDispatch();
-    const isLoggedInCheck = () => dispatch(actions.authCheckState());
+    const isLoggedInCheck = useCallback(() => () => dispatch(actions.authCheckState()), [dispatch]);
 
     useEffect(() => {
         isLoggedInCheck();
@@ -39,7 +39,7 @@ const Routes = (props) => {
     );
 };
 
-const PrivateRoute = ({ component: Component, access: access, ...rest }) => (
+const PrivateRoute = ({ component: Component, access, ...rest }) => (
     <Route
         {...rest}
         render={(props) => (access === true ? <Component {...props} /> : <Redirect to="/login" />)}
