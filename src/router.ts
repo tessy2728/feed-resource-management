@@ -1,5 +1,6 @@
 //ToDO
 import Dashboard from "./pages/Dashboard/Dashboard";
+import Projects from "./pages/Projects/component";
 // import Icons from "./views/Icons";
 // import Typography from "./views/Typography";
 // import TableList from "./views/TableList";
@@ -12,15 +13,15 @@ var dashRoutes = [
     name: "Dashboard",
     icon: "design_app",
     component: Dashboard,
-    layout: "/admin"
+    layout: "/home"
   },
-  // {
-  //   path: "/maps",
-  //   name: "Maps",
-  //   icon: "location_map-big",
-  //   component: Maps,
-  //   layout: "/admin"
-  // },
+  {
+    path: "/projects",
+    name: "Projects",
+    icon: "location_map-big",
+    component: Projects,
+    layout: "/home"
+  },
   // {
   //   path: "/notifications",
   //   name: "Notifications",
