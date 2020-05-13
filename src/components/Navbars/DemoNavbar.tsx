@@ -33,7 +33,7 @@ const  Header = (props) => {
   //   dropdownOpen: false,
   //   color: "transparent"
   // };
-  const sidebarToggle = React.createRef();
+  // const sidebarToggle = React.createRef();
   const toggle = () => {
     if (isOpen) {
       setColor('transparent');
@@ -97,8 +97,8 @@ const  Header = (props) => {
   // componentDidMount() {
   //   window.addEventListener("resize", this.updateColor.bind(this));
   // }
-  useEffect( () =>{
-    window.addEventListener("resize", () => updateColor());
+  useEffect( () => {
+    window.addEventListener("resize", updateColor);
   },[]);
   // componentDidUpdate(e) {
     // if (
