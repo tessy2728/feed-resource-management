@@ -43,9 +43,6 @@ const  Header = (props) => {
     setIsOpen(!isOpen);
   };
   const dropdownToggle = e => {
-    // this.setState({
-    //   dropdownOpen: !this.state.dropdownOpen
-    // });
     setDropdownOpen(!isOpen);
   };
   const getBrand = () => {
@@ -82,34 +79,15 @@ const  Header = (props) => {
   // function that adds color white/transparent to the navbar on resize (this is for the collapse)
   const updateColor = () => {
     if (window.innerWidth < 993 && isOpen) {
-      // this.setState({
-      //   color: "white"
-      // });
       setColor('white');
     } else {
-      // this.setState({
-      //   color: "transparent"
-      // });
       setColor('transparent');
 
     }
   };
-  // componentDidMount() {
-  //   window.addEventListener("resize", this.updateColor.bind(this));
-  // }
   useEffect( () => {
     window.addEventListener("resize", updateColor);
   },[]);
-  // componentDidUpdate(e) {
-    // if (
-    //   window.innerWidth < 993 &&
-    //   e.history.location.pathname !== e.location.pathname &&
-    //   document.documentElement.className.indexOf("nav-open") !== -1
-    // ) {
-    //   document.documentElement.classList.toggle("nav-open");
-    //   // this.sidebarToggle.current.classList.toggle("toggled");
-    // }
-  // }
     return  (
       <Navbar
         color={
