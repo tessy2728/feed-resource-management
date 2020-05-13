@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   Collapse,
@@ -23,56 +23,50 @@ type HeaderState = {
   dropdownOpen: boolean,
   color: string
 };
-class Header extends React.Component<{}, HeaderState> {
-  state = {
-    isOpen: false,
-    dropdownOpen: false,
-    color: "transparent"
-  };
-  props;
-  constructor(pr){
-    super(pr)
-    this.props = {...pr}
-  }
-  sidebarToggle = React.createRef();
-  toggle = () => {
-    if (this.state.isOpen) {
-      this.setState({
-        color: "transparent"
-      });
+const  Header = (props) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [color, setColor] = useState('transparent');
+
+  // state = {
+  //   isOpen: false,
+  //   dropdownOpen: false,
+  //   color: "transparent"
+  // };
+  const sidebarToggle = React.createRef();
+  const toggle = () => {
+    if (isOpen) {
+      setColor('transparent');
     } else {
-      this.setState({
-        color: "white"
-      });
+      setColor('white');
     }
-    this.setState({
-      isOpen: !this.state.isOpen
-    });
+    setIsOpen(!isOpen);
   };
-  dropdownToggle = e => {
-    this.setState({
-      dropdownOpen: !this.state.dropdownOpen
-    });
+  const dropdownToggle = e => {
+    // this.setState({
+    //   dropdownOpen: !this.state.dropdownOpen
+    // });
+    setDropdownOpen(!isOpen);
   };
-  getBrand = () => {
+  const getBrand = () => {
     var name;
     routes.map((p, key) => {
       let prop;
       prop = {...p};
       if (prop.collapse) {
         prop.views.map((prop, key) => {
-          if (prop.path === this.props.location.pathname) {
+          if (prop.path === props.location.pathname) {
             name = prop.name;
           }
           return null;
         });
       } else {
         if (prop.redirect) {
-          if (prop.path === this.props.location.pathname) {
+          if (prop.path === props.location.pathname) {
             name = prop.name;
           }
         } else {
-          if (prop.path === this.props.location.pathname) {
+          if (prop.path === props.location.pathname) {
             name = prop.name;
           }
         }
@@ -81,50 +75,54 @@ class Header extends React.Component<{}, HeaderState> {
     });
     return name;
   };
-  openSidebar = () => {
+  const openSidebar = () => {
     document.documentElement.classList.toggle("nav-open");
     // this.sidebarToggle.current.classList.toggle("toggled");
   };
   // function that adds color white/transparent to the navbar on resize (this is for the collapse)
-  updateColor = () => {
-    if (window.innerWidth < 993 && this.state.isOpen) {
-      this.setState({
-        color: "white"
-      });
+  const updateColor = () => {
+    if (window.innerWidth < 993 && isOpen) {
+      // this.setState({
+      //   color: "white"
+      // });
+      setColor('white');
     } else {
-      this.setState({
-        color: "transparent"
-      });
+      // this.setState({
+      //   color: "transparent"
+      // });
+      setColor('transparent');
+
     }
   };
-  componentDidMount() {
-    window.addEventListener("resize", this.updateColor.bind(this));
-  }
-  componentDidUpdate(e) {
-    if (
-      window.innerWidth < 993 &&
-      e.history.location.pathname !== e.location.pathname &&
-      document.documentElement.className.indexOf("nav-open") !== -1
-    ) {
-      document.documentElement.classList.toggle("nav-open");
-      // this.sidebarToggle.current.classList.toggle("toggled");
-    }
-  }
-  render() {
-    return (
-      // add or remove classes depending if we are on full-screen-maps page or not
+  // componentDidMount() {
+  //   window.addEventListener("resize", this.updateColor.bind(this));
+  // }
+  useEffect( () =>{
+    window.addEventListener("resize", () => updateColor());
+  },[]);
+  // componentDidUpdate(e) {
+    // if (
+    //   window.innerWidth < 993 &&
+    //   e.history.location.pathname !== e.location.pathname &&
+    //   document.documentElement.className.indexOf("nav-open") !== -1
+    // ) {
+    //   document.documentElement.classList.toggle("nav-open");
+    //   // this.sidebarToggle.current.classList.toggle("toggled");
+    // }
+  // }
+    return  (
       <Navbar
         color={
-          this.props.location.pathname.indexOf("full-screen-maps") !== -1
+          props.location.pathname.indexOf("full-screen-maps") !== -1
             ? "white"
-            : this.state.color
+            : color
         }
         expand="lg"
         className={
-          this.props.location.pathname.indexOf("full-screen-maps") !== -1
+          props.location.pathname.indexOf("full-screen-maps") !== -1
             ? "navbar-absolute fixed-top"
             : "navbar-absolute fixed-top " +
-              (this.state.color === "transparent" ? "navbar-transparent " : "")
+              (color === "transparent" ? "navbar-transparent " : "")
         }
       >
         <Container fluid>
@@ -135,21 +133,21 @@ class Header extends React.Component<{}, HeaderState> {
                 //ToDo
                 // ref={this.sidebarToggle}
                 className="navbar-toggler"
-                onClick={() => this.openSidebar()}
+                onClick={() => openSidebar()}
               >
                 <span className="navbar-toggler-bar bar1" />
                 <span className="navbar-toggler-bar bar2" />
                 <span className="navbar-toggler-bar bar3" />
               </button>
             </div>
-            <NavbarBrand href="/">{this.getBrand()}</NavbarBrand>
+            <NavbarBrand href="/">{getBrand()}</NavbarBrand>
           </div>
-          <NavbarToggler onClick={this.toggle}>
+          <NavbarToggler onClick={toggle}>
             <span className="navbar-toggler-bar navbar-kebab" />
             <span className="navbar-toggler-bar navbar-kebab" />
             <span className="navbar-toggler-bar navbar-kebab" />
           </NavbarToggler>
-          <Collapse isOpen={this.state.isOpen} navbar className="justify-content-end">
+          <Collapse isOpen={isOpen} navbar className="justify-content-end">
             <form>
               <InputGroup className="no-border">
                 <Input placeholder="Search..." />
@@ -169,7 +167,7 @@ class Header extends React.Component<{}, HeaderState> {
                   </p>
                 </Link>
               </NavItem>
-              <Dropdown nav isOpen={this.state.dropdownOpen} toggle={e => this.dropdownToggle(e)}>
+              <Dropdown nav isOpen={dropdownOpen} toggle={e => dropdownToggle(e)}>
                 <DropdownToggle caret nav>
                   <i className="now-ui-icons location_world" />
                   <p>
@@ -193,8 +191,6 @@ class Header extends React.Component<{}, HeaderState> {
             </Nav>
           </Collapse>
         </Container>
-      </Navbar>
-    );
-  }
+      </Navbar>);
 }
 export default Header;
