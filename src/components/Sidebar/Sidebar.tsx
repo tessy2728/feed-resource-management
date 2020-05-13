@@ -27,9 +27,9 @@ class Sidebar extends React.Component<{}, {}> {
     // }
   }
   componentWillUnmount() {
-    if (navigator.platform.indexOf("Win") > -1) {
-      ps.destroy();
-    }
+    // if (navigator.platform.indexOf("Win") > -1) {
+    //   ps.destroy();
+    // }
   }
   render() {
     return (

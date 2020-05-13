@@ -1,0 +1,86 @@
+import { createSlice } from '@reduxjs/toolkit';
+
+import { UserAuth } from '../core/model/user.model';
+import { getAccessToken, getUserName, setUserSession, removeUserSession } from '../core/utils/sessionHandler';
+import axios from '../core/axios/index';
+import { showToaster } from './toasterSlice';
+
+const accessToken = getAccessToken();
+const initialState: UserAuth = {
+    name: getUserName() || '',
+    accessToken: accessToken || null,
+    isSignedIn: Boolean(accessToken),
+    loading: false,
+    error: null,
+};
+
+const auth = createSlice({
+    name: 'user',
+    initialState,
+    reducers: {
+        authStart(state) {
+            state.loading = true;
+        },
+        authSuccess(state, action) {
+            const { name, token } = action.payload;
+            state.name = name;
+            state.accessToken = token;
+            state.isSignedIn = true;
+            state.loading = false;
+            setUserSession({ name, accessToken: token });
+        },
+        authFail(state, action) {
+            state.error = action.payload
+        },
+        getLogoutSuccess(state) {
+            state.name = '';
+            state.accessToken = null;
+            state.isSignedIn = false;
+            removeUserSession();
+        },
+    },
+});
+
+export const { authStart, authSuccess, authFail, getLogoutSuccess } = auth.actions;
+export default auth.reducer;
+
+export const signIn = ( url ) => async (dispatch) => {
+    try {
+        dispatch(authStart());
+        const response = await axios.get(url);
+        const payload = {
+            name: response.data.name,
+            token: response.data.token
+        }
+        dispatch(authSuccess(payload));
+    } catch (error) {
+        dispatch(authFail(error));
+        dispatch(
+            showToaster({
+                message: 'Unable to sign in. Please try again.',
+            }),
+        );
+    }
+};
+
+export const authCheckState = () => {
+    return (dispatch) => {
+        const token = localStorage.getItem('token');
+        if (!token) {
+        } else {
+            dispatch(authSuccess(token));
+        }
+    };
+};
+
+
+export const logout = () => async (dispatch, getState) => {
+    dispatch(getLogoutSuccess());
+    dispatch(showToaster({ message: 'Sign out successful' }));
+
+    try {
+
+        await axios.delete('/logout/', {
+        });
+    } catch (error) {}
+};

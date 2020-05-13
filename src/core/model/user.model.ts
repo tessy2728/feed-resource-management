@@ -19,7 +19,8 @@ export interface User {
 
 export interface UserAuth {
     name: string;
-    accessToken: string;
+    accessToken: any;
     isSignedIn?: boolean;
     loading?: boolean;
+    error?: any;
 }
