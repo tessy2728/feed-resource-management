@@ -1,23 +1,18 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy} from 'react';
 import { withRouter, Switch, Route, Redirect } from 'react-router-dom';
 import PropTypes from 'prop-types';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { DefaultStore } from './core/model/store.model';
-import * as actions from './store/actions/index';
+
 
 const waitFor = (Tag) => (props) => <Tag {...props} />;
 const Login = lazy(() => import('./pages/Login/index'));
 const Home = lazy(() => import('./pages/Home'));
 
 const Routes = (props) => {
-    const dispatch = useDispatch();
-    const isLoggedInCheck = () => dispatch(actions.authCheckState());
+    const  {isSignedIn}  = useSelector((state: DefaultStore) => state.auth);
 
-    useEffect(() => {
-        isLoggedInCheck();
-      }, [isLoggedInCheck]);
 
-    const  isSignedIn  = useSelector((state: DefaultStore) => state.auth.token !== null);
     const { location } = props;
     const listofPages = ['/', '/login'];
     if (listofPages.indexOf(location.pathname) > -1) {
@@ -39,7 +34,7 @@ const Routes = (props) => {
     );
 };
 
-const PrivateRoute = ({ component: Component, access: access, ...rest }) => (
+const PrivateRoute = ({ component: Component, access, ...rest }) => (
     <Route
         {...rest}
         render={(props) => (access === true ? <Component {...props} /> : <Redirect to="/login" />)}

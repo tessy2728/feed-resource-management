@@ -6,17 +6,16 @@ import { DefaultStore } from '../../core/model/store.model';
 import qbLogo from '../../assets/img/qb_logo.png';
 import googleLogo from '../../assets/img/google_signin.png';
 import classes from './LoginStyles.module.scss';
-import fetchAPI from '../../core/interceptor/index';
-import * as actions from '../../store/actions/index';
+import { signIn } from '../../slices/authSlice';
 
 const LoginComponent = () => {
     const history = useHistory();
     const location = useLocation();
     const dispatch = useDispatch();
 
-    const  isSignedIn  = useSelector((state: DefaultStore) => state.auth.token !== null);
+    const  {isSignedIn}  = useSelector((state: DefaultStore) => state.auth);
 
-    const onVerify = useCallback(() => dispatch(actions.auth('sso/auth/verify/' + location.search)), [dispatch]);
+    const onVerify = useCallback(() => dispatch(signIn('sso/auth/verify/' + location.search)), [dispatch]);
 
 
     useEffect(() => {
@@ -26,7 +25,7 @@ const LoginComponent = () => {
         if (isSignedIn) {
             history.push('/home');
         };
-    }, [isSignedIn]);
+    }, [isSignedIn, onVerify]);
 
     const handleClick = () => {
         window.location.href = 'http://api.feed.qburst.build/api/v1/sso/auth/login?service=feedCentralApp';

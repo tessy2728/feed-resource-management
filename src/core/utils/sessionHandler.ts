@@ -1,5 +1,5 @@
 import { UserAuth } from '../model/user.model';
-const SESSION_NAME = 'app.session'; //Replace app with ProjectName
+const SESSION_NAME = 'Feed_portal'; //Replace app with ProjectName
 
 export const setUserSession = (data: UserAuth) => {
     localStorage.setItem(SESSION_NAME, JSON.stringify(data));
