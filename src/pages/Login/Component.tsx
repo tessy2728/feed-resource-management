@@ -48,6 +48,9 @@ const LoginComponent = () => {
                     </div>
                 </div>
             </div>
+            {/* <div >
+                Copyright @QBurst
+            </div> */}
         </div>
     );
 };
