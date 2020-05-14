@@ -1,0 +1,54 @@
+import styled from 'styled-components';
+
+export const Layout = styled.div`
+    min-height: 27vh;
+    background-color: #172b3b;
+    margin-top: 4rem;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    .project-container {
+        margin-bottom: 3rem;
+        width: 100%;
+        color: #fff;
+        justify-content: space-between;
+        display: flex;
+        align-items: center;
+    }
+    .heading {
+        display: flex;
+        align-items: center;
+        font-size: 1rem;
+        font-weight: 600;
+        .heading-text {
+            padding-left: 6px;
+        }
+    }
+    .search-container {
+        background-color: #fff;
+        padding: 7px;
+        border-radius: 5px;
+        min-width: 30rem;
+        .search-icon {
+            color: gray;
+            margin-right: 5px;
+        }
+        input {
+            border: none;
+            outline: none;
+        }
+    }
+    .btn {
+        margin: 0;
+        padding: 10px 22px;
+    }
+    .btn-add {
+        background-color: #33c2f8;
+        border-radius: 5px;
+        color: black;
+        font-size: 1rem;
+        font-weight: 500;
+        min-width: 10rem;
+    }
+`;

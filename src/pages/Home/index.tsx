@@ -28,7 +28,7 @@ class Dashboard extends React.Component<{}, DashboardState> {
             <div className="wrapper">
                 <Sidebar {...this.props} routes={routes} backgroundColor={this.state.backgroundColor} />
                 <div className="main-panel" ref={this.mainPanel}>
-                    <DemoNavbar {...this.props} />
+                    {/* <DemoNavbar {...this.props} /> */}
                     <Switch>
                         {routes.map((prop, key) => {
                             return <Route path={prop.layout + prop.path} component={prop.component} key={key} />;
@@ -36,7 +36,7 @@ class Dashboard extends React.Component<{}, DashboardState> {
                         <Redirect from="/admin" to="/admin/dashboard" />
                     </Switch>
 
-                    <Footer fluid />
+                    {/* <Footer fluid /> */}
                 </div>
             </div>
         );

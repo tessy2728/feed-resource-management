@@ -53,7 +53,7 @@ class Sidebar extends React.Component<{}, {}> {
           </a>
         </div>
         <div className="sidebar-wrapper" ref="sidebar">
-          <Nav>
+          <ul className="nav">
             {this.props.routes.map((prop, key) => {
               if (prop.redirect) return null;
               return (
@@ -75,7 +75,7 @@ class Sidebar extends React.Component<{}, {}> {
                 </li>
               );
             })}
-          </Nav>
+          </ul>
         </div>
       </div>
     );
