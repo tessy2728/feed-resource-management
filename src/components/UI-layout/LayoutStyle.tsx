@@ -38,6 +38,10 @@ export const Layout = styled.div`
             border: none;
             outline: none;
         }
+        .filter-text {
+            width: 30rem;
+            padding: 0;  
+        }
     }
     .btn {
         margin: 0;

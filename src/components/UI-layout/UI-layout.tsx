@@ -18,7 +18,7 @@ const layout = (props) => {
                     <input type="text" placeholder="Search.." className="filter-text" />
                 </div>
                 <div className="add-button-container">
-                    <button className="btn btn-add">
+                    <button className="btn btn-add" onClick={() => props.addNewProject(true)}>
                         Add Project
                     </button>
                 </div>

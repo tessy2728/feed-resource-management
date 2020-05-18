@@ -12,11 +12,11 @@ import "./assets/scss/now-ui-dashboard.scss?v1.2.0";
 import "./assets/css/demo.css";
 
 ReactDOM.render(
-    <React.StrictMode>
+    <React.Fragment>
         <Provider store={store}>
             <App />
         </Provider>
-    </React.StrictMode>,
+    </React.Fragment>,
     document.getElementById('root'),
 );
 
