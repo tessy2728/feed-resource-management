@@ -15,12 +15,15 @@ const Sidebar = (props) => {
   function activeRoute(routeName) {
     return props.location.pathname.indexOf(routeName) > -1 ? "active" : "";
   }
+
+  const handleClick = () => {
+    window.open('http://api.feed.qburst.build/api/v1/sso/auth/login?service=invoiceGenerator');
+  }
   return <div className="sidebar" data-color={props.backgroundColor}>
     <div className="logo">
       <a
-        href="#"
         className="simple-text logo-normal"
-        target="_blank"
+        onClick={handleClick}
       >
         FEED Portal
           </a>

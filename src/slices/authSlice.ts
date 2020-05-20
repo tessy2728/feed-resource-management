@@ -21,6 +21,9 @@ const auth = createSlice({
         authStart(state) {
             state.loading = true;
         },
+        authFinished(state) {
+            state.loading = false;
+        },
         authSuccess(state, action) {
             const { name, token } = action.payload;
             state.name = name;
@@ -31,6 +34,7 @@ const auth = createSlice({
         },
         authFail(state, action) {
             state.error = action.payload
+            state.loading = false;
         },
         getLogoutSuccess(state) {
             state.name = '';
@@ -41,7 +45,7 @@ const auth = createSlice({
     },
 });
 
-export const { authStart, authSuccess, authFail, getLogoutSuccess } = auth.actions;
+export const { authStart, authSuccess, authFail, getLogoutSuccess, authFinished } = auth.actions;
 export default auth.reducer;
 
 export const signIn = ( url ) => async (dispatch) => {

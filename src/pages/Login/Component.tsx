@@ -25,7 +25,7 @@ const LoginComponent = () => {
         if (isSignedIn) {
             history.push('/home');
         };
-    }, [isSignedIn, onVerify]);
+    }, []);
 
     const handleClick = () => {
         window.location.href = 'http://api.feed.qburst.build/api/v1/sso/auth/login?service=feedCentralApp';

@@ -8,7 +8,7 @@ import authReducer from '../slices/authSlice';
 const reducerList: DefaultStore = {
     user: userReducer,
     toaster: toasterReducer,
-    auth: authReducer
+    auth: authReducer,
 };
 
 const rootReducer = combineReducers(reducerList);

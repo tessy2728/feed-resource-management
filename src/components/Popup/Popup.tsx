@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { createStyles, Theme, withStyles, WithStyles } from '@material-ui/core/styles';
+import { createStyles, Theme, withStyles, WithStyles, makeStyles } from '@material-ui/core/styles';
 import Button from '@material-ui/core/Button';
 import Dialog from '@material-ui/core/Dialog';
 import MuiDialogTitle from '@material-ui/core/DialogTitle';
@@ -15,6 +15,8 @@ const styles = (theme: Theme) =>
         root: {
             margin: 0,
             padding: theme.spacing(2),
+            backgroundColor: '#192D3E',
+            color: '#fff',
         },
         closeButton: {
             position: 'absolute',
@@ -22,6 +24,9 @@ const styles = (theme: Theme) =>
             top: theme.spacing(1),
             color: theme.palette.grey[500],
         },
+        title: {
+            fontWeight: 500
+        }
     });
 
 export interface DialogTitleProps extends WithStyles<typeof styles> {
@@ -34,7 +39,7 @@ const DialogTitle = withStyles(styles)((props: DialogTitleProps) => {
     const { children, classes, onClose, ...other } = props;
     return (
         <MuiDialogTitle disableTypography className={classes.root} {...other}>
-            <Typography variant="h6">{children}</Typography>
+            <Typography className={classes.title}>{children}</Typography>
             {onClose ? (
                 <IconButton aria-label="close" className={classes.closeButton} onClick={onClose}>
                     <CloseIcon />
@@ -61,14 +66,15 @@ const CustomizedDialogs = (props) => {
     const [open, setOpen] = useState(false);
     const [submitted, setSubmitted] = useState(false);
 
-    const handleClickOpen = () => {
-        setOpen(true);
+    const handleSubmit = () => {
+        // props.toggleDialogBox(false);
+        // setOpen(false);
+        setSubmitted(true);
+        props.handleSubmit()
     };
     const handleClose = () => {
         setOpen(false);
-        setSubmitted(true);
         props.toggleDialogBox(false);
-
     };
     useEffect(() => {
         setOpen(props.state);
@@ -76,16 +82,25 @@ const CustomizedDialogs = (props) => {
 
     return (
         <div>
-            <Dialog aria-labelledby="customized-dialog-title" open={open} fullWidth={true} maxWidth={'md'}>
+            <Dialog
+                aria-labelledby="customized-dialog-title"
+                open={open}
+                fullWidth={true}
+                maxWidth={props.width ? props.width : 'md'}
+            >
                 <DialogTitle id="customized-dialog-title" onClose={() => props.toggleDialogBox(false)}>
-                    Modal title
+                    {props.heading}
                 </DialogTitle>
                 <DialogContent dividers>
-                    <AddProject submitted={submitted}></AddProject>
+                {/* {React.cloneElement(props.children, { submitted: submitted })} */}
+                {props.children}
                 </DialogContent>
-                <DialogActions>
-                    <Button  onClick={handleClose} color="primary">
-                        Save changes
+                <DialogActions className="pb-2">
+                    <Button type="button" onClick={handleClose}>
+                        Cancel
+                    </Button>
+                    <Button type="button" onClick={handleSubmit} className="primaryButton">
+                        Save
                     </Button>
                 </DialogActions>
             </Dialog>

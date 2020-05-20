@@ -1,6 +1,8 @@
 //ToDO
 import Dashboard from "./pages/Dashboard/Dashboard";
 import Projects from "./pages/Projects/component";
+import Users from './pages/Users/UserListing';
+import InvoiceGenerator from './pages/Invoice Trcker/component';
 // import Icons from "./views/Icons";
 // import Typography from "./views/Typography";
 // import TableList from "./views/TableList";
@@ -16,26 +18,26 @@ var dashRoutes = [
     layout: "/home"
   },
   {
+    path: "/user-page",
+    name: "Users",
+    icon: "users_single-02",
+    component: Users,
+    layout: "/home"
+  },
+  {
     path: "/projects",
     name: "Projects",
     icon: "location_map-big",
     component: Projects,
     layout: "/home"
   },
-  // {
-  //   path: "/notifications",
-  //   name: "Notifications",
-  //   icon: "ui-1_bell-53",
-  //   component: Notifications,
-  //   layout: "/admin"
-  // },
-  // {
-  //   path: "/user-page",
-  //   name: "User Profile",
-  //   icon: "users_single-02",
-  //   component: UserPage,
-  //   layout: "/admin"
-  // },
+  {
+    path: "/invoice",
+    name: "Invoice Generator",
+    icon: "ui-1_bell-53",
+    component: InvoiceGenerator,
+    layout: "/home"
+  },
   // {
   //   path: "/extended-tables",
   //   name: "Table List",

@@ -10,10 +10,9 @@ export const onRequest = (config) => {
       config.params = { id: config.id };
     }
     
-    
-    const loggedUser = JSON.parse(localStorage.getItem('loggedUser') || '{}');
-    if (loggedUser && loggedUser.token) {
-      config.headers.Authorization = `Bearer ${loggedUser.token}`;
+    const loggedUser = JSON.parse(localStorage.getItem('Feed_portal') || '{}');
+    if (loggedUser && loggedUser.accessToken) {
+      config.headers.Authorization = `Bearer ${loggedUser.accessToken}`;
     }
     const customConfig = { ...config /* add modifications here */ };
   
