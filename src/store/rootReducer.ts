@@ -5,12 +5,14 @@ import userReducer from '../slices/userSlice';
 import toasterReducer from '../slices/toasterSlice';
 import authReducer from '../slices/authSlice';
 import userCrudReducer from '../slices/addUserSlice';
+import projectReducer from '../slices/addProjectSlice';
 
 const reducerList: DefaultStore = {
     user: userReducer,
     toaster: toasterReducer,
     auth: authReducer,
-    userCrud: userCrudReducer
+    userCrud: userCrudReducer,
+    projectCrud: projectReducer
 };
 
 const rootReducer = combineReducers(reducerList);

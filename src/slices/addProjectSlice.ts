@@ -1,0 +1,75 @@
+import axios from '../core/axios/index';
+import { createSlice, createAction } from '@reduxjs/toolkit';
+import { showToaster } from './toasterSlice';
+import { authStart, authFinished, authFail } from './authSlice';
+
+const initialState = {
+    projects: [],
+    count: 0
+};
+
+const addProject = createSlice({
+    name: 'project',
+    initialState,
+    reducers: {
+        projectsList(state: any, action) {
+            state.users = state.users.concat(action.payload.data);
+            state.count = action.payload.count
+        },
+    },
+});
+
+export const { projectsList } = addProject.actions;
+export default addProject.reducer;
+
+export const addProjectfuntion = (url, data) => async (dispatch) => {
+    try {
+        dispatch(authStart());
+        const response = await axios.post(url, data);
+        dispatch(authFinished());
+    } catch (error) {
+        dispatch(authFail(error));
+        dispatch(
+            showToaster({
+                message: 'Unable to sign in. Please try again.',
+            }),
+        );
+    }
+};
+
+export const editProject= (url, data) => async (dispatch) => {
+
+    try {
+        dispatch(authStart());
+        const response = await axios.patch(url, data);
+        dispatch(authFinished());
+    } catch (error) {
+        dispatch(authFail(error));
+        dispatch(
+            showToaster({
+                message: 'Unable to sign in. Please try again.',
+            }),
+        );
+    }
+};
+
+export const listProject = (url) => async (dispatch) => {
+    try {
+        dispatch(authStart());
+        const response: any = await axios.get(url);
+        dispatch(authFinished());
+        const payload = {
+            data: response.data,
+            count: response.totalCount
+        }
+        dispatch(projectsList(payload ));
+    } catch (error) {
+        dispatch(authFail(error));
+        dispatch(
+            showToaster({
+                message: 'Unable to sign in. Please try again.',
+            }),
+        );
+        return error;
+    }
+};

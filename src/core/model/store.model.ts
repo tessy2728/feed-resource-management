@@ -3,4 +3,5 @@ export interface DefaultStore {
     toaster: any;
     auth: any;
     userCrud: any;
+    projectCrud: any;
 }
