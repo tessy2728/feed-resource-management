@@ -112,3 +112,35 @@ select:disabled {
     border: 1px solid red !important;
     border-radius: 10px;
 }
+.editIcon {
+    color: #283144;
+}
+.deleteIcon {
+    color: rgb(50, 118, 177);
+}
+
+.btn-mini-primary{
+  border: 1px solid #283144;
+  background:rgb(255, 255, 255);
+    border-radius: 50%;
+    padding: 6px 12px;
+    margin-right: 10px;
+}
+.btn-mini-primary:hover{
+  border: 1px solid #283144;
+  background:rgb(50, 118, 177);
+}
+.btn-mini-primary:focus{
+    outline: none !important;
+}
+
+.btn-mini-secondary{
+  border: 1px solid rgb(50, 118, 177);
+  background:rgb(255, 255, 255);
+  border-radius: 50%;
+  padding: 6px 12px;
+}
+.btn-mini-secondary:hover{
+  border: 1px solid rgb(50, 118, 177);
+  background:#283144;
+}

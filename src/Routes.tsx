@@ -10,7 +10,7 @@ const Login = lazy(() => import('./pages/Login/index'));
 const Home = lazy(() => import('./pages/Home'));
 
 const Routes = (props) => {
-    const  {isSignedIn}  = useSelector((state: DefaultStore) => state.auth);
+    const  isSignedIn  = useSelector((state: DefaultStore) => state.auth.isSignedIn);
 
 
     const { location } = props;

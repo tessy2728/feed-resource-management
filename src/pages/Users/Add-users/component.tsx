@@ -3,7 +3,7 @@ import { Formik, Form, Field, FieldArray } from 'formik';
 import { makeStyles } from '@material-ui/core';
 import * as Yup from 'yup';
 import { useDispatch } from 'react-redux';
-import { addUserfuntion } from '../../../slices/addUserSlice';
+import { addUserfuntion, editUserfuntion } from '../../../slices/addUserSlice';
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -31,6 +31,14 @@ const UsersList = (props) => {
     const dispatch = useDispatch();
     const [submitted, setSubmitted] = useState(false);
 
+    let initialValues = {
+        fullName: '',
+        email: '',
+        qbId: '',
+        designation: '',
+        role: '1',
+    }
+
     useEffect(() => {
         if (props.submitted) {
             if (formRef.current) {
@@ -40,33 +48,55 @@ const UsersList = (props) => {
             }
             //  handleSubmit();
         }
-    }, [props.submitted]);
+
+    }, [props.submitted, props.initialState]);
+
+
+    
+    if (props.edit) {
+        initialValues = props.initialState;
+    }
+
+
+
 
     const onSubmit = async (values, { setSubmitting, resetForm }) => {
         console.log('submitted');
         resetForm();
-        parseData(values);
-        // dispatch(addUserfuntion('/user', values));
+        if (props.edit) {
+            const editValues = parseEditData(values);
+            dispatch(editUserfuntion('/user/' + props.initialState.id, editValues));
+        } else {
+            parseData(values);
+            // dispatch(addUserfuntion('/user', values));
+        }
         setSubmitting(false);
         props.toggleDialogBox(false);
     };
 
     const parseData = (values) => {
-        const availableSelection = ['admin', 'manager', 'user'];
         values.role = [availableSelection[values.role - 1]]
+    };
+
+    const parseEditData = (values) => {
+        if (values.role === props.initialState.role) {
+            values.role = [availableSelection[values.role - 1]]
+        } else {
+            values.newRole = [availableSelection[values.role - 1]];
+            if (props.initialState.role) {
+                values.removeRole = [availableSelection[props.initialState.role - 1]];
+            }
+        }
+        const { id, qbId, email, role, ...data } = values;
+        return data;
     };
 
     return (
         <React.Fragment>
             <Formik
+                enableReinitialize={true} 
                 innerRef={formRef}
-                initialValues={{
-                    fullName: '',
-                    email: '',
-                    qbId: '',
-                    designation: '',
-                    role: '1',
-                }}
+                initialValues={initialValues}
                 // validationSchema={ValidationSchema}
                 onSubmit={onSubmit}
             >
@@ -94,10 +124,6 @@ const UsersList = (props) => {
                                     <label>QbId</label>
                                     <Field
                                         name="qbId"
-                                        // onChange={(e) => {
-                                        //     handleChange(e)
-                                        //     handleInputChange(e)}}
-                                        // onChange={parseAndHandleChange(stringToNumberConverter,handleChange)}
                                         placeholder="Id"
                                         className={errors.qbId && submitted ? 'input-danger' : ''}
                                     />
@@ -113,9 +139,9 @@ const UsersList = (props) => {
                                 <div className="col-12 pt-2">
                                     <label>Role</label>
                                     <Field as="select" name="role" className="mySelect" placeholder="Select Role">
-                                        <option value="admin">Admin</option>
-                                        <option value="manager">Manager</option>
-                                        <option value="user">User</option>
+                                        <option value="1">Admin</option>
+                                        <option value="2">Manager</option>
+                                        <option value="3">User</option>
                                     </Field>
                                 </div>
                             </div>
