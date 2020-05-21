@@ -144,3 +144,6 @@ select:disabled {
   border: 1px solid rgb(50, 118, 177);
   background:#283144;
 }
+label {
+    margin-bottom: 0 !important;
+}

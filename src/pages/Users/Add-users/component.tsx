@@ -14,15 +14,12 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 const ValidationSchema = Yup.object().shape({
-    users: Yup.object().shape({
-        name: Yup.string().min(2, 'Too Short!').max(50, 'Too Long!').required('Required'),
-        email: Yup.string().min(2, 'Too Short!').max(50, 'Too Long!').required('Required'),
-        qbId: Yup.string().min(2, 'Too Short!').max(50, 'Too Long!').required('Required'),
+        fullName: Yup.string().min(2, 'Too Short!').max(50, 'Too Long!').required('Required'),
+        email: Yup.string().email().min(2, 'Too Short!').max(50, 'Too Long!').required('Required'),
+        qbId: Yup.number().min(2, 'Too Short!').max(50, 'Too Long!').required('Required'),
         designation: Yup.string().min(2, 'Too Short!').max(50, 'Too Long!').required('Required'),
-    }),
 });
 
-const curSelection = ['admin'];
 const availableSelection = ['admin', 'manager', 'user'];
 
 const UsersList = (props) => {
@@ -42,7 +39,7 @@ const UsersList = (props) => {
     useEffect(() => {
         if (props.submitted) {
             if (formRef.current) {
-                // setSubmitted(true);
+                setSubmitted(true);
 
                 formRef.current.handleSubmit();
             }
@@ -97,7 +94,7 @@ const UsersList = (props) => {
                 enableReinitialize={true} 
                 innerRef={formRef}
                 initialValues={initialValues}
-                // validationSchema={ValidationSchema}
+                validationSchema={ValidationSchema}
                 onSubmit={onSubmit}
             >
                 {({ values, errors, touched, handleChange, handleBlur, handleSubmit, isSubmitting, setFieldValue }) => (
@@ -116,7 +113,7 @@ const UsersList = (props) => {
                                     <label>Email</label>
                                     <Field
                                         name="email"
-                                        placeholder="Email"
+                                        placeholder="name@qburst.com"
                                         className={errors.email && submitted ? 'input-danger' : ''}
                                     />
                                 </div>
