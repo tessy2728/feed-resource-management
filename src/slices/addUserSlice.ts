@@ -5,7 +5,8 @@ import { authStart, authFinished, authFail } from './authSlice';
 
 const initialState = {
     users: [],
-    count: 0
+    count: 0,
+    updating: false
 };
 
 const addUser = createSlice({
@@ -16,19 +17,29 @@ const addUser = createSlice({
             state.users = state.users.concat(action.payload.data);
             state.count = action.payload.count
         },
+        usersCrudStart(state) {
+            state.updating = true;
+        },
+        usersCrudEnd(state) {
+            state.updating = false;
+            state.users = []; 
+        }
     },
 });
 
-export const { usersList } = addUser.actions;
+export const { usersList, usersCrudEnd, usersCrudStart  } = addUser.actions;
 export default addUser.reducer;
 
 export const addUserfuntion = (url, data) => async (dispatch) => {
     try {
         dispatch(authStart());
+        dispatch(usersCrudStart());
         const response = await axios.post(url, data);
+        dispatch(usersCrudEnd());
         dispatch(authFinished());
     } catch (error) {
         dispatch(authFail(error));
+        dispatch(usersCrudEnd());
         dispatch(
             showToaster({
                 message: 'Unable to sign in. Please try again.',
@@ -40,10 +51,13 @@ export const addUserfuntion = (url, data) => async (dispatch) => {
 export const editUserfuntion = (url, data) => async (dispatch) => {
 
     try {
+        dispatch(usersCrudStart());        
         dispatch(authStart());
         const response = await axios.patch(url, data);
         dispatch(authFinished());
+        dispatch(usersCrudEnd());
     } catch (error) {
+        dispatch(usersCrudEnd());
         dispatch(authFail(error));
         dispatch(
             showToaster({
@@ -64,6 +78,25 @@ export const listUserfuntion = (url) => async (dispatch) => {
         }
         dispatch(usersList(payload ));
     } catch (error) {
+        dispatch(authFail(error));
+        dispatch(
+            showToaster({
+                message: 'Unable to sign in. Please try again.',
+            }),
+        );
+        return error;
+    }
+};
+
+export const deleteUserfuntion = (url, data) => async (dispatch) => {
+    try {
+        dispatch(usersCrudStart());
+        dispatch(authStart());
+        await axios.delete(url, {data});
+        dispatch(usersCrudEnd());
+        dispatch(authFinished());
+    } catch (error) {
+        dispatch(usersCrudEnd());
         dispatch(authFail(error));
         dispatch(
             showToaster({

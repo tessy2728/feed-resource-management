@@ -144,6 +144,18 @@ select:disabled {
   border: 1px solid rgb(50, 118, 177);
   background:#283144;
 }
+.btn-mini-secondary:focus{
+    outline: none !important;
+}
 label {
     margin-bottom: 0 !important;
+}
+.table-cell {
+    padding: 8px 16px !important;
+    font-weight: 500 !important;
+    font-family: 'Montserrat', "Helvetica Neue", 'Arial', 'sans-serif' !important;
+}
+.table-header {
+    font-weight: 600 !important;
+    font-family: 'Montserrat', "Helvetica Neue", 'Arial', 'sans-serif' !important;
 }

@@ -3,7 +3,7 @@ import { Formik, Form, Field, FieldArray } from 'formik';
 import { makeStyles } from '@material-ui/core';
 import * as Yup from 'yup';
 import { useDispatch } from 'react-redux';
-import { addUserfuntion, editUserfuntion } from '../../../slices/addUserSlice';
+import { addUserfuntion, editUserfuntion, listUserfuntion } from '../../../slices/addUserSlice';
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -14,16 +14,15 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 const ValidationSchema = Yup.object().shape({
-        fullName: Yup.string().min(2, 'Too Short!').max(50, 'Too Long!').required('Required'),
-        email: Yup.string().email().min(2, 'Too Short!').max(50, 'Too Long!').required('Required'),
-        qbId: Yup.number().min(2, 'Too Short!').max(50, 'Too Long!').required('Required'),
-        designation: Yup.string().min(2, 'Too Short!').max(50, 'Too Long!').required('Required'),
+    fullName: Yup.string().min(2, 'Too Short!').max(25, 'Too Long!').required('Required'),
+    email: Yup.string().email().min(2, 'Too Short!').max(25, 'Too Long!').required('Required'),
+    qbId: Yup.number().positive().integer().min(1, 'Invalid min.').max(10000, 'Invalid mx.').required('Required'),
+    designation: Yup.string().min(2, 'Too Short!').max(25, 'Too Long!').required('Required'),
 });
 
 const availableSelection = ['admin', 'manager', 'user'];
 
 const UsersList = (props) => {
-    const classes = useStyles();
     const formRef = useRef() as any;
     const dispatch = useDispatch();
     const [submitted, setSubmitted] = useState(false);
@@ -34,64 +33,64 @@ const UsersList = (props) => {
         qbId: '',
         designation: '',
         role: '1',
-    }
+    };
 
     useEffect(() => {
         if (props.submitted) {
             if (formRef.current) {
                 setSubmitted(true);
-
-                formRef.current.handleSubmit();
+                checkValidation(formRef.current);
             }
-            //  handleSubmit();
         }
-
     }, [props.submitted, props.initialState]);
 
-
-    
     if (props.edit) {
-        initialValues = props.initialState;
+        initialValues = { ...props.initialState };
+        const index = availableSelection.findIndex((item) => item === props.initialState.role) + 1;
+        initialValues.role = index.toString();
     }
 
+    const checkValidation = async (form) => {
+        const res = await form.validateForm();
+        if (Object.keys(res).length > 0) {
+            props.submitError();
+        } else {
+            form.handleSubmit();
+        }
+    };
 
-
-
-    const onSubmit = async (values, { setSubmitting, resetForm }) => {
-        console.log('submitted');
+    const onSubmit = (values, {resetForm }) => {
         resetForm();
         if (props.edit) {
             const editValues = parseEditData(values);
             dispatch(editUserfuntion('/user/' + props.initialState.id, editValues));
         } else {
             parseData(values);
-            // dispatch(addUserfuntion('/user', values));
+            dispatch(addUserfuntion('/user', values));
         }
-        setSubmitting(false);
+
         props.toggleDialogBox(false);
     };
 
     const parseData = (values) => {
-        values.role = [availableSelection[values.role - 1]]
+        values.role = [availableSelection[values.role - 1]];
     };
 
     const parseEditData = (values) => {
-        if (values.role === props.initialState.role) {
-            values.role = [availableSelection[values.role - 1]]
+        const index = availableSelection.findIndex((item) => item === props.initialState.role) + 1;
+        if (values.role === index.toString()) {
         } else {
             values.newRole = [availableSelection[values.role - 1]];
-            if (props.initialState.role) {
-                values.removeRole = [availableSelection[props.initialState.role - 1]];
-            }
+            values.removeRole = [availableSelection[index - 1]];
         }
-        const { id, qbId, email, role, ...data } = values;
+        const { id, qbId, email, roleName, role, ...data } = values;
         return data;
     };
 
     return (
         <React.Fragment>
             <Formik
-                enableReinitialize={true} 
+                enableReinitialize={true}
                 innerRef={formRef}
                 initialValues={initialValues}
                 validationSchema={ValidationSchema}
@@ -118,10 +117,16 @@ const UsersList = (props) => {
                                     />
                                 </div>
                                 <div className="col-12 pt-2">
-                                    <label>QbId</label>
+                                    <label>QbId {errors.qbId}</label>
                                     <Field
                                         name="qbId"
                                         placeholder="Id"
+                                        onChange={(e) => {
+                                            const re = /^[0-9\b]+$/;
+                                            if (re.test(e.target.value)) {
+                                                handleChange(e);
+                                            }
+                                        }}
                                         className={errors.qbId && submitted ? 'input-danger' : ''}
                                     />
                                 </div>

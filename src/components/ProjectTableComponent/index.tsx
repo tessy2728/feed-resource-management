@@ -41,7 +41,7 @@ const TablePaginationActions = (props: TablePaginationActionsProps) => {
     const theme = useTheme();
     const dispatch = useDispatch();
     const usersList = useSelector((state: DefaultStore) => state.userCrud.users);
-    
+
     const { count, page, rowsPerPage, onChangePage } = props;
 
     const handleFirstPageButtonClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -66,9 +66,6 @@ const TablePaginationActions = (props: TablePaginationActionsProps) => {
 
     return (
         <div className={classes.root}>
-            <IconButton onClick={handleFirstPageButtonClick} disabled={page === 0} aria-label="first page">
-                {theme.direction === 'rtl' ? <LastPageIcon /> : <FirstPageIcon />}
-            </IconButton>
             <IconButton onClick={handleBackButtonClick} disabled={page === 0} aria-label="previous page">
                 {theme.direction === 'rtl' ? <KeyboardArrowRight /> : <KeyboardArrowLeft />}
             </IconButton>
@@ -79,19 +76,12 @@ const TablePaginationActions = (props: TablePaginationActionsProps) => {
             >
                 {theme.direction === 'rtl' ? <KeyboardArrowLeft /> : <KeyboardArrowRight />}
             </IconButton>
-            <IconButton
-                onClick={handleLastPageButtonClick}
-                disabled={page >= Math.ceil(count / rowsPerPage) - 1}
-                aria-label="last page"
-            >
-                {theme.direction === 'rtl' ? <FirstPageIcon /> : <LastPageIcon />}
-            </IconButton>
         </div>
     );
-}
+};
 
-const createData = (id: string, qbId: string, fullName: string, email: string, designation: string, role: string) => {
-    return { id, qbId, fullName, email, designation, role };
+const createData = (id: string, qbId: string, fullName: string, email: string, designation: string, roleName: string, role: string) => {
+    return { id, qbId, fullName, email, designation, roleName, role };
 };
 
 const useStyles2 = makeStyles({
@@ -111,7 +101,15 @@ const CustomPaginationActionsTable = (props) => {
     let rows = [];
     if (usersList.length > 0) {
         rows = usersList.map((item) =>
-            createData(item.id, item.qbId, item.fullName, item.email, item.designation, item.roles[0]),
+            createData(
+                item.id,
+                item.qbId,
+                item.fullName,
+                item.email,
+                item.designation,
+                item.roles.length > 0 ? item.roles[0].role.roleName : '',
+                item.roles.length > 0 ? item.roles[0].role.roleCode : '',
+            ),
         );
     }
     const classes = useStyles2();
@@ -133,8 +131,7 @@ const CustomPaginationActionsTable = (props) => {
     if (usersList.length > 0) {
         pagination = (
             <TablePagination
-                rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
-                colSpan={3}
+                rowsPerPageOptions={[]}
                 count={totalCount}
                 rowsPerPage={rowsPerPage}
                 page={page}
@@ -156,12 +153,22 @@ const CustomPaginationActionsTable = (props) => {
                 <Table className={classes.table} aria-label="custom pagination table">
                     <TableHead>
                         <TableRow>
-                            <TableCell>Id</TableCell>
-                            <TableCell align="left">Name</TableCell>
-                            <TableCell align="left">Email</TableCell>
-                            <TableCell align="left">Designation</TableCell>
-                            <TableCell align="left">Role</TableCell>
-                            <TableCell align="left">Actions</TableCell>
+                            <TableCell className="table-header">Id</TableCell>
+                            <TableCell className="table-header" align="left">
+                                Name
+                            </TableCell>
+                            <TableCell className="table-header" align="left">
+                                Email
+                            </TableCell>
+                            <TableCell className="table-header" align="left">
+                                Designation
+                            </TableCell>
+                            <TableCell className="table-header" align="left">
+                                Role
+                            </TableCell>
+                            <TableCell className="table-header" align="left">
+                                Actions
+                            </TableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
@@ -170,14 +177,14 @@ const CustomPaginationActionsTable = (props) => {
                             : rows
                         ).map((row: any) => (
                             <TableRow key={row.id}>
-                                <TableCell component="th" scope="row">
+                                <TableCell className="table-cell" component="th" scope="row">
                                     {row.qbId}
                                 </TableCell>
-                                <TableCell>{row.fullName}</TableCell>
-                                <TableCell>{row.email}</TableCell>
-                                <TableCell>{row.designation}</TableCell>
-                                <TableCell>{row.roles}</TableCell>
-                                <TableCell>
+                                <TableCell className="table-cell">{row.fullName}</TableCell>
+                                <TableCell className="table-cell">{row.email}</TableCell>
+                                <TableCell className="table-cell">{row.designation}</TableCell>
+                                <TableCell className="table-cell">{row.roleName}</TableCell>
+                                <TableCell className="table-cell">
                                     <button
                                         type="button"
                                         className={classes.btn_icon + ' btn-mini-primary'}
@@ -185,7 +192,11 @@ const CustomPaginationActionsTable = (props) => {
                                     >
                                         <EditIcon className="editIcon"></EditIcon>
                                     </button>
-                                    <button type="button" className={classes.btn_icon + ' btn-mini-secondary'}>
+                                    <button
+                                        type="button"
+                                        className={classes.btn_icon + ' btn-mini-secondary'}
+                                        onClick={() => props.deleteModal(row)}
+                                    >
                                         <DeleteIcon className="deleteIcon"></DeleteIcon>
                                     </button>
                                 </TableCell>
