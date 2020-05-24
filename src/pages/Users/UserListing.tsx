@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import ProjectTable from '../../components/ProjectTableComponent/index';
+import UserTable from '../../components/ProjectTableComponent/index';
 import UILayout from '../../components/UI-layout/UI-layout';
 import { MainContainer } from './UserStyle';
 import Dialog from '../../components/Popup/Popup';
@@ -55,10 +55,10 @@ const Projects = () => {
         <MainContainer>
             <UILayout addNew={togglePopup} heading="Users" btnText="Add User"></UILayout>
             <div className="table-container">
-                <ProjectTable
+                <UserTable
                     editModal={(data) => editData(data)}
                     deleteModal={(data) => deleteData(data)}
-                ></ProjectTable>
+                ></UserTable>
             </div>
             <Dialog state={open} toggleDialogBox={togglePopup} handleSubmit={submit} width="sm" heading="Add User">
                 <AddUser

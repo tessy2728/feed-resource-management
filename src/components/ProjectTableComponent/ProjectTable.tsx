@@ -39,8 +39,6 @@ interface TablePaginationActionsProps {
 const TablePaginationActions = (props: TablePaginationActionsProps) => {
     const classes = useStyles1();
     const theme = useTheme();
-    const dispatch = useDispatch();
-    const usersList = useSelector((state: DefaultStore) => state.userCrud.users);
     
     const { count, page, rowsPerPage, onChangePage } = props;
 
@@ -50,14 +48,10 @@ const TablePaginationActions = (props: TablePaginationActionsProps) => {
 
     const handleBackButtonClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         onChangePage(event, page - 1);
-        // const userList = dispatch(listUserfuntion('user/list?limit=2&skip=' + (page - 1) * 2));
     };
 
     const handleNextButtonClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         onChangePage(event, page + 1);
-        if (usersList.length < count) {
-            dispatch(listUserfuntion('user/list?limit=2&skip=' + (page + 1) * 2));
-        }
     };
 
     const handleLastPageButtonClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -66,9 +60,6 @@ const TablePaginationActions = (props: TablePaginationActionsProps) => {
 
     return (
         <div className={classes.root}>
-            <IconButton onClick={handleFirstPageButtonClick} disabled={page === 0} aria-label="first page">
-                {theme.direction === 'rtl' ? <LastPageIcon /> : <FirstPageIcon />}
-            </IconButton>
             <IconButton onClick={handleBackButtonClick} disabled={page === 0} aria-label="previous page">
                 {theme.direction === 'rtl' ? <KeyboardArrowRight /> : <KeyboardArrowLeft />}
             </IconButton>
@@ -79,19 +70,12 @@ const TablePaginationActions = (props: TablePaginationActionsProps) => {
             >
                 {theme.direction === 'rtl' ? <KeyboardArrowLeft /> : <KeyboardArrowRight />}
             </IconButton>
-            <IconButton
-                onClick={handleLastPageButtonClick}
-                disabled={page >= Math.ceil(count / rowsPerPage) - 1}
-                aria-label="last page"
-            >
-                {theme.direction === 'rtl' ? <FirstPageIcon /> : <LastPageIcon />}
-            </IconButton>
         </div>
     );
 }
 
-const createData = (id: string, qbId: string, fullName: string, email: string, designation: string, role: string) => {
-    return { id, qbId, fullName, email, designation, role };
+const createData = (id: string, projectName: string, projectType: string, createdBy: string) => {
+    return { id, projectName, projectType, createdBy };
 };
 
 const useStyles2 = makeStyles({
@@ -106,17 +90,17 @@ const useStyles2 = makeStyles({
 });
 
 const CustomPaginationActionsTable = (props) => {
-    const usersList = useSelector((state: DefaultStore) => state.userCrud.users);
-    const totalCount = useSelector((state: DefaultStore) => state.userCrud.count);
+    const projectsList = useSelector((state: DefaultStore) => state.projectCrud.projects);
+    const totalCount = useSelector((state: DefaultStore) => state.projectCrud.count);
     let rows = [];
-    if (usersList.length > 0) {
-        rows = usersList.map((item) =>
-            createData(item.id, item.qbId, item.fullName, item.email, item.designation, item.roles[0]),
+    if (projectsList.length > 0) {
+        rows = projectsList.map((item) =>
+            createData(item.id, item.projectName, item.projectType, item.createdBy.fullName),
         );
     }
     const classes = useStyles2();
     const [page, setPage] = React.useState(0);
-    const [rowsPerPage, setRowsPerPage] = React.useState(2);
+    const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
     const emptyRows = rowsPerPage - Math.min(rowsPerPage, rows.length - page * rowsPerPage);
 
@@ -130,11 +114,10 @@ const CustomPaginationActionsTable = (props) => {
     };
 
     let pagination: any = null;
-    if (usersList.length > 0) {
+    if (projectsList.length > 0) {
         pagination = (
             <TablePagination
-                rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
-                colSpan={3}
+                rowsPerPageOptions={[]}
                 count={totalCount}
                 rowsPerPage={rowsPerPage}
                 page={page}
@@ -150,18 +133,16 @@ const CustomPaginationActionsTable = (props) => {
     }
 
     let table: any = null;
-    if (usersList.length > 0) {
+    if (projectsList.length > 0) {
         table = (
             <TableContainer component={Paper}>
                 <Table className={classes.table} aria-label="custom pagination table">
                     <TableHead>
                         <TableRow>
-                            <TableCell>Id</TableCell>
-                            <TableCell align="left">Name</TableCell>
-                            <TableCell align="left">Email</TableCell>
-                            <TableCell align="left">Designation</TableCell>
-                            <TableCell align="left">Role</TableCell>
-                            <TableCell align="left">Actions</TableCell>
+                            <TableCell className="table-header" align="left">Name</TableCell>
+                            <TableCell className="table-header" align="left">Type</TableCell>
+                            <TableCell className="table-header" align="left">Created By</TableCell>
+                            <TableCell className="table-header" align="left">Actions</TableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
@@ -170,14 +151,12 @@ const CustomPaginationActionsTable = (props) => {
                             : rows
                         ).map((row: any) => (
                             <TableRow key={row.id}>
-                                <TableCell component="th" scope="row">
-                                    {row.qbId}
+                                <TableCell className="table-cell" component="th" scope="row">
+                                    {row.projectName}
                                 </TableCell>
-                                <TableCell>{row.fullName}</TableCell>
-                                <TableCell>{row.email}</TableCell>
-                                <TableCell>{row.designation}</TableCell>
-                                <TableCell>{row.roles}</TableCell>
-                                <TableCell>
+                                <TableCell className="table-cell">{row.projectType === 'TM' ? 'Time & Material': 'Fixed Cost'}</TableCell>
+                                <TableCell className="table-cell">{row.createdBy}</TableCell>
+                                <TableCell className="table-cell">
                                     <button
                                         type="button"
                                         className={classes.btn_icon + ' btn-mini-primary'}

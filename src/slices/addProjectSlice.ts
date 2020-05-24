@@ -5,24 +5,33 @@ import { authStart, authFinished, authFail } from './authSlice';
 
 const initialState = {
     projects: [],
-    count: 0
+    count: 0,
+    updating: false
 };
 
 const addProject = createSlice({
     name: 'project',
     initialState,
     reducers: {
-        projectsList(state: any, action) {
-            state.users = state.users.concat(action.payload.data);
+        projectsList(state, action) {
+            state.projects = state.projects.concat(action.payload.data);
             state.count = action.payload.count
         },
+        projectsCrudStart(state) {
+            state.updating = true;
+        },
+        projectsCrudEnd(state) {
+            state.updating = false;
+            state.projects = []; 
+        }
     },
 });
 
 export const { projectsList } = addProject.actions;
 export default addProject.reducer;
 
-export const addProjectfuntion = (url, data) => async (dispatch) => {
+export const addProjectfuntion = (data) => async (dispatch) => {
+    const url = 'project'
     try {
         dispatch(authStart());
         const response = await axios.post(url, data);
@@ -63,6 +72,23 @@ export const listProject = (url) => async (dispatch) => {
             count: response.totalCount
         }
         dispatch(projectsList(payload ));
+    } catch (error) {
+        dispatch(authFail(error));
+        dispatch(
+            showToaster({
+                message: 'Unable to sign in. Please try again.',
+            }),
+        );
+        return error;
+    }
+};
+
+
+export const deleteProject = (url, data) => async (dispatch) => {
+    try {
+        dispatch(authStart());
+        await axios.delete(url, {data});
+        dispatch(authFinished());
     } catch (error) {
         dispatch(authFail(error));
         dispatch(

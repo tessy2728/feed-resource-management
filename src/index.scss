@@ -119,32 +119,32 @@ select:disabled {
     color: rgb(50, 118, 177);
 }
 
-.btn-mini-primary{
-  border: 1px solid #283144;
-  background:rgb(255, 255, 255);
+.btn-mini-primary {
+    border: 1px solid #283144;
+    background: rgb(255, 255, 255);
     border-radius: 50%;
     padding: 6px 12px;
     margin-right: 10px;
 }
-.btn-mini-primary:hover{
-  border: 1px solid #283144;
-  background:rgb(50, 118, 177);
+.btn-mini-primary:hover {
+    border: 1px solid #283144;
+    background: rgb(50, 118, 177);
 }
-.btn-mini-primary:focus{
+.btn-mini-primary:focus {
     outline: none !important;
 }
 
-.btn-mini-secondary{
-  border: 1px solid rgb(50, 118, 177);
-  background:rgb(255, 255, 255);
-  border-radius: 50%;
-  padding: 6px 12px;
+.btn-mini-secondary {
+    border: 1px solid rgb(50, 118, 177);
+    background: rgb(255, 255, 255);
+    border-radius: 50%;
+    padding: 6px 12px;
 }
-.btn-mini-secondary:hover{
-  border: 1px solid rgb(50, 118, 177);
-  background:#283144;
+.btn-mini-secondary:hover {
+    border: 1px solid rgb(50, 118, 177);
+    background: #283144;
 }
-.btn-mini-secondary:focus{
+.btn-mini-secondary:focus {
     outline: none !important;
 }
 label {
@@ -153,9 +153,34 @@ label {
 .table-cell {
     padding: 8px 16px !important;
     font-weight: 500 !important;
-    font-family: 'Montserrat', "Helvetica Neue", 'Arial', 'sans-serif' !important;
+    font-family: 'Montserrat', 'Helvetica Neue', 'Arial', 'sans-serif' !important;
 }
 .table-header {
     font-weight: 600 !important;
-    font-family: 'Montserrat', "Helvetica Neue", 'Arial', 'sans-serif' !important;
+    font-family: 'Montserrat', 'Helvetica Neue', 'Arial', 'sans-serif' !important;
+}
+.TextField {
+    width: 100% !important;
+    padding: 10px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgb(212, 212, 212) !important;
+    color: rgb(70, 132, 186) !important;
+    font-weight: 600 !important;
+    background: rgb(255, 255, 255) !important;
+    input:focus {
+        border: none;
+    }
+    input::placeholder {
+        color: #aba0a0;
+    }
+    .MuiInputBase-root {
+        font-size: 0.9rem;
+        color: rgb(70, 132, 186) !important;
+    }
+}
+.MuiInput-underline:before {
+    display: none;
+}
+.MuiInput-underline:after {
+    display: none;
 }
