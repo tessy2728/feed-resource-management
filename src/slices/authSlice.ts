@@ -25,12 +25,12 @@ const auth = createSlice({
             state.loading = false;
         },
         authSuccess(state, action) {
-            const { name, token } = action.payload;
+            const { name, token, email, picture, refreshToken } = action.payload;
             state.name = name;
             state.accessToken = token;
             state.isSignedIn = true;
             state.loading = false;
-            setUserSession({ name, accessToken: token });
+            setUserSession({ name, accessToken: token, email, picture, refreshToken });
         },
         authFail(state, action) {
             state.error = action.payload
@@ -54,7 +54,10 @@ export const signIn = ( url ) => async (dispatch) => {
         const response = await axios.get(url);
         const payload = {
             name: response.data.name,
-            token: response.data.token
+            token: response.data.token,
+            email: response.data.email,
+            picture: response.data.picture,
+            refreshToken: response.data.refreshToken
         }
         dispatch(authSuccess(payload));
     } catch (error) {

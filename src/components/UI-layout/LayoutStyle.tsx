@@ -3,7 +3,6 @@ import styled from 'styled-components';
 export const Layout = styled.div`
     min-height: 27vh;
     background-color: #172b3b;
-    margin-top: 4rem;
     padding: 2rem;
     display: flex;
     align-items: center;
@@ -48,11 +47,15 @@ export const Layout = styled.div`
         padding: 10px 22px;
     }
     .btn-add {
-        background-color: #33c2f8;
+        background-color: #61DAFB;
         border-radius: 5px;
         color: black;
         font-size: 1rem;
         font-weight: 500;
         min-width: 10rem;
+        font-family: 'Muli', sans-serif;
+        &:hover {
+            background-color: #33c2f8;
+        }
     }
 `;

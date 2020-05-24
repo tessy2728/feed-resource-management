@@ -23,4 +23,7 @@ export interface UserAuth {
     isSignedIn?: boolean;
     loading?: boolean;
     error?: any;
+    email?: string;
+    refreshToken?: string;
+    picture?: any;
 }

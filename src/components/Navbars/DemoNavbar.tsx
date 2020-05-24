@@ -1,174 +1,41 @@
-import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import {
-  Collapse,
-  Navbar,
-  NavbarToggler,
-  NavbarBrand,
-  Nav,
-  NavItem,
-  Dropdown,
-  DropdownToggle,
-  DropdownMenu,
-  DropdownItem,
-  Container,
-  InputGroup,
-  InputGroupText,
-  InputGroupAddon,
-  Input
-} from "reactstrap";
-import routes from "../../router";
-type HeaderState = {
-  isOpen: boolean,
-  dropdownOpen: boolean,
-  color: string
-};
-const  Header = (props) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [color, setColor] = useState('transparent');
+import React from 'react';
+import Button from '@material-ui/core/Button';
+import Menu from '@material-ui/core/Menu';
+import MenuItem from '@material-ui/core/MenuItem';
+import { MainContainer } from './Styles';
+import KeyboardArrowDownIcon from '@material-ui/icons/KeyboardArrowDown';
 
-  // state = {
-  //   isOpen: false,
-  //   dropdownOpen: false,
-  //   color: "transparent"
-  // };
-  // const sidebarToggle = React.createRef();
-  const toggle = () => {
-    if (isOpen) {
-      setColor('transparent');
-    } else {
-      setColor('white');
-    }
-    setIsOpen(!isOpen);
-  };
-  const dropdownToggle = e => {
-    setDropdownOpen(!isOpen);
-  };
-  const getBrand = () => {
-    var name;
-    routes.map((p, key) => {
-      let prop;
-      prop = {...p};
-      if (prop.collapse) {
-        prop.views.map((prop, key) => {
-          if (prop.path === props.location.pathname) {
-            name = prop.name;
-          }
-          return null;
-        });
-      } else {
-        if (prop.redirect) {
-          if (prop.path === props.location.pathname) {
-            name = prop.name;
-          }
-        } else {
-          if (prop.path === props.location.pathname) {
-            name = prop.name;
-          }
-        }
-      }
-      return null;
-    });
-    return name;
-  };
-  const openSidebar = () => {
-    document.documentElement.classList.toggle("nav-open");
-    // this.sidebarToggle.current.classList.toggle("toggled");
-  };
-  // function that adds color white/transparent to the navbar on resize (this is for the collapse)
-  const updateColor = () => {
-    if (window.innerWidth < 993 && isOpen) {
-      setColor('white');
-    } else {
-      setColor('transparent');
+const SimpleMenu = () => {
+    const profileData = JSON.parse(localStorage.getItem('Feed_portal') || '{}');
+    let imageUrl = profileData.picture;
+    let fullName = profileData.name;
+    const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 
-    }
-  };
-  useEffect( () => {
-    window.addEventListener("resize", updateColor);
-  },[]);
-    return  (
-      <Navbar
-        color={
-          props.location.pathname.indexOf("full-screen-maps") !== -1
-            ? "white"
-            : color
-        }
-        expand="lg"
-        className={
-          props.location.pathname.indexOf("full-screen-maps") !== -1
-            ? "navbar-absolute fixed-top"
-            : "navbar-absolute fixed-top " +
-              (color === "transparent" ? "navbar-transparent " : "")
-        }
-      >
-        <Container fluid>
-          <div className="navbar-wrapper">
-            <div className="navbar-toggle">
-              <button
-                type="button"
-                //ToDo
-                // ref={this.sidebarToggle}
-                className="navbar-toggler"
-                onClick={() => openSidebar()}
-              >
-                <span className="navbar-toggler-bar bar1" />
-                <span className="navbar-toggler-bar bar2" />
-                <span className="navbar-toggler-bar bar3" />
-              </button>
+    const handleClick = (event) => {
+        setAnchorEl(event.currentTarget);
+    };
+
+    const handleClose = () => {
+        setAnchorEl(null);
+    };
+
+    return (
+        <MainContainer>
+            <div className="navbar-container">
+                <div className="dropdown-container">
+                    <div className="image-container">
+                        <img src={imageUrl} alt="Profile" />
+                    </div>
+                    <div className="name-container" onClick={handleClick}>{fullName}
+                    <KeyboardArrowDownIcon className="caret-icon"></KeyboardArrowDownIcon></div>
+                </div>
+                <Menu id="simple-menu" anchorEl={anchorEl} keepMounted open={Boolean(anchorEl)} onClose={handleClose}>
+                    <MenuItem onClick={handleClose}>Profile</MenuItem>
+                    <MenuItem onClick={handleClose}>Logout</MenuItem>
+                </Menu>
             </div>
-            <NavbarBrand href="/">{getBrand()}</NavbarBrand>
-          </div>
-          <NavbarToggler onClick={toggle}>
-            <span className="navbar-toggler-bar navbar-kebab" />
-            <span className="navbar-toggler-bar navbar-kebab" />
-            <span className="navbar-toggler-bar navbar-kebab" />
-          </NavbarToggler>
-          <Collapse isOpen={isOpen} navbar className="justify-content-end">
-            <form>
-              <InputGroup className="no-border">
-                <Input placeholder="Search..." />
-                <InputGroupAddon addonType="append">
-                  <InputGroupText>
-                    <i className="now-ui-icons ui-1_zoom-bold" />
-                  </InputGroupText>
-                </InputGroupAddon>
-              </InputGroup>
-            </form>
-            <Nav navbar>
-              <NavItem>
-                <Link to="#pablo" className="nav-link">
-                  <i className="now-ui-icons media-2_sound-wave" />
-                  <p>
-                    <span className="d-lg-none d-md-block">Stats</span>
-                  </p>
-                </Link>
-              </NavItem>
-              <Dropdown nav isOpen={dropdownOpen} toggle={e => dropdownToggle(e)}>
-                <DropdownToggle caret nav>
-                  <i className="now-ui-icons location_world" />
-                  <p>
-                    <span className="d-lg-none d-md-block">Some Actions</span>
-                  </p>
-                </DropdownToggle>
-                <DropdownMenu right>
-                  <DropdownItem tag="a">Action</DropdownItem>
-                  <DropdownItem tag="a">Another Action</DropdownItem>
-                  <DropdownItem tag="a">Something else here</DropdownItem>
-                </DropdownMenu>
-              </Dropdown>
-              <NavItem>
-                <Link to="#pablo" className="nav-link">
-                  <i className="now-ui-icons users_single-02" />
-                  <p>
-                    <span className="d-lg-none d-md-block">Account</span>
-                  </p>
-                </Link>
-              </NavItem>
-            </Nav>
-          </Collapse>
-        </Container>
-      </Navbar>);
-}
-export default Header;
+        </MainContainer>
+    );
+};
+
+export default SimpleMenu;
