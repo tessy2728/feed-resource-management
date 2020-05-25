@@ -118,7 +118,7 @@ const CustomPaginationActionsTable = (props) => {
         pagination = (
             <TablePagination
                 rowsPerPageOptions={[]}
-                count={totalCount}
+                count={totalCount ? totalCount: 0}
                 rowsPerPage={rowsPerPage}
                 page={page}
                 SelectProps={{

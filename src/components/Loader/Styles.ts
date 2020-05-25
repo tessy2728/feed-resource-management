@@ -1,59 +1,88 @@
 import styled from 'styled-components';
 
 export const MainContainer = styled.div`
-.container {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	min-height: 100vh;
-	background-color: black;
-	opacity: .5;
-}
+    #fury-splash-screen {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #13293d;
+        z-index: 99999;
+        pointer-events: none;
+        min-height: 100vh;
+    }
 
-.loader {
-	max-width: 15rem;
-	width: 100%;
-	height: auto;
-	stroke-linecap: round;
-}
+    #fury-splash-screen > .wrapper-loader {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        -webkit-transform: translate(-50%, -50%);
+    }
 
-circle {
-	fill: none;
-	stroke-width: 3.5;
-	animation-name: preloader;
-	animation-duration: 3s;
-	animation-iteration-count: infinite;
-	animation-timing-function: ease-in-out;
-	transform-origin: 170px 170px;
-	will-change: transform;
+    @-webkit-keyframes ball-scale-multiple {
+        0% {
+            -webkit-transform: scale(0);
+            transform: scale(0);
+            opacity: 0;
+        }
+        5% {
+            opacity: 1;
+        }
+        100% {
+            -webkit-transform: scale(1);
+            transform: scale(1);
+            opacity: 0;
+        }
+    }
 
-	&:nth-of-type(1) {
-		stroke-dasharray: 550px;
-	}
+    @keyframes ball-scale-multiple {
+        0% {
+            -webkit-transform: scale(0);
+            transform: scale(0);
+            opacity: 0;
+        }
+        5% {
+            opacity: 1;
+        }
+        100% {
+            -webkit-transform: scale(1);
+            transform: scale(1);
+            opacity: 0;
+        }
+    }
 
-	&:nth-of-type(2) {
-		stroke-dasharray: 500px;
-	}
+    .ball-scale-multiple {
+        position: relative;
+        -webkit-transform: translateY(-30px);
+        transform: translateY(-30px);
+    }
 
-	&:nth-of-type(3) {
-		stroke-dasharray: 450px;
-	}
+    .ball-scale-multiple > div:nth-child(2) {
+        -webkit-animation-delay: -0.4s;
+        animation-delay: -0.4s;
+    }
 
-	&:nth-of-type(4) {
-		stroke-dasharray: 300px;
-	}
+    .ball-scale-multiple > div:nth-child(3) {
+        -webkit-animation-delay: -0.2s;
+        animation-delay: -0.2s;
+    }
 
-	@for $i from 1 through 4 {
-		&:nth-of-type(#{$i}) {
-			animation-delay: -#{$i * 0.15}s;
-		}
-	}
-}
-
-@keyframes preloader {
-	50% {
-		transform: rotate(360deg);
-	}
-}
-
+    .ball-scale-multiple > div {
+        background-color: #fff;
+        border-radius: 100%;
+        -webkit-animation-fill-mode: both;
+        animation-fill-mode: both;
+        position: absolute;
+        left: -30px;
+        top: 0;
+        opacity: 0;
+        margin: 0;
+        width: 60px;
+        height: 60px;
+        -webkit-animation: ball-scale-multiple 1s 0s linear infinite;
+        animation: ball-scale-multiple 1s 0s linear infinite;
+    }
 `;

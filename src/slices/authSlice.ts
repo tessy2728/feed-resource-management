@@ -33,7 +33,7 @@ const auth = createSlice({
             setUserSession({ name, accessToken: token, email, picture, refreshToken });
         },
         authFail(state, action) {
-            state.error = action.payload
+            state.error = action.payload;
             state.loading = false;
         },
         getLogoutSuccess(state) {
@@ -48,7 +48,7 @@ const auth = createSlice({
 export const { authStart, authSuccess, authFail, getLogoutSuccess, authFinished } = auth.actions;
 export default auth.reducer;
 
-export const signIn = ( url ) => async (dispatch) => {
+export const signIn = (url) => async (dispatch) => {
     try {
         dispatch(authStart());
         const response = await axios.get(url);
@@ -57,8 +57,8 @@ export const signIn = ( url ) => async (dispatch) => {
             token: response.data.token,
             email: response.data.email,
             picture: response.data.picture,
-            refreshToken: response.data.refreshToken
-        }
+            refreshToken: response.data.refreshToken,
+        };
         dispatch(authSuccess(payload));
     } catch (error) {
         dispatch(authFail(error));
@@ -80,14 +80,10 @@ export const authCheckState = () => {
     };
 };
 
-
-export const logout = () => async (dispatch, getState) => {
-    dispatch(getLogoutSuccess());
-    dispatch(showToaster({ message: 'Sign out successful' }));
-
+export const logout = () => async (dispatch) => {
     try {
-
-        await axios.delete('/logout/', {
-        });
+        await axios.get('sso​/auth​/logout');
+        dispatch(getLogoutSuccess());
+        dispatch(showToaster({ message: 'Sign out successful' }));
     } catch (error) {}
 };

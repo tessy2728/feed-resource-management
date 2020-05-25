@@ -23,11 +23,15 @@ const addUser = createSlice({
         usersCrudEnd(state) {
             state.updating = false;
             state.users = []; 
+        },
+        usersListSearch(state, action) {
+            state.users = (action.payload.data);
+            state.count = action.payload.count
         }
     },
 });
 
-export const { usersList, usersCrudEnd, usersCrudStart  } = addUser.actions;
+export const { usersList, usersCrudEnd, usersCrudStart, usersListSearch  } = addUser.actions;
 export default addUser.reducer;
 
 export const addUserfuntion = (url, data) => async (dispatch) => {
@@ -77,6 +81,27 @@ export const listUserfuntion = (url) => async (dispatch) => {
             count: response.totalCount
         }
         dispatch(usersList(payload ));
+    } catch (error) {
+        dispatch(authFail(error));
+        dispatch(
+            showToaster({
+                message: 'Unable to sign in. Please try again.',
+            }),
+        );
+        return error;
+    }
+};
+
+export const searchUserfuntion = (url) => async (dispatch) => {
+    try {
+        dispatch(authStart());
+        const response: any = await axios.get(url);
+        dispatch(authFinished());
+        const payload = {
+            data: response.data,
+            count: response.totalCount
+        }
+        dispatch(usersListSearch(payload));
     } catch (error) {
         dispatch(authFail(error));
         dispatch(

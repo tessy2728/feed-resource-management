@@ -4,12 +4,16 @@ import Menu from '@material-ui/core/Menu';
 import MenuItem from '@material-ui/core/MenuItem';
 import { MainContainer } from './Styles';
 import KeyboardArrowDownIcon from '@material-ui/icons/KeyboardArrowDown';
+import { useDispatch } from 'react-redux';
+import { logout } from '../../slices/authSlice';
+
 
 const SimpleMenu = () => {
     const profileData = JSON.parse(localStorage.getItem('Feed_portal') || '{}');
     let imageUrl = profileData.picture;
     let fullName = profileData.name;
     const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+    const dispatch = useDispatch();
 
     const handleClick = (event) => {
         setAnchorEl(event.currentTarget);
@@ -19,6 +23,10 @@ const SimpleMenu = () => {
         setAnchorEl(null);
     };
 
+    const logout = () => {
+        dispatch(logout());
+    };
+
     return (
         <MainContainer>
             <div className="navbar-container">
@@ -26,12 +34,21 @@ const SimpleMenu = () => {
                     <div className="image-container">
                         <img src={imageUrl} alt="Profile" />
                     </div>
-                    <div className="name-container" onClick={handleClick}>{fullName}
-                    <KeyboardArrowDownIcon className="caret-icon"></KeyboardArrowDownIcon></div>
+                    <div className="name-container" onClick={handleClick}>
+                        {fullName}
+                        <KeyboardArrowDownIcon className="caret-icon"></KeyboardArrowDownIcon>
+                    </div>
                 </div>
                 <Menu id="simple-menu" anchorEl={anchorEl} keepMounted open={Boolean(anchorEl)} onClose={handleClose}>
                     <MenuItem onClick={handleClose}>Profile</MenuItem>
-                    <MenuItem onClick={handleClose}>Logout</MenuItem>
+                    <MenuItem
+                        onClick={() => {
+                            handleClose();
+                            logout();
+                        }}
+                    >
+                        Logout
+                    </MenuItem>
                 </Menu>
             </div>
         </MainContainer>

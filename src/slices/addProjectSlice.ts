@@ -14,7 +14,7 @@ const addProject = createSlice({
     initialState,
     reducers: {
         projectsList(state, action) {
-            state.projects = state.projects.concat(action.payload.data);
+            state.projects = (action.payload.data);
             state.count = action.payload.count
         },
         projectsCrudStart(state) {

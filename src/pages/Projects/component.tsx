@@ -6,6 +6,7 @@ import Dialog from '../../components/Popup/Popup';
 import AddProject from './Add-Projects/component';
 import { useDispatch } from 'react-redux';
 import { listProject, deleteProject, editProject } from '../../slices/addProjectSlice';
+import * as _ from 'lodash';
 
 const Projects = () => {
     const [open, setOpen] = useState(false);
@@ -39,18 +40,40 @@ const Projects = () => {
         setSubmitted(false);
     };
 
-    const deleteData = async (data) => {
+    const deleteData = (data) => {
         let ids: any = [];
         ids.push(data.id)
         const deleteData = {
             ids
         }
-        await dispatch(deleteProject('project/remove', deleteData));
+        dispatch(deleteProject('project/remove', deleteData));
     }
+
+    const searchProjects = (e) => {
+        e.persist();
+        const param = e.target.value;
+        dispatch(listProject('project?limit=50&skip=0&search=param'));
+    }
+
+    const searchProject = (event) => {
+        /* signal to React not to nullify the event object */
+        event.persist();
+        
+          const debouncedFn =  _.debounce(() => {
+             let searchString = event.target.value;
+             if (searchString !== '') {
+                 dispatch(listProject('project?limit=50&skip=0&search=' + searchString))
+             } else {
+                dispatch(listProject('project?limit=50&skip=0'));
+             }
+          }, 500);
+        debouncedFn();
+    }
+
 
     return (
         <MainContainer>
-            <UILayout addNew={togglePopup} heading="Projects" btnText="Add Project"></UILayout>
+            <UILayout addNew={togglePopup} heading="Projects" btnText="Add Project" searchString={(e) => searchProject(e)}></UILayout>
             <div className="table-container">
                 <ProjectTable
                     editModal={(data) => editData(data)}

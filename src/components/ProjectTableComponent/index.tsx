@@ -56,7 +56,7 @@ const TablePaginationActions = (props: TablePaginationActionsProps) => {
     const handleNextButtonClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         onChangePage(event, page + 1);
         if (usersList.length < count) {
-            dispatch(listUserfuntion('user/list?limit=2&skip=' + (page + 1) * 2));
+            dispatch(listUserfuntion('user/list?limit=10&skip=' + (page + 1) * 10));
         }
     };
 
@@ -114,7 +114,7 @@ const CustomPaginationActionsTable = (props) => {
     }
     const classes = useStyles2();
     const [page, setPage] = React.useState(0);
-    const [rowsPerPage, setRowsPerPage] = React.useState(2);
+    const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
     const emptyRows = rowsPerPage - Math.min(rowsPerPage, rows.length - page * rowsPerPage);
 
@@ -132,7 +132,7 @@ const CustomPaginationActionsTable = (props) => {
         pagination = (
             <TablePagination
                 rowsPerPageOptions={[]}
-                count={totalCount}
+                count={totalCount ? totalCount: 0}
                 rowsPerPage={rowsPerPage}
                 page={page}
                 SelectProps={{

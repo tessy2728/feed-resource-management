@@ -4,7 +4,7 @@ import Autocomplete from '@material-ui/lab/Autocomplete';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import axios from '../../core/axios/index';
 
-interface CountryType {
+interface UserType {
     fullName: string;
 }
 
@@ -16,7 +16,7 @@ function sleep(delay = 0) {
 
 const Asynchronous = (props) => {
     const [open, setOpen] = React.useState(false);
-    const [options, setOptions] = React.useState<CountryType[]>([]);
+    const [options, setOptions] = React.useState<UserType[]>([]);
     const loading = open && options.length === 0;
 
     React.useEffect(() => {
@@ -26,14 +26,14 @@ const Asynchronous = (props) => {
             return undefined;
         }
 
-        (async () => {
-            const response = await axios.get('user/list?limit=20&skip=0');
-            await sleep(1e3); // For demo purposes.
-            const users = await response.data;
-            if (active) {
-                setOptions(Object.keys(users).map((key) => users[key]) as CountryType[]);
-            }
-        })();
+        // (async () => {
+        //     const response = await axios.get('user/list?limit=20&skip=0&search=');
+        //     await sleep(1e3); // For demo purposes.
+        //     const users = await response.data;
+        //     if (active) {
+        //         setOptions(Object.keys(users).map((key) => users[key]) as CountryType[]);
+        //     }
+        // })();
 
         return () => {
             active = false;
@@ -46,6 +46,18 @@ const Asynchronous = (props) => {
         }
     }, [open]);
 
+    const onChangeHandle = async (value) => {
+        let response: any = [];
+        if (value.target.value !== '') {
+            response = await axios.get('user/list?limit=20&skip=0&search=' + value.target.value);
+        } else {
+            response = await axios.get('user/list?limit=20&skip=0');
+        }
+
+        const users = await response.data;
+        setOptions(Object.keys(users).map((key) => users[key]) as UserType[]);
+    };
+
     return (
         <Autocomplete
             id="asynchronous-demo"
@@ -57,15 +69,16 @@ const Asynchronous = (props) => {
             onClose={() => {
                 setOpen(false);
             }}
+            onInputChange={onChangeHandle}
             getOptionSelected={(option, value) => option.fullName === value.fullName}
             getOptionLabel={(option) => option.fullName}
             options={options}
             loading={loading}
             onChange={(event, val) => {
-                if (val.id) {
-                    props.onChange(val.id)}
+                if (val && val.id) {
+                    props.onChange(val.id);
                 }
-            }
+            }}
             // onChange={props.onChange}
             renderInput={(params) => (
                 <TextField

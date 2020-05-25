@@ -15,7 +15,7 @@ const layout = (props) => {
                 </div>
                 <div className="search-container">
                     <SearchIcon className="search-icon"></SearchIcon>
-                    <input type="text" placeholder="Search.." className="filter-text" />
+                    <input type="text" placeholder="Search.." className="filter-text" onChange={(e) => props.searchString(e)}/>
                 </div>
                 <div className="add-button-container">
                     <button className="btn btn-add" onClick={() => props.addNew(true)}>

@@ -4,9 +4,11 @@ import UILayout from '../../components/UI-layout/UI-layout';
 import { MainContainer } from './UserStyle';
 import Dialog from '../../components/Popup/Popup';
 import AddUser from './Add-users/component';
-import { listUserfuntion, deleteUserfuntion } from '../../slices/addUserSlice';
+import { listUserfuntion, deleteUserfuntion, searchUserfuntion } from '../../slices/addUserSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { DefaultStore } from '../../core/model/store.model';
+import * as _ from 'lodash';
+
 
 const Projects = () => {
     const [open, setOpen] = useState(false);
@@ -18,7 +20,7 @@ const Projects = () => {
 
     useEffect(() => {
         if (!isCrud)
-        dispatch(listUserfuntion('user/list?limit=2&skip=0'));
+        dispatch(listUserfuntion('user/list?limit=10&skip=0'));
     }, [isCrud]);
 
     const togglePopup = (value) => {
@@ -42,18 +44,34 @@ const Projects = () => {
         setSubmitted(false);
     };
 
-    const deleteData = async (data) => {
+    const deleteData = (data) => {
         let ids: any = [];
         ids.push(data.id)
         const deleteData = {
             ids
         }
-        await dispatch(deleteUserfuntion('user/remove', deleteData));
+        dispatch(deleteUserfuntion('user/remove', deleteData));
+    }
+
+
+    const searchUser = (event) => {
+        /* signal to React not to nullify the event object */
+        event.persist();
+        
+          const debouncedFn =  _.debounce(() => {
+             let searchString = event.target.value;
+             if (searchString !== '') {
+                 dispatch(searchUserfuntion('user/list?limit=5&skip=0&search=' + searchString))
+             } else {
+                dispatch(listUserfuntion('user/list?limit=10&skip=0'));
+             }
+          }, 500);
+        debouncedFn();
     }
 
     return (
         <MainContainer>
-            <UILayout addNew={togglePopup} heading="Users" btnText="Add User"></UILayout>
+            <UILayout addNew={togglePopup} heading="Users" btnText="Add User" searchString={(e) => searchUser(e)}></UILayout>
             <div className="table-container">
                 <UserTable
                     editModal={(data) => editData(data)}

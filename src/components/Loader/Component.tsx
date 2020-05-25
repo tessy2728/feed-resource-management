@@ -1,19 +1,26 @@
 import React from 'react';
 import { MainContainer } from './Styles';
+import { useSelector } from 'react-redux';
+import { DefaultStore } from '../../core/model/store.model';
 
 const Loader = () => {
+    const loading = useSelector((state: DefaultStore) => state.auth.loading);
+    if (!loading) {
+        return null
+    }
     return (
         <MainContainer>
-            <div className="container">
-                <svg className="loader" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 340">
-                    <circle cx="170" cy="170" r="160" stroke="#121212" />
-                    <circle cx="170" cy="170" r="135" stroke="#61DAFB" />
-                    <circle cx="170" cy="170" r="110" stroke="#121212" />
-                    <circle cx="170" cy="170" r="85" stroke="#61DAFB" />
-                </svg>
+            <div id="fury-splash-screen">
+                <div className="wrapper-loader">
+                    <div className="ball-scale-multiple">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
             </div>
         </MainContainer>
     );
 };
 
-export default Loader;
+export default React.memo(Loader);
