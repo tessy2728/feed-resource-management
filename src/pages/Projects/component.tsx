@@ -4,9 +4,10 @@ import UILayout from '../../components/UI-layout/UI-layout';
 import { MainContainer } from './ProjectsStyle';
 import Dialog from '../../components/Popup/Popup';
 import AddProject from './Add-Projects/component';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { listProject, deleteProject, editProject } from '../../slices/addProjectSlice';
 import * as _ from 'lodash';
+import { DefaultStore } from '../../core/model/store.model';
 
 const Projects = () => {
     const [open, setOpen] = useState(false);
@@ -14,10 +15,13 @@ const Projects = () => {
     const [edit, setEdit] = useState(false);
     const [initialState, setInitialState] = useState([]);
     const dispatch = useDispatch();
+    const  isCrud  = useSelector((state: DefaultStore) => state.projectCrud.updating);
 
     useEffect(() => {
-        dispatch(listProject('project?limit=50&skip=0'));
-    }, []);
+        if (!isCrud) {
+            dispatch(listProject('project?limit=50&skip=0'));
+        }
+    }, [isCrud]);
 
     const togglePopup = (value) => {
         setOpen(value);

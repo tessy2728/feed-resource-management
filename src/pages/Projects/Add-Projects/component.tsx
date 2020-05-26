@@ -5,7 +5,7 @@ import HighlightOffRoundedIcon from '@material-ui/icons/HighlightOffRounded';
 import * as Yup from 'yup';
 import AutoComplete from '../../../components/AutoComplete/Component';
 import { useDispatch } from 'react-redux';
-import { addProjectfuntion } from '../../../slices/addProjectSlice';
+import { addProjectfuntion, listProject } from '../../../slices/addProjectSlice';
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -14,7 +14,7 @@ const useStyles = makeStyles((theme) => ({
         padding: '10px 0 50px 0',
     },
     btn_add: {
-        backgroundColor: '#33c2f8',
+        backgroundColor: '#61DAFB',
         borderRadius: '5px',
         color: 'black',
         fontSize: '1rem',
@@ -22,6 +22,7 @@ const useStyles = makeStyles((theme) => ({
         fontWeight: 500,
         margin: '0',
         padding: '10px 22px',
+        border: 'none'
     },
     btn_remove: {
         padding: '0',
@@ -171,7 +172,7 @@ const FriendList = (props) => {
                                                     <button
                                                         type="button"
                                                         disabled={selectedType !== 'TM'}
-                                                        className={classes.btn_add + ' btn '}
+                                                        className={classes.btn_add + ' btn_add'}
                                                         onClick={() => {
                                                             arrayHelpers.push({
                                                                 userId: '',

@@ -4,7 +4,7 @@ import UILayout from '../../components/UI-layout/UI-layout';
 import { MainContainer } from './UserStyle';
 import Dialog from '../../components/Popup/Popup';
 import AddUser from './Add-users/component';
-import { listUserfuntion, deleteUserfuntion, searchUserfuntion } from '../../slices/addUserSlice';
+import { listUserfuntion, deleteUserfuntion, searchUserfuntion, clearState } from '../../slices/addUserSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { DefaultStore } from '../../core/model/store.model';
 import * as _ from 'lodash';
@@ -21,6 +21,9 @@ const Projects = () => {
     useEffect(() => {
         if (!isCrud)
         dispatch(listUserfuntion('user/list?limit=10&skip=0'));
+        return () => {
+            dispatch(clearState());
+          };
     }, [isCrud]);
 
     const togglePopup = (value) => {
@@ -63,7 +66,7 @@ const Projects = () => {
              if (searchString !== '') {
                  dispatch(searchUserfuntion('user/list?limit=5&skip=0&search=' + searchString))
              } else {
-                dispatch(listUserfuntion('user/list?limit=10&skip=0'));
+                dispatch(searchUserfuntion('user/list?limit=10&skip=0'));
              }
           }, 500);
         debouncedFn();

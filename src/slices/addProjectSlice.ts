@@ -27,14 +27,16 @@ const addProject = createSlice({
     },
 });
 
-export const { projectsList } = addProject.actions;
+export const { projectsList, projectsCrudStart, projectsCrudEnd } = addProject.actions;
 export default addProject.reducer;
 
 export const addProjectfuntion = (data) => async (dispatch) => {
     const url = 'project'
     try {
         dispatch(authStart());
+        dispatch(projectsCrudStart());
         const response = await axios.post(url, data);
+        dispatch(projectsCrudEnd());
         dispatch(authFinished());
     } catch (error) {
         dispatch(authFail(error));

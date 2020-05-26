@@ -52,6 +52,10 @@ export const addUserfuntion = (url, data) => async (dispatch) => {
     }
 };
 
+export const clearState = () => (dispatch) => {
+    dispatch(usersCrudEnd());
+};
+
 export const editUserfuntion = (url, data) => async (dispatch) => {
 
     try {

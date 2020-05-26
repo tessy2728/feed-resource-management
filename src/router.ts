@@ -11,13 +11,6 @@ import InvoiceGenerator from './pages/Invoice Trcker/component';
 
 var dashRoutes = [
   {
-    path: "/dashboard",
-    name: "Dashboard",
-    icon: "design_app",
-    component: Dashboard,
-    layout: "/home"
-  },
-  {
     path: "/user-page",
     name: "Users",
     icon: "users_single-02",

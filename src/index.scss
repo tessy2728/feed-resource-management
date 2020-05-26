@@ -184,3 +184,9 @@ label {
 .MuiInput-underline:after {
     display: none;
 }
+
+.btn-add {
+    &:hover {
+        background-color: #33c2f8!important;
+    }
+}

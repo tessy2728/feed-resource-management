@@ -6,6 +6,7 @@ import { Nav } from 'reactstrap';
 import PerfectScrollbar from 'perfect-scrollbar';
 import logo from '../../logo-white.svg';
 import { MainContainer } from './style';
+import GroupIcon from '@material-ui/icons/Group';
 
 const Sidebar = (props) => {
     const profileData = JSON.parse(localStorage.getItem('Feed_portal') || '{}');
@@ -22,7 +23,8 @@ const Sidebar = (props) => {
                 <div className="main-container">
                     <div className="header-top-section">
                         <div className="logo">
-                            <a className="simple-text logo-normal text-center">FEED Portal</a>
+                            <GroupIcon className="group-icon"></GroupIcon>
+                            <a className="simple-text logo-normal">Feed Resource Portal</a>
                         </div>
                         <div className="content-container">
                             <div className="center-container">

@@ -55,4 +55,27 @@ export const MainContainer = styled.div`
     .nav-link active {
         margin: 0px;
     }
+    .group-icon {
+        background-color: white;
+        border-radius: 50%;
+        position: absolute;
+        top: 33%;
+        left: 9%;
+    }
+    .logo {
+        padding-left: 65px;
+    }
+    .dehaze-icon {
+        color: #fff;
+        position: absolute;
+        top: 22%;
+        right: 2%;
+        font-size: 2.5em;
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 50%;
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+    }
 `;

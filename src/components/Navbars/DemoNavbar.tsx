@@ -5,7 +5,7 @@ import MenuItem from '@material-ui/core/MenuItem';
 import { MainContainer } from './Styles';
 import KeyboardArrowDownIcon from '@material-ui/icons/KeyboardArrowDown';
 import { useDispatch } from 'react-redux';
-import { logout } from '../../slices/authSlice';
+import { logoutEvent } from '../../slices/authSlice';
 
 
 const SimpleMenu = () => {
@@ -24,7 +24,7 @@ const SimpleMenu = () => {
     };
 
     const logout = () => {
-        dispatch(logout());
+        dispatch(logoutEvent());
     };
 
     return (
