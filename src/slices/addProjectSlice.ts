@@ -39,6 +39,7 @@ export const addProjectfuntion = (data) => async (dispatch) => {
         dispatch(projectsCrudEnd());
         dispatch(authFinished());
     } catch (error) {
+        dispatch(projectsCrudEnd());
         dispatch(authFail(error));
         dispatch(
             showToaster({
@@ -49,12 +50,14 @@ export const addProjectfuntion = (data) => async (dispatch) => {
 };
 
 export const editProject= (url, data) => async (dispatch) => {
-
     try {
         dispatch(authStart());
+        dispatch(projectsCrudStart());
         const response = await axios.patch(url, data);
+        dispatch(projectsCrudEnd());
         dispatch(authFinished());
     } catch (error) {
+        dispatch(projectsCrudEnd());
         dispatch(authFail(error));
         dispatch(
             showToaster({
@@ -89,10 +92,13 @@ export const listProject = (url) => async (dispatch) => {
 export const deleteProject = (url, data) => async (dispatch) => {
     try {
         dispatch(authStart());
+        dispatch(projectsCrudStart());
         await axios.delete(url, {data});
         dispatch(authFinished());
+        dispatch(projectsCrudEnd());
     } catch (error) {
         dispatch(authFail(error));
+        dispatch(projectsCrudEnd());
         dispatch(
             showToaster({
                 message: 'Unable to sign in. Please try again.',
@@ -101,3 +107,33 @@ export const deleteProject = (url, data) => async (dispatch) => {
         return error;
     }
 };
+
+export const getProjectDetails = (url) => async (dispatch) => {
+    try {
+        dispatch(authStart());
+        const response = await axios.get(url);
+        dispatch(authFinished());
+        let userData: any = [];
+        response.data.resources.map((resp: any) => {
+            
+            const userDetail = {
+                userId: resp.user.id,
+                userType: resp.userType,
+                userName: resp.user.fullName,
+                id: resp.user.id
+            }
+            userData.push(userDetail);
+        })
+        response.data.resources = userData;
+        return response.data;
+    } catch (error) {
+        dispatch(authFail(error));
+        dispatch(
+            showToaster({
+                message: 'Unable to get details. Please try again.',
+            }),
+        );
+        return error;
+    }
+};
+

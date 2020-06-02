@@ -164,7 +164,8 @@ const CustomPaginationActionsTable = (props) => {
                                     >
                                         <EditIcon className="editIcon"></EditIcon>
                                     </button>
-                                    <button type="button" className={classes.btn_icon + ' btn-mini-secondary'}>
+                                    <button type="button" className={classes.btn_icon + ' btn-mini-secondary'}
+                                    onClick={() => props.deleteModal(row)}>
                                         <DeleteIcon className="deleteIcon"></DeleteIcon>
                                     </button>
                                 </TableCell>

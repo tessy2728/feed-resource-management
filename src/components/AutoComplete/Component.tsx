@@ -26,15 +26,6 @@ const Asynchronous = (props) => {
             return undefined;
         }
 
-        // (async () => {
-        //     const response = await axios.get('user/list?limit=20&skip=0&search=');
-        //     await sleep(1e3); // For demo purposes.
-        //     const users = await response.data;
-        //     if (active) {
-        //         setOptions(Object.keys(users).map((key) => users[key]) as CountryType[]);
-        //     }
-        // })();
-
         return () => {
             active = false;
         };
@@ -48,7 +39,7 @@ const Asynchronous = (props) => {
 
     const onChangeHandle = async (value) => {
         let response: any = [];
-        if (value.target.value !== '') {
+        if (value && value.target.value && value.target.value !== '') {
             response = await axios.get('user/list?limit=20&skip=0&search=' + value.target.value);
         } else {
             response = await axios.get('user/list?limit=20&skip=0');
@@ -60,7 +51,6 @@ const Asynchronous = (props) => {
 
     return (
         <Autocomplete
-            id="asynchronous-demo"
             fullWidth
             open={open}
             onOpen={() => {
@@ -70,8 +60,11 @@ const Asynchronous = (props) => {
                 setOpen(false);
             }}
             onInputChange={onChangeHandle}
-            getOptionSelected={(option, value) => option.fullName === value.fullName}
-            getOptionLabel={(option) => option.fullName}
+            getOptionLabel={(option) => (option.fullName ? option.fullName : option)}
+            getOptionSelected={(option, value) => {
+                return option.fullName === value.fullName ? value.fullName: value;
+            }}
+            // getOptionLabel={(option) => option.fullName}
             options={options}
             loading={loading}
             onChange={(event, val) => {
@@ -79,10 +72,10 @@ const Asynchronous = (props) => {
                     props.onChange(val.id);
                 }
             }}
-            // onChange={props.onChange}
+            defaultValue={props.value && props.value.userName ? props.value.userName: null}
             renderInput={(params) => (
                 <TextField
-                    className="TextField"
+                    className={"TextField " + (props.errors ? 'input-danger': '')}
                     {...params}
                     fullWidth
                     placeholder="Resource Name"
@@ -101,4 +94,4 @@ const Asynchronous = (props) => {
     );
 };
 
-export default Asynchronous;
+export default React.memo(Asynchronous);

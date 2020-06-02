@@ -5,7 +5,7 @@ import HighlightOffRoundedIcon from '@material-ui/icons/HighlightOffRounded';
 import * as Yup from 'yup';
 import AutoComplete from '../../../components/AutoComplete/Component';
 import { useDispatch } from 'react-redux';
-import { addProjectfuntion, listProject } from '../../../slices/addProjectSlice';
+import { addProjectfuntion, editProject } from '../../../slices/addProjectSlice';
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -22,7 +22,7 @@ const useStyles = makeStyles((theme) => ({
         fontWeight: 500,
         margin: '0',
         padding: '10px 22px',
-        border: 'none'
+        border: 'none',
     },
     btn_remove: {
         padding: '0',
@@ -54,14 +54,11 @@ const FriendList = (props) => {
     const [selectedType, setSelectedType] = useState('');
     const [buttonClicked, setButtonClicked] = useState(false);
     const [submitted, setSubmitted] = useState(false);
-
-    const handleSelectChange = (e) => {
-        if (e.target.value === 'TM') {
-            setSelectedType('TM');
-        } else if (e.target.value === 'FC') {
-            setSelectedType('FC');
-        }
-    };
+    const [edit, setEdit] = useState(false);
+    const [initialValues, setInitialValues] = useState({ projectName: '', projectType: '', resources: [] });
+    const [removeResource, setRemoveResources]: any = useState([]);
+    const [newResource, setnewResource]: any = useState([]);
+    const [editResource, seteditResource]: any = useState([]);
 
     useEffect(() => {
         if (props.submitted) {
@@ -73,18 +70,45 @@ const FriendList = (props) => {
         }
     }, [props.submitted]);
 
+    useEffect(() => {
+        if (props.edit && props.initialState.id) {
+            setEdit(true);
+            setInitialValues(props.initialState);
+        }
+    }, [props.initialState]);
+
+    const addRemoved = (item: any) => {
+        if (item.id) {
+            setRemoveResources([...removeResource, item.id]);
+        }
+    };
+
+    const handleSelectChange = (e) => {
+        if (e.target.value === 'TM') {
+            setSelectedType('TM');
+        } else if (e.target.value === 'FC') {
+            setSelectedType('FC');
+        }
+    };
+
     const checkValidation = async (form) => {
         const res = await form.validateForm();
         if (Object.keys(res).length > 0) {
             props.submitError();
         } else {
+            createUpdatedArray(form);
             form.handleSubmit();
         }
     };
 
     const onSubmit = (values) => {
-        const data = parseData(values);
-        dispatch(addProjectfuntion(data));
+        if (props.edit) {
+            const data = parseEditData(values);
+            dispatch(editProject('project/' + values.id, data));
+        } else {
+            const data = parseData(values);
+            dispatch(addProjectfuntion(data));
+        }
         props.toggleDialogBox(false);
     };
 
@@ -97,19 +121,60 @@ const FriendList = (props) => {
         }
     };
 
+    const parseEditData = (values) => {
+        if (removeResource.length) {
+            values.removeResource = removeResource;
+        }
+        if (newResource.length) {
+            values.newResource = newResource;
+        }
+        if (editResource.length) {
+            values.editResource = editResource;
+        }
+        const { resources, createdAt, createdBy, id, isActive, projectStatus, ...data } = values;
+        return data;
+    }
+
+    const createUpdatedArray = (values) => {
+        if (values.touched.resources.length) {
+            values.touched.resources.map((item, ind) => {
+                if (item && item.userType) {
+                    const {userName, ...data} = values.values.resources[ind]
+                    seteditResource([...editResource, data])
+                }
+            })
+        }
+        if (values.values.resources && values.values.resources.length) {
+            values.values.resources.map((item, ind) => {
+                if (!item.id) {
+                    setnewResource([...newResource, values.values.resources[ind]])
+                    // setnewResource(newResource => [...newResource, values.values.resources[ind]]);
+
+                }
+            })
+        }
+    };
+
     return (
         <React.Fragment>
             <Formik
+                enableReinitialize={true}
                 innerRef={formRef}
-                initialValues={{
-                    projectName: '',
-                    projectType: '',
-                    resources: [],
-                }}
+                initialValues={initialValues}
                 onSubmit={onSubmit}
                 validationSchema={ValidationSchema}
             >
-                {({ values, errors, touched, handleChange, handleBlur, handleSubmit, isSubmitting, setFieldValue }) => (
+                {({
+                    values,
+                    errors,
+                    touched,
+                    handleChange,
+                    handleBlur,
+                    handleSubmit,
+                    isSubmitting,
+                    setFieldValue,
+                    setFieldTouched,
+                }) => (
                     <Form>
                         <FieldArray
                             name="resources"
@@ -123,9 +188,6 @@ const FriendList = (props) => {
                                             <div className="col-3 col-xs-12">
                                                 <label>Type</label>
                                             </div>
-                                            {/* <div className="col-2 col-xs-12">
-                                                    <label>Currency</label>
-                                                </div> */}
                                         </div>
                                         <div className="row">
                                             <div className="col-6 col-xs-12">
@@ -139,7 +201,11 @@ const FriendList = (props) => {
                                             <div className="col-3 col-xs-12">
                                                 <Field
                                                     as="select"
-                                                    className={errors.projectType && submitted ? 'input-danger mySelect' : 'mySelect'}
+                                                    className={
+                                                        errors.projectType && submitted
+                                                            ? 'input-danger mySelect'
+                                                            : 'mySelect'
+                                                    }
                                                     placeholder="Select Type"
                                                     value={values.projectType}
                                                     onChange={(e) => {
@@ -155,23 +221,11 @@ const FriendList = (props) => {
                                                     <option value="FC">Fixed Cost</option>
                                                 </Field>
                                             </div>
-                                            {/* <div className="col-2 col-xs-12">
-                                                    <select
-                                                        className="mySelect"
-                                                        placeholder="Currency"
-                                                        onChange={handleChange}
-                                                        onBlur={handleBlur}
-                                                        name="currency"
-                                                    >
-                                                        <option value="1">$</option>
-                                                        <option value="2">INR</option>
-                                                    </select>
-                                                </div> */}
                                             <div className="col-3">
                                                 <div>
                                                     <button
                                                         type="button"
-                                                        disabled={selectedType !== 'TM'}
+                                                        disabled={values.projectType !== 'TM'}
                                                         className={classes.btn_add + ' btn_add'}
                                                         onClick={() => {
                                                             arrayHelpers.push({
@@ -189,34 +243,37 @@ const FriendList = (props) => {
                                         <div>
                                             {values.resources &&
                                             values.resources.length > 0 &&
-                                            buttonClicked &&
-                                            selectedType === 'TM' ? (
+                                            (buttonClicked || edit) &&
+                                            values.projectType === 'TM' ? (
                                                 values.resources.map((_emp, index) => {
                                                     return (
                                                         <div key={index}>
                                                             <div className="row pt-3">
                                                                 <div className="col-6 col-xs-12">
-                                                                    <label>Employee Name</label>
+                                                                    <label>Employee Name </label>
                                                                 </div>
                                                                 <div className="col-3 col-xs-12">
                                                                     <label>Billable</label>
                                                                 </div>
                                                             </div>
                                                             <div className="row">
-                                                                <div className="col-6 col-xs-12">
+                                                                <div className={'col-6 col-xs-12'}>
                                                                     <AutoComplete
+                                                                        errors={
+                                                                            `errors.resources[${index}].userId` &&
+                                                                            submitted
+                                                                        }
+                                                                        value={values.resources[index] || ''}
                                                                         onChange={(e) => {
+                                                                            setFieldTouched(
+                                                                                `resources[${index}].userId`,
+                                                                                true,
+                                                                            );
                                                                             setFieldValue(
                                                                                 `resources[${index}].userId`,
                                                                                 e,
                                                                             );
                                                                         }}
-                                                                        className={
-                                                                            `errors.resources[${index}].userId` &&
-                                                                            submitted
-                                                                                ? 'input-danger'
-                                                                                : ''
-                                                                        }
                                                                     ></AutoComplete>
                                                                 </div>
                                                                 <div className="col-3">
@@ -232,7 +289,7 @@ const FriendList = (props) => {
                                                                         name={`resources[${index}].userType`}
                                                                     >
                                                                         <option value="billable">Yes</option>
-                                                                        <option value="nonbillable">No</option>
+                                                                        <option value="nonBillable">No</option>
                                                                     </Field>
                                                                 </div>
                                                                 <div className="col-3">
@@ -240,7 +297,10 @@ const FriendList = (props) => {
                                                                         <button
                                                                             type="button"
                                                                             className={classes.btn_remove + ' btn'}
-                                                                            onClick={() => arrayHelpers.remove(index)}
+                                                                            onClick={() => {
+                                                                                addRemoved(values.resources[index]);
+                                                                                arrayHelpers.remove(index);
+                                                                            }}
                                                                         >
                                                                             <HighlightOffRoundedIcon
                                                                                 className={classes.removeIcon}

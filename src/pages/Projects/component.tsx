@@ -5,7 +5,7 @@ import { MainContainer } from './ProjectsStyle';
 import Dialog from '../../components/Popup/Popup';
 import AddProject from './Add-Projects/component';
 import { useDispatch, useSelector } from 'react-redux';
-import { listProject, deleteProject, editProject } from '../../slices/addProjectSlice';
+import { listProject, deleteProject, getProjectDetails } from '../../slices/addProjectSlice';
 import * as _ from 'lodash';
 import { DefaultStore } from '../../core/model/store.model';
 
@@ -34,10 +34,11 @@ const Projects = () => {
         setSubmitted(true);
     };
 
-    const editData = (data) => {
+    const editData = async (data) => {
+        const response: any = await dispatch(getProjectDetails('project/' + data.id));
         setOpen(true);
         setEdit(true);
-        setInitialState(data);
+        setInitialState(response);
     };
 
     const errorSubmit = () => {
@@ -51,12 +52,6 @@ const Projects = () => {
             ids
         }
         dispatch(deleteProject('project/remove', deleteData));
-    }
-
-    const searchProjects = (e) => {
-        e.persist();
-        const param = e.target.value;
-        dispatch(listProject('project?limit=50&skip=0&search=param'));
     }
 
     const searchProject = (event) => {

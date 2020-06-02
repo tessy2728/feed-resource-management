@@ -108,10 +108,7 @@ select:disabled {
     background-color: none !important;
 }
 
-.input-danger {
-    border: 1px solid red !important;
-    border-radius: 10px;
-}
+
 .editIcon {
     color: #283144;
 }
@@ -189,4 +186,8 @@ label {
     &:hover {
         background-color: #33c2f8!important;
     }
+}
+.input-danger {
+    border: 1px solid red !important;
+    border-radius: 10px;
 }
