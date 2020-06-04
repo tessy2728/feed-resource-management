@@ -32,7 +32,7 @@ const UsersList = (props) => {
         email: '',
         qbId: '',
         designation: '',
-        role: '1',
+        role: '3',
     };
 
     useEffect(() => {
@@ -117,7 +117,7 @@ const UsersList = (props) => {
                                     />
                                 </div>
                                 <div className="col-12 pt-2">
-                                    <label>QbId {errors.qbId}</label>
+                                    <label>Employee Id {errors.qbId}</label>
                                     <Field
                                         name="qbId"
                                         placeholder="Id"

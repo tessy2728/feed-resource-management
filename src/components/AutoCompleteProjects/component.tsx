@@ -1,0 +1,97 @@
+import React from 'react';
+import TextField from '@material-ui/core/TextField';
+import Autocomplete from '@material-ui/lab/Autocomplete';
+import CircularProgress from '@material-ui/core/CircularProgress';
+import axios from '../../core/axios/index';
+
+interface ProjectType {
+    projectName: string;
+}
+
+function sleep(delay = 0) {
+    return new Promise((resolve) => {
+        setTimeout(resolve, delay);
+    });
+}
+
+const Asynchronous = (props) => {
+    const [open, setOpen] = React.useState(false);
+    const [options, setOptions] = React.useState<ProjectType[]>([]);
+    const loading = open && options.length === 0;
+
+    React.useEffect(() => {
+        let active = true;
+
+        if (!loading) {
+            return undefined;
+        }
+
+        return () => {
+            active = false;
+        };
+    }, [loading]);
+
+    React.useEffect(() => {
+        if (!open) {
+            setOptions([]);
+        }
+    }, [open]);
+
+    const onChangeHandle = async (value) => {
+        let response: any = [];
+        if (value && value.target.value && value.target.value !== '') {
+            response = await axios.get('project?limit=20&skip=0&search=' + value.target.value);
+        } else {
+            response = await axios.get('project?limit=20&skip=0');
+        }
+
+        const users = await response.data;
+        setOptions(Object.keys(users).map((key) => users[key]) as ProjectType[]);
+    };
+
+    return (
+        <Autocomplete
+            fullWidth
+            open={open}
+            onOpen={() => {
+                setOpen(true);
+            }}
+            onClose={() => {
+                setOpen(false);
+            }}
+            onInputChange={onChangeHandle}
+            getOptionLabel={(option) => (option.projectName ? option.projectName : option)}
+            getOptionSelected={(option, value) => {
+                return option.projectName === value.projectName ? value.projectName: value;
+            }}
+            // getOptionLabel={(option) => option.fullName}
+            options={options}
+            loading={loading}
+            onChange={(event, val) => {
+                if (val && val.id) {
+                    props.onChange(val.id);
+                }
+            }}
+            defaultValue={props.value && props.value.userName ? props.value.userName: null}
+            renderInput={(params) => (
+                <TextField
+                    className={"TextField " + (props.errors ? 'input-danger': '')}
+                    {...params}
+                    fullWidth
+                    placeholder="Resource Name"
+                    InputProps={{
+                        ...params.InputProps,
+                        endAdornment: (
+                            <React.Fragment>
+                                {loading ? <CircularProgress color="inherit" size={20} /> : null}
+                                {params.InputProps.endAdornment}
+                            </React.Fragment>
+                        ),
+                    }}
+                />
+            )}
+        />
+    );
+};
+
+export default React.memo(Asynchronous);

@@ -12,3 +12,26 @@ export const ProjectListingHeader = [
         label: 'Created By'
     },
 ];
+
+export const UserListingHeader = [
+    {
+        key: 'qbId',
+        label: 'Employee Id'
+    },
+    {
+        key: 'fullName',
+        label: 'Name'
+    },
+    {
+        key: 'email',
+        label: 'Email'
+    },
+    {
+        key: 'designation',
+        label: 'Designation'
+    },
+    {
+        key: 'roleName',
+        label: 'Role'
+    },
+];

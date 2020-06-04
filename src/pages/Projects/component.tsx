@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import ProjectTable from '../../components/ProjectTableComponent/ProjectTable';
+import ProjectTable from '../../components/ProjectTableComponent/Component';
 import UILayout from '../../components/UI-layout/UI-layout';
 import { MainContainer } from './ProjectsStyle';
 import Dialog from '../../components/Popup/Popup';
@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { listProject, deleteProject, getProjectDetails } from '../../slices/addProjectSlice';
 import * as _ from 'lodash';
 import { DefaultStore } from '../../core/model/store.model';
+import { ProjectListingHeader } from '../../core/utils/projectTable';
 
 const Projects = () => {
     const [open, setOpen] = useState(false);
@@ -15,13 +16,30 @@ const Projects = () => {
     const [edit, setEdit] = useState(false);
     const [initialState, setInitialState] = useState([]);
     const dispatch = useDispatch();
-    const  isCrud  = useSelector((state: DefaultStore) => state.projectCrud.updating);
+    const projectsList = useSelector((state: DefaultStore) => state.projectCrud.projects);
+    const isCrud = useSelector((state: DefaultStore) => state.projectCrud.updating);
+    const totalCount = useSelector((state: DefaultStore) => state.projectCrud.count);
+    const [rows, setRows]: any = useState([]);
 
     useEffect(() => {
         if (!isCrud) {
             dispatch(listProject('project?limit=50&skip=0'));
         }
     }, [isCrud]);
+
+    useEffect(() => {
+        let edited = [];
+        if (projectsList.length > 0) {
+            edited = projectsList.map((item) =>
+                createData(item.id, item.projectName, item.projectType === 'TM' ? 'Time & Material': 'Fixed Cost', item.createdBy.fullName),
+            );
+            setRows(edited);
+        }
+    }, [projectsList]);
+
+    const createData = (id: string, projectName: string, projectType: string, createdBy: string) => {
+        return { id, projectName, projectType, createdBy };
+    };
 
     const togglePopup = (value) => {
         setOpen(value);
@@ -47,39 +65,46 @@ const Projects = () => {
 
     const deleteData = (data) => {
         let ids: any = [];
-        ids.push(data.id)
+        ids.push(data.id);
         const deleteData = {
-            ids
-        }
+            ids,
+        };
         dispatch(deleteProject('project/remove', deleteData));
-    }
+    };
 
     const searchProject = (event) => {
         /* signal to React not to nullify the event object */
         event.persist();
-        
-          const debouncedFn =  _.debounce(() => {
-             let searchString = event.target.value;
-             if (searchString !== '') {
-                 dispatch(listProject('project?limit=50&skip=0&search=' + searchString))
-             } else {
-                dispatch(listProject('project?limit=50&skip=0'));
-             }
-          }, 500);
-        debouncedFn();
-    }
 
+        const debouncedFn = _.debounce(() => {
+            let searchString = event.target.value;
+            if (searchString !== '') {
+                dispatch(listProject('project?limit=50&skip=0&search=' + searchString));
+            } else {
+                dispatch(listProject('project?limit=50&skip=0'));
+            }
+        }, 500);
+        debouncedFn();
+    };
 
     return (
         <MainContainer>
-            <UILayout addNew={togglePopup} heading="Projects" btnText="Add Project" searchString={(e) => searchProject(e)}></UILayout>
+            <UILayout
+                addNew={togglePopup}
+                heading="Projects"
+                btnText="Add Project"
+                searchString={(e) => searchProject(e)}
+            ></UILayout>
             <div className="table-container">
                 <ProjectTable
+                    tableheader={ProjectListingHeader}
+                    tableData={rows}
+                    totalCount={totalCount}
                     editModal={(data) => editData(data)}
                     deleteModal={(data) => deleteData(data)}
                 ></ProjectTable>
             </div>
-            <Dialog state={open} toggleDialogBox={togglePopup} handleSubmit={submit} heading="Add Project" >
+            <Dialog state={open} toggleDialogBox={togglePopup} handleSubmit={submit} heading="Add Project">
                 <AddProject
                     submitted={submitted}
                     edit={edit}

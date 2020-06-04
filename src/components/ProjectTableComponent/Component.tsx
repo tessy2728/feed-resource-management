@@ -17,6 +17,7 @@ import { DefaultStore } from '../../core/model/store.model';
 import EditIcon from '@material-ui/icons/Edit';
 import DeleteIcon from '@material-ui/icons/Delete';
 import { listUserfuntion } from '../../slices/addUserSlice';
+import AddIcon from '@material-ui/icons/Add';
 
 const useStyles1 = makeStyles((theme: Theme) =>
     createStyles({
@@ -78,8 +79,8 @@ const TablePaginationActions = (props: TablePaginationActionsProps) => {
     );
 };
 
-const createData = (id: string, qbId: string, fullName: string, email: string, designation: string, roleName: string, role: string) => {
-    return { id, qbId, fullName, email, designation, roleName, role };
+const createData = (id: string, projectName: string, projectType: string, createdBy: string) => {
+    return { id, projectName, projectType, createdBy };
 };
 
 const useStyles2 = makeStyles({
@@ -94,22 +95,8 @@ const useStyles2 = makeStyles({
 });
 
 const CustomPaginationActionsTable = (props) => {
-    const usersList = useSelector((state: DefaultStore) => state.userCrud.users);
-    const totalCount = useSelector((state: DefaultStore) => state.userCrud.count);
-    let rows = [];
-    if (usersList.length > 0) {
-        rows = usersList.map((item) =>
-            createData(
-                item.id,
-                item.qbId,
-                item.fullName,
-                item.email,
-                item.designation,
-                item.roles.length > 0 ? item.roles[0].role.roleName : '',
-                item.roles.length > 0 ? item.roles[0].role.roleCode : '',
-            ),
-        );
-    }
+    const totalCount = props.totalCount;
+    let rows = props.tableData;
     const classes = useStyles2();
     const [page, setPage] = React.useState(0);
     const [rowsPerPage, setRowsPerPage] = React.useState(10);
@@ -126,11 +113,11 @@ const CustomPaginationActionsTable = (props) => {
     };
 
     let pagination: any = null;
-    if (usersList.length > 0) {
+    if (rows.length > 0) {
         pagination = (
             <TablePagination
                 rowsPerPageOptions={[]}
-                count={totalCount ? totalCount: 0}
+                count={totalCount ? totalCount : 0}
                 rowsPerPage={rowsPerPage}
                 page={page}
                 SelectProps={{
@@ -145,74 +132,74 @@ const CustomPaginationActionsTable = (props) => {
     }
 
     let table: any = null;
-    if (usersList.length > 0) {
-        table = (
-            <TableContainer component={Paper}>
-                <Table className={classes.table} aria-label="custom pagination table">
-                    <TableHead>
-                        <TableRow>
-                            <TableCell className="table-header">Id</TableCell>
-                            <TableCell className="table-header" align="left">
-                                Name
-                            </TableCell>
-                            <TableCell className="table-header" align="left">
-                                Email
-                            </TableCell>
-                            <TableCell className="table-header" align="left">
-                                Designation
-                            </TableCell>
-                            <TableCell className="table-header" align="left">
-                                Role
-                            </TableCell>
-                            <TableCell className="table-header" align="left">
-                                Actions
+    table = (
+        <TableContainer component={Paper}>
+            <Table className={classes.table} aria-label="custom pagination table">
+                <TableHead>
+                    <TableRow>
+                        {props.tableheader.map((item) => {
+                            return (
+                                <TableCell className="table-header" key={item.label}>
+                                    {item.label}
+                                </TableCell>
+                            );
+                        })}
+                        <TableCell className="table-header" align="left">
+                            Actions
+                        </TableCell>
+                    </TableRow>
+                </TableHead>
+                <TableBody>
+                    {(rowsPerPage > 0 && rows.length > 0
+                        ? rows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                        : rows
+                    ).map((row: any) => (
+                        <TableRow key={row.id}>
+                            {props.tableheader.map((itemHeader, index) => {
+                                return (
+                                    <TableCell className="table-cell" key={`${row.id} ${String(index)}`}>
+                                        {row[itemHeader.key]}
+                                    </TableCell>
+                                );
+                            })}
+                            <TableCell className="table-cell">
+                                <button
+                                    type="button"
+                                    title="Add to Project"
+                                    className={classes.btn_icon + ' btn-mini-primary'}
+                                    onClick={() => props.addProject(row)}
+                                >
+                                    <AddIcon className="editIcon"></AddIcon>
+                                </button>
+                                <button
+                                    type="button"
+                                    className={classes.btn_icon + ' btn-mini-primary'}
+                                    onClick={() => props.editModal(row)}
+                                >
+                                    <EditIcon className="editIcon"></EditIcon>
+                                </button>
+                                <button
+                                    type="button"
+                                    className={classes.btn_icon + ' btn-mini-secondary'}
+                                    onClick={() => props.deleteModal(row)}
+                                >
+                                    <DeleteIcon className="deleteIcon"></DeleteIcon>
+                                </button>
                             </TableCell>
                         </TableRow>
-                    </TableHead>
-                    <TableBody>
-                        {(rowsPerPage > 0 && rows.length > 0
-                            ? rows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                            : rows
-                        ).map((row: any) => (
-                            <TableRow key={row.id}>
-                                <TableCell className="table-cell" component="th" scope="row">
-                                    {row.qbId}
-                                </TableCell>
-                                <TableCell className="table-cell">{row.fullName}</TableCell>
-                                <TableCell className="table-cell">{row.email}</TableCell>
-                                <TableCell className="table-cell">{row.designation}</TableCell>
-                                <TableCell className="table-cell">{row.roleName}</TableCell>
-                                <TableCell className="table-cell">
-                                    <button
-                                        type="button"
-                                        className={classes.btn_icon + ' btn-mini-primary'}
-                                        onClick={() => props.editModal(row)}
-                                    >
-                                        <EditIcon className="editIcon"></EditIcon>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className={classes.btn_icon + ' btn-mini-secondary'}
-                                        onClick={() => props.deleteModal(row)}
-                                    >
-                                        <DeleteIcon className="deleteIcon"></DeleteIcon>
-                                    </button>
-                                </TableCell>
-                            </TableRow>
-                        ))}
-                        {emptyRows > 0 && (
-                            <TableRow style={{ height: 53 * emptyRows }}>
-                                <TableCell colSpan={6} />
-                            </TableRow>
-                        )}
-                    </TableBody>
-                    <TableFooter>
-                        <TableRow>{pagination}</TableRow>
-                    </TableFooter>
-                </Table>
-            </TableContainer>
-        );
-    }
+                    ))}
+                    {emptyRows > 0 && (
+                        <TableRow style={{ height: 53 * emptyRows }}>
+                            <TableCell colSpan={6} />
+                        </TableRow>
+                    )}
+                </TableBody>
+                <TableFooter>
+                    <TableRow>{pagination}</TableRow>
+                </TableFooter>
+            </Table>
+        </TableContainer>
+    );
 
     return table;
 };

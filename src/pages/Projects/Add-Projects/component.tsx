@@ -4,6 +4,7 @@ import { makeStyles } from '@material-ui/core';
 import HighlightOffRoundedIcon from '@material-ui/icons/HighlightOffRounded';
 import * as Yup from 'yup';
 import AutoComplete from '../../../components/AutoComplete/Component';
+import AutoCompleteChip from '../../../components/AutoCompleteTags/component';
 import { useDispatch } from 'react-redux';
 import { addProjectfuntion, editProject } from '../../../slices/addProjectSlice';
 
@@ -39,6 +40,7 @@ const useStyles = makeStyles((theme) => ({
 const ValidationSchema = Yup.object().shape({
     projectName: Yup.string().trim().min(2, 'Too Short!').max(50, 'Too Long!').required('Required'),
     projectType: Yup.string().required('Type Required'),
+    details: Yup.string().required('Detials Required'),
     resources: Yup.array().of(
         Yup.object().shape({
             userId: Yup.string().required('User Id Required'),
@@ -55,7 +57,15 @@ const FriendList = (props) => {
     const [buttonClicked, setButtonClicked] = useState(false);
     const [submitted, setSubmitted] = useState(false);
     const [edit, setEdit] = useState(false);
-    const [initialValues, setInitialValues] = useState({ projectName: '', projectType: '', resources: [] });
+    const [tag, setTag]: any = useState([]);
+    const [existingTag, setExistingTag]: any = useState([]);
+    const [initialValues, setInitialValues] = useState({
+        projectName: '',
+        projectType: '',
+        details: '',
+        technology: [],
+        resources: [],
+    });
     const [removeResource, setRemoveResources]: any = useState([]);
     const [newResource, setnewResource]: any = useState([]);
     const [editResource, seteditResource]: any = useState([]);
@@ -97,6 +107,7 @@ const FriendList = (props) => {
             props.submitError();
         } else {
             createUpdatedArray(form);
+            createTagsArray(form);
             form.handleSubmit();
         }
     };
@@ -113,10 +124,16 @@ const FriendList = (props) => {
     };
 
     const parseData = (values) => {
+        if (tag.length) {
+            values.tag = tag;
+        }
+        if (existingTag.length) {
+            values.existingTag = existingTag;
+        }
         if (values.resources.length > 0) {
-            return values;
+            // return values;
         } else {
-            const { resources, ...data } = values;
+            const { resources, technology, ...data } = values;
             return data;
         }
     };
@@ -131,29 +148,41 @@ const FriendList = (props) => {
         if (editResource.length) {
             values.editResource = editResource;
         }
-        const { resources, createdAt, createdBy, id, isActive, projectStatus, ...data } = values;
+        const { resources, createdAt, createdBy, id, isActive, projectStatus, technology, ...data } = values;
         return data;
-    }
+    };
 
     const createUpdatedArray = (values) => {
-        if (values.touched.resources.length) {
+        if (values.touched.resources && values.touched.resources.length) {
             values.touched.resources.map((item, ind) => {
                 if (item && item.userType) {
-                    const {userName, ...data} = values.values.resources[ind]
-                    seteditResource([...editResource, data])
+                    const { userName, ...data } = values.values.resources[ind];
+                    seteditResource([...editResource, data]);
                 }
-            })
+            });
         }
         if (values.values.resources && values.values.resources.length) {
             values.values.resources.map((item, ind) => {
                 if (!item.id) {
-                    setnewResource([...newResource, values.values.resources[ind]])
+                    setnewResource([...newResource, values.values.resources[ind]]);
                     // setnewResource(newResource => [...newResource, values.values.resources[ind]]);
-
                 }
-            })
+            });
         }
     };
+
+    const createTagsArray = (form) => {
+        if (form.values.technology && form.values.technology.length) {
+            form.values.technology.map((tagItem) => {
+                if (tagItem.id) {
+                    const { createdAt, isActive, ...data } = tagItem;
+                    setExistingTag([...existingTag, data]);
+                } else {
+                    setTag([...tag, tagItem]);
+                }
+            });
+        }
+    }
 
     return (
         <React.Fragment>
@@ -238,6 +267,36 @@ const FriendList = (props) => {
                                                         Add Employees
                                                     </button>
                                                 </div>
+                                            </div>
+                                        </div>
+                                        <div className="row">
+                                            <div className="col-12">
+                                                <label>Description</label>
+                                            </div>
+                                        </div>
+                                        <div className="row">
+                                            <div className="col-12">
+                                                <Field
+                                                    component="textarea"
+                                                    placeholder="Enter Description"
+                                                    name="details"
+                                                />
+                                            </div>
+                                        </div>
+                                        <div className="row">
+                                            <div className="col-12">
+                                                <label>Technologies</label>
+                                            </div>
+                                        </div>
+                                        <div className="row">
+                                            <div className="col-12">
+                                                <AutoCompleteChip
+                                                    onChange={(e) => {
+                                                        setFieldTouched(`technology`, true);
+                                                        setFieldValue(`technology`, e);
+                                                    }}
+                                                    value={values.technology || []}
+                                                />
                                             </div>
                                         </div>
                                         <div>

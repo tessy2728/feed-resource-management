@@ -2,6 +2,8 @@ import React from 'react';
 import { Layout } from './LayoutStyle';
 import MenuBookIcon from '@material-ui/icons/MenuBook';
 import SearchIcon from '@material-ui/icons/Search';
+import { BenchFilterSelect } from '../../core/utils/selectFilter';
+import SelectFilter from '../SelectFilter/component';
 
 const layout = (props) => {
     return (
@@ -15,11 +17,17 @@ const layout = (props) => {
                 </div>
                 <div className="search-container">
                     <SearchIcon className="search-icon"></SearchIcon>
-                    <input type="text" placeholder="Search.." className="filter-text" onChange={(e) => props.searchString(e)}/>
+                    <input
+                        type="text"
+                        placeholder="Search.."
+                        className="filter-text"
+                        onChange={(e) => props.searchString(e)}
+                    />
                 </div>
                 <div className="add-button-container">
+                    <SelectFilter options={BenchFilterSelect} selected={(value) => props.filterChanged(value)}></SelectFilter>
                     <button className="btn btn-add" onClick={() => props.addNew(true)}>
-                    {props.btnText}
+                        {props.btnText}
                     </button>
                 </div>
             </div>
