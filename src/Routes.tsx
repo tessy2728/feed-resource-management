@@ -3,7 +3,6 @@ import { withRouter, Switch, Route, Redirect } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 import { DefaultStore } from './core/model/store.model';
-import Loader from './components/Loader/component';
 import LoaderSpinner from './components/LoaderSpinner/component';
 
 const waitFor = (Tag) => (props) => <Tag {...props} />;
