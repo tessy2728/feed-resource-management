@@ -6,6 +6,12 @@ import { BenchFilterSelect } from '../../core/utils/selectFilter';
 import SelectFilter from '../SelectFilter/component';
 
 const layout = (props) => {
+    let filterStatus: any = null;
+    if (props.isUser) {
+        filterStatus = (
+            <SelectFilter options={BenchFilterSelect} selected={(value) => props.filterChanged(value)}></SelectFilter>
+        );
+    }
     return (
         <Layout>
             <div className="project-container">
@@ -25,7 +31,7 @@ const layout = (props) => {
                     />
                 </div>
                 <div className="add-button-container">
-                    <SelectFilter options={BenchFilterSelect} selected={(value) => props.filterChanged(value)}></SelectFilter>
+                    {filterStatus}
                     <button className="btn btn-add" onClick={() => props.addNew(true)}>
                         {props.btnText}
                     </button>

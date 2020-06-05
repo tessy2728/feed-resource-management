@@ -28,7 +28,7 @@ const LoginComponent = () => {
     }, []);
 
     const handleClick = () => {
-        window.location.href = 'http://api.feed.qburst.build/api/v1/sso/auth/login?service=feedCentralApp';
+        window.location.href = 'http://api.feed.qburst.build/api/v1/sso/auth/login?service=feedCentralAppLocal';
     };
 
     return (
@@ -43,7 +43,7 @@ const LoginComponent = () => {
                     <div className={[classes.login, classes.shadow].join(' ')}>
                         <div className={[classes.loginBt, classes.shadow].join(' ')} onClick={handleClick}>
                             <img src={googleLogo} alt="Google Logo" />
-                            <span>Sign in wih Google</span>
+                            <span>Sign in with Google</span>
                         </div>
                     </div>
                 </div>

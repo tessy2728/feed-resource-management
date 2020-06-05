@@ -4,6 +4,7 @@ import { makeStyles } from '@material-ui/core';
 import * as Yup from 'yup';
 import { useDispatch } from 'react-redux';
 import { addUserfuntion, editUserfuntion, listUserfuntion } from '../../../slices/addUserSlice';
+import { DesignationFilter } from '../../../core/utils/selectFilter';
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -59,7 +60,7 @@ const UsersList = (props) => {
         }
     };
 
-    const onSubmit = (values, {resetForm }) => {
+    const onSubmit = (values, { resetForm }) => {
         resetForm();
         if (props.edit) {
             const editValues = parseEditData(values);
@@ -117,7 +118,7 @@ const UsersList = (props) => {
                                     />
                                 </div>
                                 <div className="col-12 pt-2">
-                                    <label>Employee Id {errors.qbId}</label>
+                                    <label>Employee Id</label>
                                     <Field
                                         name="qbId"
                                         placeholder="Id"
@@ -132,11 +133,25 @@ const UsersList = (props) => {
                                 </div>
                                 <div className="col-12 pt-2">
                                     <label>Designation</label>
-                                    <Field
+                                    {/* <Field
                                         name="designation"
                                         placeholder="Designation"
                                         className={errors.designation && submitted ? 'input-danger' : ''}
-                                    />
+                                    /> */}
+                                    <Field
+                                        as="select"
+                                        name="designation"
+                                        className="mySelect"
+                                        placeholder="Designation"
+                                    >
+                                        {DesignationFilter.map((option, index) => {
+                                            return (
+                                                <option key={index} value={option.value}>
+                                                    {option.value}
+                                                </option>
+                                            );
+                                        })}
+                                    </Field>
                                 </div>
                                 <div className="col-12 pt-2">
                                     <label>Role</label>

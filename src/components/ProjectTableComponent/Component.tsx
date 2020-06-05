@@ -79,10 +79,6 @@ const TablePaginationActions = (props: TablePaginationActionsProps) => {
     );
 };
 
-const createData = (id: string, projectName: string, projectType: string, createdBy: string) => {
-    return { id, projectName, projectType, createdBy };
-};
-
 const useStyles2 = makeStyles({
     table: {
         minWidth: 500,
@@ -153,24 +149,19 @@ const CustomPaginationActionsTable = (props) => {
                     {(rowsPerPage > 0 && rows.length > 0
                         ? rows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                         : rows
-                    ).map((row: any) => (
-                        <TableRow key={row.id}>
-                            {props.tableheader.map((itemHeader, index) => {
-                                return (
-                                    <TableCell className="table-cell" key={`${row.id} ${String(index)}`}>
-                                        {row[itemHeader.key]}
-                                    </TableCell>
-                                );
-                            })}
-                            <TableCell className="table-cell">
-                                <button
-                                    type="button"
-                                    title="Add to Project"
-                                    className={classes.btn_icon + ' btn-mini-primary'}
-                                    onClick={() => props.addProject(row)}
-                                >
-                                    <AddIcon className="editIcon"></AddIcon>
-                                </button>
+                    ).map((row: any) => {
+                        let actions = (
+                            <div>
+                                {props.isUser ? (
+                                    <button
+                                        type="button"
+                                        title="Add to Project"
+                                        className={classes.btn_icon + ' btn-mini-primary'}
+                                        onClick={() => props.addProject(row)}
+                                    >
+                                        <AddIcon className="editIcon"></AddIcon>
+                                    </button>
+                                ) : null}
                                 <button
                                     type="button"
                                     className={classes.btn_icon + ' btn-mini-primary'}
@@ -185,9 +176,21 @@ const CustomPaginationActionsTable = (props) => {
                                 >
                                     <DeleteIcon className="deleteIcon"></DeleteIcon>
                                 </button>
-                            </TableCell>
-                        </TableRow>
-                    ))}
+                            </div>
+                        );
+                        return (
+                            <TableRow key={row.id}>
+                                {props.tableheader.map((itemHeader, index) => {
+                                    return (
+                                        <TableCell className="table-cell" key={`${row.id} ${String(index)}`}>
+                                            {row[itemHeader.key]}
+                                        </TableCell>
+                                    );
+                                })}
+                                <TableCell className="table-cell">{actions}</TableCell>
+                            </TableRow>
+                        );
+                    })}
                     {emptyRows > 0 && (
                         <TableRow style={{ height: 53 * emptyRows }}>
                             <TableCell colSpan={6} />

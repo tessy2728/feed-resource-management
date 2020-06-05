@@ -154,6 +154,7 @@ const Projects = () => {
                 addNew={togglePopup}
                 heading="Users"
                 btnText="Add User"
+                isUser
                 searchString={(e) => searchUser(e)}
                 filterChanged={(val) => filterChanged(val)}
             ></UILayout>
@@ -161,6 +162,7 @@ const Projects = () => {
                 <UserTable
                     tableheader={UserListingHeader}
                     tableData={rows}
+                    isUser
                     totalCount={totalCount}
                     editModal={(data) => editData(data)}
                     deleteModal={(data) => deleteData(data)}

@@ -130,12 +130,12 @@ const FriendList = (props) => {
         if (existingTag.length) {
             values.existingTag = existingTag;
         }
-        if (values.resources.length > 0) {
-            // return values;
-        } else {
-            const { resources, technology, ...data } = values;
-            return data;
-        }
+        // if (values.resources.length > 0) {
+        //     // return values;
+        // } else {
+        // }
+        const { technology, ...data } = values;
+        return data;
     };
 
     const parseEditData = (values) => {
@@ -172,17 +172,23 @@ const FriendList = (props) => {
     };
 
     const createTagsArray = (form) => {
+        const tagValues: any = [];
+        const existingTagValues: any = [];
         if (form.values.technology && form.values.technology.length) {
             form.values.technology.map((tagItem) => {
+                
                 if (tagItem.id) {
                     const { createdAt, isActive, ...data } = tagItem;
-                    setExistingTag([...existingTag, data]);
+                    tagValues.push(data.tag);
+                    existingTagValues.push(data)
                 } else {
-                    setTag([...tag, tagItem]);
+                    tagValues.push(tagItem)
                 }
             });
+            setTag(tagValues);
+            setExistingTag(existingTagValues);
         }
-    }
+    };
 
     return (
         <React.Fragment>

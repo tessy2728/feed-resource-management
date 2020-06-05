@@ -8,7 +8,7 @@ const dev = {
 };
 
 const prod = {
-    API_BASE: '',
+    API_BASE: 'http://api.feed.qburst.build/api/v1/',
     s3: {
         BUCKET: '',
     },

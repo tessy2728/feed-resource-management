@@ -16,3 +16,26 @@ export const BenchFilterSelect = [
         label: 'All'
     },
 ];
+
+export const DesignationFilter = [
+    {
+        value: 'Engineer'
+    },
+    {
+        value: 'Senior Engineer'
+    },
+    {
+        value: 'Lead Engineer'
+    },
+    {
+        value: 'Associate Principal Engineer'
+    },
+    {
+        value: 'Engineer, QA'
+    },
+    {
+        value: 'Lead Engineer, QA'
+    },    {
+        value: 'Senior Engineer, QA'
+    },
+];
