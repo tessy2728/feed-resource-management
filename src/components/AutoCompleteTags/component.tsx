@@ -20,9 +20,7 @@ const Asynchronous = (props) => {
     const [open, setOpen] = React.useState(false);
     const [options, setOptions] = React.useState<TechnologyType[]>([]);
     const [inputValue, setInputValue] = React.useState('');
-    const [initailValue, setInitailValue] = React.useState(
-        props.value && props.value.length > 0 ? props.value : [],
-    );
+    const [initailValue, setInitailValue] = React.useState(props.value && props.value.length > 0 ? props.value : []);
     const loading = open && options.length === 0;
 
     React.useEffect(() => {
@@ -63,14 +61,23 @@ const Asynchronous = (props) => {
         }
     };
 
-    const handleChange = (e) => {
-        setInitailValue(e);
+    const handleDelete = (chip) => {
+        let s = initailValue.filter(chipInit => chipInit.tag !== chip.tag);
+        setInitailValue(s);
+        if (chip.id) {
+            props.onDelete(chip.id);
+        }
+    };
+
+    const handleChange = (value) => {
+        setInitailValue(value);
         setInputValue('');
     };
     return (
         <Autocomplete
             multiple
-            id="tags-filled"
+            disableClearable={props.clear}
+            limitTags={props.clear ? 2 : 10}
             onInputChange={onChangeHandle}
             getOptionLabel={(option: any) => (option.tag ? option.tag : option)}
             options={options}
@@ -87,16 +94,27 @@ const Asynchronous = (props) => {
             renderTags={(value: any, getTagProps) => {
                 return value.map((option: any, index: number) => (
                     <Chip
+                        {...getTagProps({ index })}
                         variant="outlined"
                         color="primary"
-                        // avatar={<Avatar>{option.tag ? option.tag.charAt(0) : option.charAt(0)}</Avatar>}
+                        onMouseDown={(event) => {
+                            event.stopPropagation();
+                        }}
+                        onDelete={(e) => {
+                            handleDelete(option);
+                        }}
                         label={option.tag ? option.tag : option}
-                        {...getTagProps({ index })}
                     />
                 ));
             }}
             renderInput={(params) => (
-                <TextField className={'TextField '} fullWidth {...params} placeholder="Add Technologies" />
+                <TextField
+                    className={'TextField ' + props.classTag}
+                    fullWidth
+                    {...params}
+                    // placeholder="Add Technologies"
+                    placeholder={props.tagPlaceHolder ? props.tagPlaceHolder : 'Add Technologies'}
+                />
             )}
         />
     );

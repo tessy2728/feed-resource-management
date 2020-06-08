@@ -69,6 +69,7 @@ const FriendList = (props) => {
     const [removeResource, setRemoveResources]: any = useState([]);
     const [newResource, setnewResource]: any = useState([]);
     const [editResource, seteditResource]: any = useState([]);
+    const [removeTag, setRemoveTag]: any = useState([]);
 
     useEffect(() => {
         if (props.submitted) {
@@ -107,7 +108,7 @@ const FriendList = (props) => {
             props.submitError();
         } else {
             createUpdatedArray(form);
-            createTagsArray(form);
+            createTagsArray(form, props.edit);
             form.handleSubmit();
         }
     };
@@ -139,6 +140,15 @@ const FriendList = (props) => {
     };
 
     const parseEditData = (values) => {
+        if (tag.length) {
+            values.tag = tag;
+        }
+        if (existingTag.length) {
+            values.existingTag = existingTag;
+        }
+        if (removeTag.length) {
+            values.removeTag = removeTag;
+        }
         if (removeResource.length) {
             values.removeResource = removeResource;
         }
@@ -171,18 +181,29 @@ const FriendList = (props) => {
         }
     };
 
-    const createTagsArray = (form) => {
+    const createTagsArray = (form, edit = false) => {
         const tagValues: any = [];
         const existingTagValues: any = [];
         if (form.values.technology && form.values.technology.length) {
             form.values.technology.map((tagItem) => {
-                
-                if (tagItem.id) {
-                    const { createdAt, isActive, ...data } = tagItem;
-                    tagValues.push(data.tag);
-                    existingTagValues.push(data)
+                if (edit) {
+                    if (tagItem.isActive) {
+                        if (tagItem.id) {
+                            const { createdAt, isActive, ...data } = tagItem;
+                            tagValues.push(data.tag);
+                            existingTagValues.push(data);
+                        } else {
+                            tagValues.push(tagItem);
+                        }
+                    }
                 } else {
-                    tagValues.push(tagItem)
+                    if (tagItem.id) {
+                        const { createdAt, isActive, ...data } = tagItem;
+                        tagValues.push(data.tag);
+                        existingTagValues.push(data);
+                    } else {
+                        tagValues.push(tagItem);
+                    }
                 }
             });
             setTag(tagValues);
@@ -301,6 +322,7 @@ const FriendList = (props) => {
                                                         setFieldTouched(`technology`, true);
                                                         setFieldValue(`technology`, e);
                                                     }}
+                                                    onDelete={(id) => setRemoveTag([...removeTag, id])}
                                                     value={values.technology || []}
                                                 />
                                             </div>

@@ -181,6 +181,11 @@ label {
     display: none;
 }
 
+.tags-filter {
+    padding: 4px !important;
+    border-radius: 4px !important;
+}
+
 .btn-add {
     &:hover {
         background-color: #33c2f8 !important;

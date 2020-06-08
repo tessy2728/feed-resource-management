@@ -32,14 +32,12 @@ interface TablePaginationActionsProps {
     count: number;
     page: number;
     rowsPerPage: number;
-    onChangePage: (event: React.MouseEvent<HTMLButtonElement>, newPage: number) => void;
+    onChangePage: (event: React.MouseEvent<HTMLButtonElement>, newPage: number, front?: boolean) => void;
 }
 
 const TablePaginationActions = (props: TablePaginationActionsProps) => {
     const classes = useStyles1();
     const theme = useTheme();
-    const dispatch = useDispatch();
-    const usersList = useSelector((state: DefaultStore) => state.userCrud.users);
 
     const { count, page, rowsPerPage, onChangePage } = props;
 
@@ -53,10 +51,10 @@ const TablePaginationActions = (props: TablePaginationActionsProps) => {
     };
 
     const handleNextButtonClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-        onChangePage(event, page + 1);
-        if (usersList.length < count) {
-            dispatch(listUserfuntion('user/list?limit=10&skip=' + (page + 1) * 10));
-        }
+        onChangePage(event, page + 1, true);
+        // if (usersList.length < count) {
+        //     dispatch(listUserfuntion('user/list?limit=10&skip=' + (page + 1) * 10));
+        // }
     };
 
     const handleLastPageButtonClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -99,8 +97,11 @@ const CustomPaginationActionsTable = (props) => {
 
     const emptyRows = rowsPerPage - Math.min(rowsPerPage, rows.length - page * rowsPerPage);
 
-    const handleChangePage = (event: React.MouseEvent<HTMLButtonElement> | null, newPage: number) => {
+    const handleChangePage = (event: React.MouseEvent<HTMLButtonElement> | null, newPage: number, front?: boolean) => {
         setPage(newPage);
+        if (front) {
+            props.changePage(newPage);
+        }
     };
 
     const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {

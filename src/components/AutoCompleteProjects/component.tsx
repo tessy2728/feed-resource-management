@@ -78,7 +78,7 @@ const Asynchronous = (props) => {
                     className={"TextField " + (props.errors ? 'input-danger': '')}
                     {...params}
                     fullWidth
-                    placeholder="Resource Name"
+                    placeholder="Projects"
                     InputProps={{
                         ...params.InputProps,
                         endAdornment: (

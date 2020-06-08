@@ -32,7 +32,7 @@ const UsersList = (props) => {
         fullName: '',
         email: '',
         qbId: '',
-        designation: '',
+        designation: 'Engineer',
         role: '3',
     };
 

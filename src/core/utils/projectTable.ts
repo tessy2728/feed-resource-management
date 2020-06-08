@@ -27,8 +27,8 @@ export const UserListingHeader = [
         label: 'Email'
     },
     {
-        key: 'designation',
-        label: 'Designation'
+        key: 'projects',
+        label: 'Projects'
     },
     {
         key: 'roleName',

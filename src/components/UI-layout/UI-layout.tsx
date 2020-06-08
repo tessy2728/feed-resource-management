@@ -4,12 +4,17 @@ import MenuBookIcon from '@material-ui/icons/MenuBook';
 import SearchIcon from '@material-ui/icons/Search';
 import { BenchFilterSelect } from '../../core/utils/selectFilter';
 import SelectFilter from '../SelectFilter/component';
+import SelectSearchFilter from '../SelectSearchFilter/component';
 
 const layout = (props) => {
     let filterStatus: any = null;
     if (props.isUser) {
         filterStatus = (
             <SelectFilter options={BenchFilterSelect} selected={(value) => props.filterChanged(value)}></SelectFilter>
+        );
+    } else if (props.filterProjects) {
+        filterStatus = (
+            <SelectSearchFilter searchTag={(value) => props.filterChanged(value)}></SelectSearchFilter>
         );
     }
     return (

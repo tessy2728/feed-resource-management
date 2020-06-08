@@ -44,7 +44,7 @@ const Projects = () => {
                     item.qbId,
                     item.fullName,
                     item.email,
-                    item.designation,
+                    item.projects.map(data => data.project.projectName).join(', '),
                     item.roles.length > 0 ? item.roles[0].role.roleName : '',
                     item.roles.length > 0 ? item.roles[0].role.roleCode : '',
                 ),
@@ -58,11 +58,11 @@ const Projects = () => {
         qbId: string,
         fullName: string,
         email: string,
-        designation: string,
+        projects: string,
         roleName: string,
         role: string,
     ) => {
-        return { id, qbId, fullName, email, designation, roleName, role };
+        return { id, qbId, fullName, email, projects, roleName, role };
     };
 
     const togglePopup = (value) => {
@@ -124,6 +124,12 @@ const Projects = () => {
         }
     };
 
+    const changePage = (page) => {
+        if (usersList.length < totalCount) {
+            dispatch(listUserfuntion('user/list?limit=10&skip=' + (page) * 10));
+        }
+    }
+
 
     let popupContent: any = null;
     if (!addProject) {
@@ -167,6 +173,7 @@ const Projects = () => {
                     editModal={(data) => editData(data)}
                     deleteModal={(data) => deleteData(data)}
                     addProject={(data) => maptoProject(data)}
+                    changePage={(page) => changePage(page)}
                 ></UserTable>
             </div>
             <Dialog

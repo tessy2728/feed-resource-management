@@ -87,13 +87,22 @@ const Projects = () => {
         debouncedFn();
     };
 
+    const filterChanged = (val) => {
+        if (val && val.length) {
+            const arrStr = encodeURIComponent(JSON.stringify(val));
+            dispatch(listProject('project?limit=50&skip=0&tag=' + arrStr));
+        }
+    };
+
     return (
         <MainContainer>
             <UILayout
                 addNew={togglePopup}
                 heading="Projects"
                 btnText="Add Project"
+                filterProjects
                 searchString={(e) => searchProject(e)}
+                filterChanged={(val) => filterChanged(val)}
             ></UILayout>
             <div className="table-container">
                 <ProjectTable
