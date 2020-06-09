@@ -40,7 +40,7 @@ const useStyles = makeStyles((theme) => ({
 const ValidationSchema = Yup.object().shape({
     projectName: Yup.string().trim().min(2, 'Too Short!').max(50, 'Too Long!').required('Required'),
     projectType: Yup.string().required('Type Required'),
-    details: Yup.string().required('Detials Required'),
+    details: Yup.string().required('Details Required'),
     resources: Yup.array().of(
         Yup.object().shape({
             userId: Yup.string().required('User Id Required'),
@@ -256,6 +256,7 @@ const FriendList = (props) => {
                                             </div>
                                             <div className="col-3 col-xs-12">
                                                 <Field
+                                                disabled={props.edit}
                                                     as="select"
                                                     className={
                                                         errors.projectType && submitted
@@ -307,6 +308,7 @@ const FriendList = (props) => {
                                                     component="textarea"
                                                     placeholder="Enter Description"
                                                     name="details"
+                                                    className={errors.details && submitted ? 'input-danger' : ''}
                                                 />
                                             </div>
                                         </div>

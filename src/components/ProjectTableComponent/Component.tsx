@@ -12,12 +12,10 @@ import IconButton from '@material-ui/core/IconButton';
 import KeyboardArrowLeft from '@material-ui/icons/KeyboardArrowLeft';
 import KeyboardArrowRight from '@material-ui/icons/KeyboardArrowRight';
 import { TableHead } from '@material-ui/core';
-import { useSelector, useDispatch } from 'react-redux';
-import { DefaultStore } from '../../core/model/store.model';
 import EditIcon from '@material-ui/icons/Edit';
 import DeleteIcon from '@material-ui/icons/Delete';
-import { listUserfuntion } from '../../slices/addUserSlice';
 import AddIcon from '@material-ui/icons/Add';
+import InfoIcon from '@material-ui/icons/Info';
 
 const useStyles1 = makeStyles((theme: Theme) =>
     createStyles({
@@ -170,6 +168,16 @@ const CustomPaginationActionsTable = (props) => {
                                 >
                                     <EditIcon className="editIcon"></EditIcon>
                                 </button>
+                                {props.isUser ? (
+                                    <button
+                                        type="button"
+                                        title="User Detail"
+                                        className={classes.btn_icon + ' btn-mini-info'}
+                                        onClick={() => props.gotoDetails(row)}
+                                    >
+                                        <InfoIcon className="deleteIcon"></InfoIcon>
+                                    </button>
+                                ) : null}
                                 <button
                                     type="button"
                                     className={classes.btn_icon + ' btn-mini-secondary'}

@@ -94,6 +94,10 @@ const Projects = () => {
         }
     };
 
+    const changePage = (page) => {
+        
+    }
+
     return (
         <MainContainer>
             <UILayout
@@ -111,6 +115,7 @@ const Projects = () => {
                     totalCount={totalCount}
                     editModal={(data) => editData(data)}
                     deleteModal={(data) => deleteData(data)}
+                    changePage={(page) => changePage(page)}
                 ></ProjectTable>
             </div>
             <Dialog state={open} toggleDialogBox={togglePopup} handleSubmit={submit} heading="Add Project">

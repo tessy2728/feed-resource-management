@@ -130,6 +130,21 @@ select:disabled {
     outline: none !important;
 }
 
+.btn-mini-info {
+    border: 1px solid #283144;
+    background: rgb(255, 255, 255);
+    border-radius: 50%;
+    padding: 6px 12px;
+    margin-right: 10px;
+}
+.btn-mini-info:hover {
+    border: 1px solid rgb(50, 118, 177);
+    background: #283144;
+}
+.btn-mini-info:focus {
+    outline: none !important;
+}
+
 .btn-mini-secondary {
     border: 1px solid rgb(50, 118, 177);
     background: rgb(255, 255, 255);

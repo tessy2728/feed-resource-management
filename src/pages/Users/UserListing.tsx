@@ -10,18 +10,20 @@ import { DefaultStore } from '../../core/model/store.model';
 import * as _ from 'lodash';
 import { UserListingHeader } from '../../core/utils/projectTable';
 import UserProject from '../User-Project/component';
+import UserDetail from '../User-Details/component';
 
 const Projects = () => {
     const [open, setOpen] = useState(false);
     const [submitted, setSubmitted] = useState(false);
     const [edit, setEdit] = useState(false);
-    const [initialState, setInitialState] = useState([]);
+    const [initialState, setInitialState]: any = useState([]);
     const dispatch = useDispatch();
     const isCrud = useSelector((state: DefaultStore) => state.userCrud.updating);
     const usersList = useSelector((state: DefaultStore) => state.userCrud.users);
     const totalCount = useSelector((state: DefaultStore) => state.userCrud.count);
     const [rows, setRows]: any = useState([]);
     const [addProject, setAddProject] = useState(false);
+    const [detail, setDetail] = useState(false);
 
     useEffect(() => {
         if (!isCrud) {
@@ -44,7 +46,9 @@ const Projects = () => {
                     item.qbId,
                     item.fullName,
                     item.email,
-                    item.projects.map(data => data.project.projectName).join(', '),
+                    item.projects.map((data) => data.project.projectName).join(', '),
+                    item.userSkills.map((user) => user.skill.tag),
+                    item.designation,
                     item.roles.length > 0 ? item.roles[0].role.roleName : '',
                     item.roles.length > 0 ? item.roles[0].role.roleCode : '',
                 ),
@@ -59,10 +63,12 @@ const Projects = () => {
         fullName: string,
         email: string,
         projects: string,
+        skill: string,
+        designation: string,
         roleName: string,
         role: string,
     ) => {
-        return { id, qbId, fullName, email, projects, roleName, role };
+        return { id, qbId, fullName, email, projects, roleName, skill, designation, role };
     };
 
     const togglePopup = (value) => {
@@ -71,6 +77,8 @@ const Projects = () => {
         setSubmitted(false);
         setEdit(false);
         setInitialState([]);
+        setDetail(false);
+        setAddProject(false);
     };
 
     const submit = (value) => {
@@ -126,23 +134,35 @@ const Projects = () => {
 
     const changePage = (page) => {
         if (usersList.length < totalCount) {
-            dispatch(listUserfuntion('user/list?limit=10&skip=' + (page) * 10));
+            dispatch(listUserfuntion('user/list?limit=10&skip=' + page * 10));
         }
-    }
+    };
 
+    const gotoDetails = (data) => {
+        setDetail(true);
+        let user = usersList.find((user) => user.id === data.id);
+        const tempUser = { ...user };
+        const userData = parseUserData(tempUser);
+        setInitialState(userData);
+        setOpen(true);
+    };
+
+    const parseUserData = (data) => {
+        const d = new Date(data.benchDate).valueOf();
+        const date2 = new Date().valueOf();
+        const diffTime = Math.abs(date2 - d);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        if (data.inBench) {
+            data.diffDays = diffDays;
+        }
+        data.projects = data.projects.map((data) => data.project.projectName).join(', ');
+        return data;
+    };
 
     let popupContent: any = null;
-    if (!addProject) {
-        popupContent = (
-            <AddUser
-                submitted={submitted}
-                edit={edit}
-                initialState={initialState}
-                submitError={errorSubmit}
-                toggleDialogBox={togglePopup}
-            ></AddUser>
-        );
-    } else {
+    let heading: any = null;
+    if (addProject) {
+        heading = 'Assign to Project'
         popupContent = (
             <UserProject
                 submitted={submitted}
@@ -151,6 +171,20 @@ const Projects = () => {
                 submitError={errorSubmit}
                 toggleDialogBox={togglePopup}
             ></UserProject>
+        );
+    } else if (detail) {
+        heading = initialState.fullName
+        popupContent = <UserDetail initialState={initialState} toggleDialogBox={togglePopup}></UserDetail>;
+    } else {
+        heading = 'Add User'
+        popupContent = (
+            <AddUser
+                submitted={submitted}
+                edit={edit}
+                initialState={initialState}
+                submitError={errorSubmit}
+                toggleDialogBox={togglePopup}
+            ></AddUser>
         );
     }
 
@@ -174,6 +208,7 @@ const Projects = () => {
                     deleteModal={(data) => deleteData(data)}
                     addProject={(data) => maptoProject(data)}
                     changePage={(page) => changePage(page)}
+                    gotoDetails={(data) => gotoDetails(data)}
                 ></UserTable>
             </div>
             <Dialog
@@ -181,7 +216,7 @@ const Projects = () => {
                 toggleDialogBox={togglePopup}
                 handleSubmit={submit}
                 width="sm"
-                heading={addProject ? 'Assign to Project' : 'Add User'}
+                heading={heading}
             >
                 {popupContent}
             </Dialog>
