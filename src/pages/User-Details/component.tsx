@@ -1,22 +1,6 @@
 import React, { useEffect } from 'react';
 
 const UserDetailComponent = (props) => {
-    // useEffect(() => {
-
-    // }, []);
-    // const parseData = (data) => {
-    //     const d = new Date(data.benchDate).valueOf();
-    //     const date2 = new Date().valueOf();
-    //     const diffTime = Math.abs(date2 - d);
-    //     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    //     if (data.inBench) {
-    //         debugger
-    //         data.diffDays = diffDays
-    //     }
-    //     // data.projects.map((data) => data.project.projectName).join(', ')
-    //     return data;
-    // };
-    // let userDetail = parseData(props.initialState);
     return (
         <div>
             <div className="row">

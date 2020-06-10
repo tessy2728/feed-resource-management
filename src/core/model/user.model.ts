@@ -26,4 +26,5 @@ export interface UserAuth {
     email?: string;
     refreshToken?: string;
     picture?: any;
+    role?: any;
 }

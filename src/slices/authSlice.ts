@@ -28,12 +28,12 @@ const auth = createSlice({
             state.loading = false;
         },
         authSuccess(state, action) {
-            const { name, token, email, picture, refreshToken } = action.payload;
+            const { name, token, email, picture, refreshToken, role } = action.payload;
             state.name = name;
             state.accessToken = token;
             state.isSignedIn = true;
             state.loading = false;
-            setUserSession({ name, accessToken: token, email, picture, refreshToken });
+            setUserSession({ name, accessToken: token, email, picture, refreshToken, role });
         },
         authFail(state, action) {
             state.error = action.payload;
@@ -61,6 +61,7 @@ export const signIn = (url) => async (dispatch) => {
             email: response.data.email,
             picture: response.data.picture,
             refreshToken: response.data.refreshToken,
+            role: response.data.user.roles[0].role.roleCode,
         };
         dispatch(authSuccess(payload));
     } catch (error) {
@@ -70,6 +71,34 @@ export const signIn = (url) => async (dispatch) => {
                 message: 'Unable to sign in. Please try again.',
             }),
         );
+    }
+};
+
+export const refresh = () => async (dispatch) => {
+    try {
+        const loggedUser = JSON.parse(localStorage.getItem('Feed_portal') || '{}');
+        const refreshToken = loggedUser.refreshToken;
+        const role = loggedUser.role;
+        const picture = loggedUser.picture;
+        const response = await axios.get('sso/auth/refresh?refreshToken=' + refreshToken);
+        const payload = {
+            name: response.data.name,
+            token: response.data.token,
+            email: response.data.email,
+            picture: picture,
+            refreshToken: response.data.refreshToken,
+            role: role,
+        };
+        dispatch(authSuccess(payload));
+        return response;
+    } catch (error) {
+        dispatch(authFail(error));
+        dispatch(
+            showToaster({
+                message: 'Unable to sign in. Please try again.',
+            }),
+        );
+        return error;
     }
 };
 

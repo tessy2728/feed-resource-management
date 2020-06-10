@@ -2,9 +2,9 @@ import React from 'react';
 import { Switch, Route, Redirect } from 'react-router-dom';
 // core components
 import Navbar from '../../components/Navbars/DemoNavbar';
-import Footer from '../../components/Footer/Footer';
 import Sidebar from '../../components/Sidebar/Sidebar';
 import routes from '../../router';
+import { PrivateRoute } from '../../components/PrivateRoutes/privateRoute';
 
 type DashboardState = {
     backgroundColor: string;
@@ -26,12 +26,20 @@ class Dashboard extends React.Component<{}, DashboardState> {
     render() {
         return (
             <div className="wrapper">
-                <Sidebar {...this.props} routes={routes} backgroundColor={this.state.backgroundColor} />
+                <Sidebar {...this.props} routes={routes} backgroundColor="blue" />
                 <div className="main-panel" ref={this.mainPanel}>
                     <Navbar />
                     <Switch>
                         {routes.map((prop, key) => {
-                            return <Route path={prop.layout + prop.path} component={prop.component} key={key} />;
+                            // return <Route path={prop.layout + prop.path} component={prop.component} key={key} />;
+                            return (
+                                <PrivateRoute
+                                    path={prop.layout + prop.path}
+                                    component={prop.component}
+                                    roles={prop.role}
+                                    key={key}
+                                />
+                            );
                         })}
                         <Redirect from="/home" to="/home/user-page" />
                     </Switch>
@@ -41,5 +49,6 @@ class Dashboard extends React.Component<{}, DashboardState> {
             </div>
         );
     }
+
 }
 export default Dashboard;

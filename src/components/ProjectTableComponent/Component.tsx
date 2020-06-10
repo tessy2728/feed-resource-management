@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useEffect } from 'react';
 import { makeStyles, useTheme, Theme, createStyles } from '@material-ui/core/styles';
 import Table from '@material-ui/core/Table';
 import TableBody from '@material-ui/core/TableBody';
@@ -16,6 +16,7 @@ import EditIcon from '@material-ui/icons/Edit';
 import DeleteIcon from '@material-ui/icons/Delete';
 import AddIcon from '@material-ui/icons/Add';
 import InfoIcon from '@material-ui/icons/Info';
+import { Roles } from '../PrivateRoutes/roles';
 
 const useStyles1 = makeStyles((theme: Theme) =>
     createStyles({
@@ -87,6 +88,10 @@ const useStyles2 = makeStyles({
 });
 
 const CustomPaginationActionsTable = (props) => {
+    const profileData = JSON.parse(localStorage.getItem('Feed_portal') || '{}');
+    const currentUser = profileData.role;
+    const accesibleRoles = [Roles.Admin, Roles.Manager];
+    const [showButtons, setShowButtons] = React.useState(true);
     const totalCount = props.totalCount;
     let rows = props.tableData;
     const classes = useStyles2();
@@ -94,6 +99,12 @@ const CustomPaginationActionsTable = (props) => {
     const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
     const emptyRows = rowsPerPage - Math.min(rowsPerPage, rows.length - page * rowsPerPage);
+
+    useEffect(() => {
+        if (accesibleRoles.indexOf(currentUser) === -1) {
+            setShowButtons(false);
+        }
+    }, []);
 
     const handleChangePage = (event: React.MouseEvent<HTMLButtonElement> | null, newPage: number, front?: boolean) => {
         setPage(newPage);
@@ -151,7 +162,7 @@ const CustomPaginationActionsTable = (props) => {
                     ).map((row: any) => {
                         let actions = (
                             <div>
-                                {props.isUser ? (
+                                {props.isUser && showButtons ? (
                                     <button
                                         type="button"
                                         title="Add to Project"
@@ -161,13 +172,15 @@ const CustomPaginationActionsTable = (props) => {
                                         <AddIcon className="editIcon"></AddIcon>
                                     </button>
                                 ) : null}
-                                <button
-                                    type="button"
-                                    className={classes.btn_icon + ' btn-mini-primary'}
-                                    onClick={() => props.editModal(row)}
-                                >
-                                    <EditIcon className="editIcon"></EditIcon>
-                                </button>
+                                {showButtons ? (
+                                    <button
+                                        type="button"
+                                        className={classes.btn_icon + ' btn-mini-primary'}
+                                        onClick={() => props.editModal(row)}
+                                    >
+                                        <EditIcon className="editIcon"></EditIcon>
+                                    </button>
+                                ) : null}
                                 {props.isUser ? (
                                     <button
                                         type="button"
@@ -178,13 +191,15 @@ const CustomPaginationActionsTable = (props) => {
                                         <InfoIcon className="deleteIcon"></InfoIcon>
                                     </button>
                                 ) : null}
-                                <button
-                                    type="button"
-                                    className={classes.btn_icon + ' btn-mini-secondary'}
-                                    onClick={() => props.deleteModal(row)}
-                                >
-                                    <DeleteIcon className="deleteIcon"></DeleteIcon>
-                                </button>
+                                {showButtons ? (
+                                    <button
+                                        type="button"
+                                        className={classes.btn_icon + ' btn-mini-secondary'}
+                                        onClick={() => props.deleteModal(row)}
+                                    >
+                                        <DeleteIcon className="deleteIcon"></DeleteIcon>
+                                    </button>
+                                ) : null}
                             </div>
                         );
                         return (
