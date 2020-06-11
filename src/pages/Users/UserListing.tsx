@@ -120,9 +120,11 @@ const Projects = () => {
         const debouncedFn = _.debounce(() => {
             let searchString = event.target.value;
             if (searchString !== '') {
-                dispatch(searchUserfuntion('user/list?limit=5&skip=0&search=' + searchString));
+                dispatch(searchUserfuntion('user/list?limit=10&skip=0&search=' + searchString));
+                setPage(0);
             } else {
                 dispatch(searchUserfuntion('user/list?limit=10&skip=0'));
+                setPage(0);
             }
         }, 500);
         debouncedFn();

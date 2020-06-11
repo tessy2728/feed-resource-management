@@ -20,6 +20,7 @@ const Projects = () => {
     const isCrud = useSelector((state: DefaultStore) => state.projectCrud.updating);
     const totalCount = useSelector((state: DefaultStore) => state.projectCrud.count);
     const [rows, setRows]: any = useState([]);
+    const [page, setPage] = React.useState(0);
 
     useEffect(() => {
         if (!isCrud) {
@@ -80,8 +81,10 @@ const Projects = () => {
             let searchString = event.target.value;
             if (searchString !== '') {
                 dispatch(listProject('project?limit=50&skip=0&search=' + searchString));
+                setPage(0);
             } else {
                 dispatch(listProject('project?limit=50&skip=0'));
+                setPage(0);
             }
         }, 500);
         debouncedFn();
@@ -113,6 +116,8 @@ const Projects = () => {
                     tableheader={ProjectListingHeader}
                     tableData={rows}
                     totalCount={totalCount}
+                    page={page}
+                    setPage={setPage}
                     editModal={(data) => editData(data)}
                     deleteModal={(data) => deleteData(data)}
                     changePage={(page) => changePage(page)}
