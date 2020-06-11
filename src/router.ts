@@ -1,5 +1,5 @@
 //ToDO
-import Dashboard from "./pages/Dashboard/Dashboard";
+import Dashboard from "./pages/Dashboard";
 import Projects from "./pages/Projects/component";
 import Users from './pages/Users/UserListing';
 import InvoiceGenerator from './pages/Invoice Trcker/component';
@@ -10,6 +10,13 @@ import InvoiceGenerator from './pages/Invoice Trcker/component';
 // import UserPage from "./views/UserPage";
 
 var dashRoutes = [
+  {
+    path: "/dashboard",
+    name: "Dashboard",
+    icon: "business_chart-bar-32",
+    component: Dashboard,
+    layout: "/home"
+  },
   {
     path: "/user-page",
     name: "Users",
