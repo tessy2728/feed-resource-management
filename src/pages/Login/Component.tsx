@@ -43,7 +43,7 @@ const LoginComponent = () => {
                     <div className={[classes.login, classes.shadow].join(' ')}>
                         <div className={[classes.loginBt, classes.shadow].join(' ')} onClick={handleClick}>
                             <img src={googleLogo} alt="Google Logo" />
-                            <span>Sign in wih Google</span>
+                            <span>Sign in with Google</span>
                         </div>
                     </div>
                 </div>

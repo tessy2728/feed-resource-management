@@ -4,6 +4,8 @@ import { makeStyles } from '@material-ui/core';
 import * as Yup from 'yup';
 import { useDispatch } from 'react-redux';
 import { addUserfuntion, editUserfuntion, listUserfuntion } from '../../../slices/addUserSlice';
+import { DesignationFilter } from '../../../core/utils/selectFilter';
+import AutoCompleteChip from '../../../components/AutoCompleteTags/component';
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -26,13 +28,17 @@ const UsersList = (props) => {
     const formRef = useRef() as any;
     const dispatch = useDispatch();
     const [submitted, setSubmitted] = useState(false);
+    const [removeTag, setRemoveTag]: any = useState([]);
+    const [skill, setSkill]: any = useState([]);
+    const [existingSkill, setExistingSkill]: any = useState([]);
 
     let initialValues = {
         fullName: '',
         email: '',
         qbId: '',
-        designation: '',
-        role: '1',
+        skill: [],
+        designation: 'Engineer',
+        role: '3',
     };
 
     useEffect(() => {
@@ -55,11 +61,12 @@ const UsersList = (props) => {
         if (Object.keys(res).length > 0) {
             props.submitError();
         } else {
+            createTagsArray(form, props.edit);
             form.handleSubmit();
         }
     };
 
-    const onSubmit = (values, {resetForm }) => {
+    const onSubmit = (values, { resetForm }) => {
         resetForm();
         if (props.edit) {
             const editValues = parseEditData(values);
@@ -73,6 +80,12 @@ const UsersList = (props) => {
     };
 
     const parseData = (values) => {
+        if (skill) {
+            values.skill = skill;
+        }
+        if (existingSkill) {
+            values.existingSkill = existingSkill;
+        }
         values.role = [availableSelection[values.role - 1]];
     };
 
@@ -83,8 +96,46 @@ const UsersList = (props) => {
             values.newRole = [availableSelection[values.role - 1]];
             values.removeRole = [availableSelection[index - 1]];
         }
-        const { id, qbId, email, roleName, role, ...data } = values;
+        if (skill) {
+            values.skill = skill;
+        }
+        if (existingSkill) {
+            values.existingSkill = existingSkill;
+        }
+        const { id, qbId, email, roleName, role, projects, ...data } = values;
         return data;
+    };
+
+    const createTagsArray = (form, edit = false) => {
+        const tagValues: any = [];
+        const existingTagValues: any = [];
+        if (form.values.skill && form.values.skill.length) {
+            form.values.skill.map((tagItem) => {
+                if (edit) {
+                    if (tagItem.isActive) {
+                        if (tagItem.id) {
+                            tagItem.skill = tagItem.tag;
+                            const { createdAt, isActive, tag, ...data } = tagItem;
+                            tagValues.push(data.skill);
+                            existingTagValues.push(data);
+                        } else {
+                            tagValues.push(tagItem);
+                        }
+                    }
+                } else {
+                    if (tagItem.id) {
+                        tagItem.skill = tagItem.tag;
+                        const { createdAt, isActive, tag, ...data } = tagItem;
+                        tagValues.push(data.skill);
+                        existingTagValues.push(data);
+                    } else {
+                        tagValues.push(tagItem);
+                    }
+                }
+            });
+            setSkill(tagValues);
+            setExistingSkill(existingTagValues);
+        }
     };
 
     return (
@@ -96,7 +147,17 @@ const UsersList = (props) => {
                 validationSchema={ValidationSchema}
                 onSubmit={onSubmit}
             >
-                {({ values, errors, touched, handleChange, handleBlur, handleSubmit, isSubmitting, setFieldValue }) => (
+                {({
+                    values,
+                    errors,
+                    touched,
+                    handleChange,
+                    handleBlur,
+                    handleSubmit,
+                    isSubmitting,
+                    setFieldTouched,
+                    setFieldValue,
+                }) => (
                     <Form>
                         <div className="modal-body-content">
                             <div className="row">
@@ -111,14 +172,16 @@ const UsersList = (props) => {
                                 <div className="col-12 pt-2">
                                     <label>Email</label>
                                     <Field
+                                        disabled={props.edit}
                                         name="email"
                                         placeholder="name@qburst.com"
                                         className={errors.email && submitted ? 'input-danger' : ''}
                                     />
                                 </div>
                                 <div className="col-12 pt-2">
-                                    <label>QbId {errors.qbId}</label>
+                                    <label>Employee Id</label>
                                     <Field
+                                        disabled={props.edit}
                                         name="qbId"
                                         placeholder="Id"
                                         onChange={(e) => {
@@ -131,12 +194,37 @@ const UsersList = (props) => {
                                     />
                                 </div>
                                 <div className="col-12 pt-2">
+                                    <label>Technologies</label>
+                                    <AutoCompleteChip
+                                        onChange={(e) => {
+                                            setFieldTouched(`skill`, true);
+                                            setFieldValue(`skill`, e);
+                                        }}
+                                        onDelete={(id) => setRemoveTag([...removeTag, id])}
+                                        value={values.skill || []}
+                                    />
+                                </div>
+                                <div className="col-12 pt-2">
                                     <label>Designation</label>
-                                    <Field
+                                    {/* <Field
                                         name="designation"
                                         placeholder="Designation"
                                         className={errors.designation && submitted ? 'input-danger' : ''}
-                                    />
+                                    /> */}
+                                    <Field
+                                        as="select"
+                                        name="designation"
+                                        className="mySelect"
+                                        placeholder="Designation"
+                                    >
+                                        {DesignationFilter.map((option, index) => {
+                                            return (
+                                                <option key={index} value={option.value}>
+                                                    {option.value}
+                                                </option>
+                                            );
+                                        })}
+                                    </Field>
                                 </div>
                                 <div className="col-12 pt-2">
                                     <label>Role</label>

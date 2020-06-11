@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { render } from '@testing-library/react';
 
 const InvoiceGenerator = () => {
     useEffect(() => {

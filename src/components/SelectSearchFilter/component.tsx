@@ -1,0 +1,22 @@
+import React from 'react';
+import AutoCompleteChip from '../../components/AutoCompleteTags/component';
+import { Layout } from './style';
+
+const selectSearchFilter = (props) => {
+    return (
+        <Layout>
+            <div className="searchable-select">
+                <AutoCompleteChip
+                    onChange={(item) => {
+                        {props.searchTag(item.map(e => e.tag))}
+                    }}
+                    classTag='tags-filter'
+                    tagPlaceHolder="Filter with Technology"
+                    clear
+                ></AutoCompleteChip>
+            </div>
+        </Layout>
+    );
+};
+
+export default selectSearchFilter;

@@ -1,8 +1,9 @@
 //ToDO
-import Dashboard from "./pages/Dashboard/Dashboard";
-import Projects from "./pages/Projects/component";
+import Dashboard from './pages/Dashboard/Dashboard';
+import Projects from './pages/Projects/component';
 import Users from './pages/Users/UserListing';
 import InvoiceGenerator from './pages/Invoice Trcker/component';
+import { Roles } from './components/PrivateRoutes/roles';
 // import Icons from "./views/Icons";
 // import Typography from "./views/Typography";
 // import TableList from "./views/TableList";
@@ -10,48 +11,51 @@ import InvoiceGenerator from './pages/Invoice Trcker/component';
 // import UserPage from "./views/UserPage";
 
 var dashRoutes = [
-  {
-    path: "/user-page",
-    name: "Users",
-    icon: "users_single-02",
-    component: Users,
-    layout: "/home"
-  },
-  {
-    path: "/projects",
-    name: "Projects",
-    icon: "location_map-big",
-    component: Projects,
-    layout: "/home"
-  },
-  {
-    path: "/invoice",
-    name: "Invoice Generator",
-    icon: "ui-1_bell-53",
-    component: InvoiceGenerator,
-    layout: "/home"
-  },
-  // {
-  //   path: "/extended-tables",
-  //   name: "Table List",
-  //   icon: "files_paper",
-  //   component: TableList,
-  //   layout: "/admin"
-  // },
-  // {
-  //   path: "/typography",
-  //   name: "Typography",
-  //   icon: "design-2_ruler-pencil",
-  //   component: Typography,
-  //   layout: "/admin"
-  // },
-  // {
-  //   pro: true,
-  //   path: "/upgrade",
-  //   name: "Upgrade to PRO",
-  //   icon: "objects_spaceship",
-  //   component: Upgrade,
-  //   layout: "/admin"
-  // }
+    {
+        path: '/user-page',
+        name: 'Users',
+        icon: 'users_single-02',
+        component: Users,
+        layout: '/home',
+        role: [Roles.Admin, Roles.Manager, Roles.User]
+    },
+    {
+        path: '/projects',
+        name: 'Projects',
+        icon: 'location_map-big',
+        component: Projects,
+        layout: '/home',
+        role: [Roles.Admin, Roles.Manager, Roles.User]
+    },
+    {
+        path: '/invoice',
+        name: 'Invoice Generator',
+        icon: 'ui-1_bell-53',
+        component: InvoiceGenerator,
+        layout: '/home',
+        role: [Roles.Admin, Roles.Manager]
+    },
+    // {
+    //   path: "/extended-tables",
+    //   name: "Table List",
+    //   icon: "files_paper",
+    //   component: TableList,
+    //   layout: "/admin"
+    // },
+    // {
+    //   path: "/typography",
+    //   name: "Typography",
+    //   icon: "design-2_ruler-pencil",
+    //   component: Typography,
+    //   layout: "/admin"
+    // },
+    // {
+    //   pro: true,
+    //   path: "/upgrade",
+    //   name: "Upgrade to PRO",
+    //   icon: "objects_spaceship",
+    //   component: Upgrade,
+    //   layout: "/admin"
+    // }
 ];
 export default dashRoutes;

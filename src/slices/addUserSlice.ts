@@ -85,6 +85,7 @@ export const listUserfuntion = (url) => async (dispatch) => {
             count: response.totalCount
         }
         dispatch(usersList(payload ));
+        return response;
     } catch (error) {
         dispatch(authFail(error));
         dispatch(
@@ -130,6 +131,25 @@ export const deleteUserfuntion = (url, data) => async (dispatch) => {
         dispatch(
             showToaster({
                 message: 'Unable to sign in. Please try again.',
+            }),
+        );
+        return error;
+    }
+};
+
+export const addUserToProject = (url, data) => async (dispatch) => {
+    try {
+        dispatch(usersCrudStart());
+        dispatch(authStart());
+        await axios.post(url, data);
+        dispatch(usersCrudEnd());
+        dispatch(authFinished());
+    } catch (error) {
+        dispatch(usersCrudEnd());
+        dispatch(authFail(error));
+        dispatch(
+            showToaster({
+                message: 'Unable to add Projects Please try again.',
             }),
         );
         return error;

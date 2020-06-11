@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useEffect } from 'react';
 import { makeStyles, useTheme, Theme, createStyles } from '@material-ui/core/styles';
 import Table from '@material-ui/core/Table';
 import TableBody from '@material-ui/core/TableBody';
@@ -12,11 +12,11 @@ import IconButton from '@material-ui/core/IconButton';
 import KeyboardArrowLeft from '@material-ui/icons/KeyboardArrowLeft';
 import KeyboardArrowRight from '@material-ui/icons/KeyboardArrowRight';
 import { TableHead } from '@material-ui/core';
-import { useSelector, useDispatch } from 'react-redux';
-import { DefaultStore } from '../../core/model/store.model';
 import EditIcon from '@material-ui/icons/Edit';
 import DeleteIcon from '@material-ui/icons/Delete';
-import { listUserfuntion } from '../../slices/addUserSlice';
+import AddIcon from '@material-ui/icons/Add';
+import InfoIcon from '@material-ui/icons/Info';
+import { Roles } from '../PrivateRoutes/roles';
 
 const useStyles1 = makeStyles((theme: Theme) =>
     createStyles({
@@ -31,14 +31,12 @@ interface TablePaginationActionsProps {
     count: number;
     page: number;
     rowsPerPage: number;
-    onChangePage: (event: React.MouseEvent<HTMLButtonElement>, newPage: number) => void;
+    onChangePage: (event: React.MouseEvent<HTMLButtonElement>, newPage: number, front?: boolean) => void;
 }
 
 const TablePaginationActions = (props: TablePaginationActionsProps) => {
     const classes = useStyles1();
     const theme = useTheme();
-    const dispatch = useDispatch();
-    const usersList = useSelector((state: DefaultStore) => state.userCrud.users);
 
     const { count, page, rowsPerPage, onChangePage } = props;
 
@@ -52,10 +50,10 @@ const TablePaginationActions = (props: TablePaginationActionsProps) => {
     };
 
     const handleNextButtonClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-        onChangePage(event, page + 1);
-        if (usersList.length < count) {
-            dispatch(listUserfuntion('user/list?limit=10&skip=' + (page + 1) * 10));
-        }
+        onChangePage(event, page + 1, true);
+        // if (usersList.length < count) {
+        //     dispatch(listUserfuntion('user/list?limit=10&skip=' + (page + 1) * 10));
+        // }
     };
 
     const handleLastPageButtonClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -78,10 +76,6 @@ const TablePaginationActions = (props: TablePaginationActionsProps) => {
     );
 };
 
-const createData = (id: string, qbId: string, fullName: string, email: string, designation: string, roleName: string, role: string) => {
-    return { id, qbId, fullName, email, designation, roleName, role };
-};
-
 const useStyles2 = makeStyles({
     table: {
         minWidth: 500,
@@ -94,30 +88,34 @@ const useStyles2 = makeStyles({
 });
 
 const CustomPaginationActionsTable = (props) => {
-    const usersList = useSelector((state: DefaultStore) => state.userCrud.users);
-    const totalCount = useSelector((state: DefaultStore) => state.userCrud.count);
-    let rows = [];
-    if (usersList.length > 0) {
-        rows = usersList.map((item) =>
-            createData(
-                item.id,
-                item.qbId,
-                item.fullName,
-                item.email,
-                item.designation,
-                item.roles.length > 0 ? item.roles[0].role.roleName : '',
-                item.roles.length > 0 ? item.roles[0].role.roleCode : '',
-            ),
-        );
-    }
+    const profileData = JSON.parse(localStorage.getItem('Feed_portal') || '{}');
+    const currentUser = profileData.role;
+    const accesibleRoles = [Roles.Admin, Roles.Manager];
+    const [showButtons, setShowButtons] = React.useState(true);
+    const totalCount = props.totalCount;
+    let rows = props.tableData;
     const classes = useStyles2();
-    const [page, setPage] = React.useState(0);
+    const {page, setPage} = props;
     const [rowsPerPage, setRowsPerPage] = React.useState(10);
-
     const emptyRows = rowsPerPage - Math.min(rowsPerPage, rows.length - page * rowsPerPage);
 
-    const handleChangePage = (event: React.MouseEvent<HTMLButtonElement> | null, newPage: number) => {
+    useEffect(() => {
+        if (accesibleRoles.indexOf(currentUser) === -1) {
+            setShowButtons(false);
+        }
+    }, []);
+
+    useEffect(() => {
+        if (!props.page) {
+            setPage(0);
+        }
+    });
+
+    const handleChangePage = (event: React.MouseEvent<HTMLButtonElement> | null, newPage: number, front?: boolean) => {
         setPage(newPage);
+        if (front) {
+            props.changePage(newPage);
+        }
     };
 
     const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -126,11 +124,11 @@ const CustomPaginationActionsTable = (props) => {
     };
 
     let pagination: any = null;
-    if (usersList.length > 0) {
+    if (rows.length > 0) {
         pagination = (
             <TablePagination
                 rowsPerPageOptions={[]}
-                count={totalCount ? totalCount: 0}
+                count={totalCount ? totalCount : 0}
                 rowsPerPage={rowsPerPage}
                 page={page}
                 SelectProps={{
@@ -145,44 +143,41 @@ const CustomPaginationActionsTable = (props) => {
     }
 
     let table: any = null;
-    if (usersList.length > 0) {
-        table = (
-            <TableContainer component={Paper}>
-                <Table className={classes.table} aria-label="custom pagination table">
-                    <TableHead>
-                        <TableRow>
-                            <TableCell className="table-header">Id</TableCell>
-                            <TableCell className="table-header" align="left">
-                                Name
-                            </TableCell>
-                            <TableCell className="table-header" align="left">
-                                Email
-                            </TableCell>
-                            <TableCell className="table-header" align="left">
-                                Designation
-                            </TableCell>
-                            <TableCell className="table-header" align="left">
-                                Role
-                            </TableCell>
-                            <TableCell className="table-header" align="left">
-                                Actions
-                            </TableCell>
-                        </TableRow>
-                    </TableHead>
-                    <TableBody>
-                        {(rowsPerPage > 0 && rows.length > 0
-                            ? rows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                            : rows
-                        ).map((row: any) => (
-                            <TableRow key={row.id}>
-                                <TableCell className="table-cell" component="th" scope="row">
-                                    {row.qbId}
+    table = (
+        <TableContainer component={Paper}>
+            <Table className={classes.table} aria-label="custom pagination table">
+                <TableHead>
+                    <TableRow>
+                        {props.tableheader.map((item) => {
+                            return (
+                                <TableCell className="table-header" key={item.label}>
+                                    {item.label}
                                 </TableCell>
-                                <TableCell className="table-cell">{row.fullName}</TableCell>
-                                <TableCell className="table-cell">{row.email}</TableCell>
-                                <TableCell className="table-cell">{row.designation}</TableCell>
-                                <TableCell className="table-cell">{row.roleName}</TableCell>
-                                <TableCell className="table-cell">
+                            );
+                        })}
+                        <TableCell className="table-header" align="left">
+                            Actions
+                        </TableCell>
+                    </TableRow>
+                </TableHead>
+                <TableBody>
+                    {(rowsPerPage > 0 && rows.length > 0
+                        ? rows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                        : rows
+                    ).map((row: any) => {
+                        let actions = (
+                            <div>
+                                {props.isUser && showButtons ? (
+                                    <button
+                                        type="button"
+                                        title="Add to Project"
+                                        className={classes.btn_icon + ' btn-mini-primary'}
+                                        onClick={() => props.addProject(row)}
+                                    >
+                                        <AddIcon className="editIcon"></AddIcon>
+                                    </button>
+                                ) : null}
+                                {showButtons ? (
                                     <button
                                         type="button"
                                         className={classes.btn_icon + ' btn-mini-primary'}
@@ -190,6 +185,18 @@ const CustomPaginationActionsTable = (props) => {
                                     >
                                         <EditIcon className="editIcon"></EditIcon>
                                     </button>
+                                ) : null}
+                                {props.isUser ? (
+                                    <button
+                                        type="button"
+                                        title="User Detail"
+                                        className={classes.btn_icon + ' btn-mini-info'}
+                                        onClick={() => props.gotoDetails(row)}
+                                    >
+                                        <InfoIcon className="deleteIcon"></InfoIcon>
+                                    </button>
+                                ) : null}
+                                {showButtons ? (
                                     <button
                                         type="button"
                                         className={classes.btn_icon + ' btn-mini-secondary'}
@@ -197,22 +204,34 @@ const CustomPaginationActionsTable = (props) => {
                                     >
                                         <DeleteIcon className="deleteIcon"></DeleteIcon>
                                     </button>
-                                </TableCell>
+                                ) : null}
+                            </div>
+                        );
+                        return (
+                            <TableRow key={row.id}>
+                                {props.tableheader.map((itemHeader, index) => {
+                                    return (
+                                        <TableCell className="table-cell" key={`${row.id} ${String(index)}`}>
+                                            {row[itemHeader.key]}
+                                        </TableCell>
+                                    );
+                                })}
+                                <TableCell className="table-cell">{actions}</TableCell>
                             </TableRow>
-                        ))}
-                        {emptyRows > 0 && (
-                            <TableRow style={{ height: 53 * emptyRows }}>
-                                <TableCell colSpan={6} />
-                            </TableRow>
-                        )}
-                    </TableBody>
-                    <TableFooter>
-                        <TableRow>{pagination}</TableRow>
-                    </TableFooter>
-                </Table>
-            </TableContainer>
-        );
-    }
+                        );
+                    })}
+                    {emptyRows > 0 && (
+                        <TableRow style={{ height: 53 * emptyRows }}>
+                            <TableCell colSpan={6} />
+                        </TableRow>
+                    )}
+                </TableBody>
+                <TableFooter>
+                    <TableRow>{pagination}</TableRow>
+                </TableFooter>
+            </Table>
+        </TableContainer>
+    );
 
     return table;
 };

@@ -1,11 +1,8 @@
-import React from "react";
-import Loader from "../../components/Loader/Component";
+import React from 'react';
 
 class Dashboard extends React.Component<{}, {}> {
-  render() {
-    return (
-      <Loader></Loader>
-    );
-  }
+    render() {
+        return null
+    }
 }
 export default Dashboard;

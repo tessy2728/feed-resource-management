@@ -114,6 +114,7 @@ export const getProjectDetails = (url) => async (dispatch) => {
         const response = await axios.get(url);
         dispatch(authFinished());
         let userData: any = [];
+        let tagData: any = [];
         response.data.resources.map((resp: any) => {
             
             const userDetail = {
@@ -124,7 +125,17 @@ export const getProjectDetails = (url) => async (dispatch) => {
             }
             userData.push(userDetail);
         })
+        response.data.technology.map((tech: any) => {
+            
+            const tagDetail = {
+                id: tech.tag.id,
+                tag: tech.tag.tag
+            }
+            tagData.push(tagDetail);
+        })
+        
         response.data.resources = userData;
+        response.data.technology = tagData;
         return response.data;
     } catch (error) {
         dispatch(authFail(error));

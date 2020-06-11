@@ -58,4 +58,7 @@ export const Layout = styled.div`
             background-color: #33c2f8;
         }
     }
+    .add-button-container {
+        display: flex;
+    }
 `;
