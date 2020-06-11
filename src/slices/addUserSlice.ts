@@ -85,6 +85,7 @@ export const listUserfuntion = (url) => async (dispatch) => {
             count: response.totalCount
         }
         dispatch(usersList(payload ));
+        return response;
     } catch (error) {
         dispatch(authFail(error));
         dispatch(

@@ -14,6 +14,7 @@ import UserDetail from '../User-Details/component';
 
 const Projects = () => {
     const [open, setOpen] = useState(false);
+    const [page, setPage] = React.useState(0);
     const [submitted, setSubmitted] = useState(false);
     const [edit, setEdit] = useState(false);
     const [initialState, setInitialState]: any = useState([]);
@@ -28,6 +29,7 @@ const Projects = () => {
     useEffect(() => {
         if (!isCrud) {
             dispatch(listUserfuntion('user/list?limit=10&skip=0'));
+            setPage(0);
         }
     }, [isCrud]);
 
@@ -203,6 +205,8 @@ const Projects = () => {
                     tableheader={UserListingHeader}
                     tableData={rows}
                     isUser
+                    page={page}
+                    setPage={setPage}
                     totalCount={totalCount}
                     editModal={(data) => editData(data)}
                     deleteModal={(data) => deleteData(data)}

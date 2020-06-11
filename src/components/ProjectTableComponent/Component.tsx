@@ -95,9 +95,8 @@ const CustomPaginationActionsTable = (props) => {
     const totalCount = props.totalCount;
     let rows = props.tableData;
     const classes = useStyles2();
-    const [page, setPage] = React.useState(0);
+    const {page, setPage} = props;
     const [rowsPerPage, setRowsPerPage] = React.useState(10);
-
     const emptyRows = rowsPerPage - Math.min(rowsPerPage, rows.length - page * rowsPerPage);
 
     useEffect(() => {
@@ -105,6 +104,12 @@ const CustomPaginationActionsTable = (props) => {
             setShowButtons(false);
         }
     }, []);
+
+    useEffect(() => {
+        if (!props.page) {
+            setPage(0);
+        }
+    });
 
     const handleChangePage = (event: React.MouseEvent<HTMLButtonElement> | null, newPage: number, front?: boolean) => {
         setPage(newPage);
