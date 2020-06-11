@@ -2,8 +2,27 @@ import React from 'react';
 import { Layout } from './LayoutStyle';
 import MenuBookIcon from '@material-ui/icons/MenuBook';
 import SearchIcon from '@material-ui/icons/Search';
+import { BenchFilterSelect } from '../../core/utils/selectFilter';
+import SelectFilter from '../SelectFilter/component';
+import SelectSearchFilter from '../SelectSearchFilter/component';
+import { Roles } from '../PrivateRoutes/roles';
 
 const layout = (props) => {
+    const accesibleRoles = [Roles.Admin, Roles.Manager];
+    let showButton = true;
+    const profileData = JSON.parse(localStorage.getItem('Feed_portal') || '{}');
+    const currentUser = profileData.role;
+    if (accesibleRoles.indexOf(currentUser) === -1) {
+        showButton = false;
+    }
+    let filterStatus: any = null;
+    if (props.isUser) {
+        filterStatus = (
+            <SelectFilter options={BenchFilterSelect} selected={(value) => props.filterChanged(value)}></SelectFilter>
+        );
+    } else if (props.filterProjects) {
+        filterStatus = <SelectSearchFilter searchTag={(value) => props.filterChanged(value)}></SelectSearchFilter>;
+    }
     return (
         <Layout>
             <div className="project-container">
@@ -15,12 +34,20 @@ const layout = (props) => {
                 </div>
                 <div className="search-container">
                     <SearchIcon className="search-icon"></SearchIcon>
-                    <input type="text" placeholder="Search.." className="filter-text" onChange={(e) => props.searchString(e)}/>
+                    <input
+                        type="text"
+                        placeholder="Search.."
+                        className="filter-text"
+                        onChange={(e) => props.searchString(e)}
+                    />
                 </div>
                 <div className="add-button-container">
-                    <button className="btn btn-add" onClick={() => props.addNew(true)}>
-                    {props.btnText}
-                    </button>
+                    {filterStatus}
+                    {showButton ? (
+                        <button className="btn btn-add" onClick={() => props.addNew(true)}>
+                            {props.btnText}
+                        </button>
+                    ) : null}
                 </div>
             </div>
         </Layout>

@@ -108,7 +108,6 @@ select:disabled {
     background-color: none !important;
 }
 
-
 .editIcon {
     color: #283144;
 }
@@ -128,6 +127,21 @@ select:disabled {
     background: rgb(50, 118, 177);
 }
 .btn-mini-primary:focus {
+    outline: none !important;
+}
+
+.btn-mini-info {
+    border: 1px solid #283144;
+    background: rgb(255, 255, 255);
+    border-radius: 50%;
+    padding: 6px 12px;
+    margin-right: 10px;
+}
+.btn-mini-info:hover {
+    border: 1px solid rgb(50, 118, 177);
+    background: #283144;
+}
+.btn-mini-info:focus {
     outline: none !important;
 }
 
@@ -182,12 +196,76 @@ label {
     display: none;
 }
 
+.tags-filter {
+    padding: 4px !important;
+    border-radius: 4px !important;
+}
+
 .btn-add {
     &:hover {
-        background-color: #33c2f8!important;
+        background-color: #33c2f8 !important;
     }
 }
 .input-danger {
     border: 1px solid red !important;
     border-radius: 10px;
+}
+
+.spinner-container {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+    background-color: #ededed;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index:1500;
+    opacity: .5;
+}
+
+.spinner-loader {
+	max-width: 15rem;
+	width: 100%;
+	height: auto;
+	stroke-linecap: round;
+}
+
+circle {
+	fill: none;
+	stroke-width: 3.5;
+	animation-name: preloader;
+	animation-duration: 3s;
+	animation-iteration-count: infinite;
+	animation-timing-function: ease-in-out;
+	transform-origin: 170px 170px;
+	will-change: transform;
+
+	&:nth-of-type(1) {
+		stroke-dasharray: 550px;
+	}
+
+	&:nth-of-type(2) {
+		stroke-dasharray: 500px;
+	}
+
+	&:nth-of-type(3) {
+		stroke-dasharray: 450px;
+	}
+
+	&:nth-of-type(4) {
+		stroke-dasharray: 300px;
+	}
+
+	@for $i from 1 through 4 {
+		&:nth-of-type(#{$i}) {
+			animation-delay: -#{$i * 0.15}s;
+		}
+	}
+}
+
+@keyframes preloader {
+	50% {
+		transform: rotate(360deg);
+	}
 }
