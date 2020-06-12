@@ -90,7 +90,6 @@ const Asynchronous = (props) => {
                     props.onChange(val);
                 }
             }}
-            freeSolo
             renderTags={(value: any, getTagProps) => {
                 return value.map((option: any, index: number) => (
                     <Chip

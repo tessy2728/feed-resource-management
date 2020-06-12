@@ -3,9 +3,9 @@ import { MainContainer } from './styles'
 import { useSelector } from 'react-redux';
 import { DefaultStore } from '../../core/model/store.model';
 
-const Loader = () => {
+const Loader = ({show}) => {
     const loading = useSelector((state: DefaultStore) => state.auth.loading);
-    if (!loading) {
+    if (!loading && !show) {
         return null;
     }
     return (

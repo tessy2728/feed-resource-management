@@ -27,4 +27,16 @@ export const MainContainer = styled.div`
             border-radius: 50%;
         }
     }
+    .dehaze-icon {
+        color: #283144;
+        position: absolute;
+        left: 0;
+        font-size: 2.5em;
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 50%;
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+    }
 `;

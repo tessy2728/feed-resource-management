@@ -104,7 +104,7 @@ const UserProject = (props) => {
                                         as="select"
                                         className={errors.userType && submitted ? 'input-danger mySelect' : 'mySelect'}
                                         placeholder="Billable"
-                                        name={values.userType}
+                                        name="userType"
                                     >
                                         <option value="billable">Yes</option>
                                         <option value="nonBillable">No</option>

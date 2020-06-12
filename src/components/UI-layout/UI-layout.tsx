@@ -18,7 +18,13 @@ const layout = (props) => {
     let filterStatus: any = null;
     if (props.isUser) {
         filterStatus = (
-            <SelectFilter options={BenchFilterSelect} selected={(value) => props.filterChanged(value)}></SelectFilter>
+            <React.Fragment>
+                <SelectSearchFilter searchTag={(value) => props.searchFilterChanged(value)}></SelectSearchFilter>
+                <SelectFilter
+                    options={BenchFilterSelect}
+                    selected={(value) => props.filterChanged(value)}
+                ></SelectFilter>
+            </React.Fragment>
         );
     } else if (props.filterProjects) {
         filterStatus = <SelectSearchFilter searchTag={(value) => props.filterChanged(value)}></SelectSearchFilter>;
@@ -37,7 +43,7 @@ const layout = (props) => {
                     <input
                         type="text"
                         placeholder="Search.."
-                        className="filter-text"
+                        className={props.isUser ? 'user-filter-text': 'filter-text'}
                         onChange={(e) => props.searchString(e)}
                     />
                 </div>

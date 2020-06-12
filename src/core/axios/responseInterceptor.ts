@@ -1,4 +1,5 @@
 import { refresh } from '../../slices/authSlice';
+import { logoutInterceptor } from '../../slices/authSlice';
 import store from '../../store/index';
 import axios from './index';
 
@@ -35,14 +36,15 @@ export const onResponseError = async (error) => {
     /* eslint-disable-next-line no-param-reassign */
     error.mesage = error.message;
     const { dispatch }: any = store;
-    if (error.response.status === 401 && !isRefreshing) {
+    if (error.response && error.response.status === 401 && !isRefreshing ) {
         try {
             isRefreshing = true;
             const resp = await dispatch(refresh());
             error.response.config.headers.Authorization = `Bearer ${resp.data.token}`;
             return axios(error.response.config);
         } catch (err) {
-            localStorage.clear();
+            // history.push('/login');
+            dispatch(logoutInterceptor());
         }
         // localStorage.clear();
         // history.push('/login');

@@ -16,10 +16,10 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 const ValidationSchema = Yup.object().shape({
-    fullName: Yup.string().min(2, 'Too Short!').max(25, 'Too Long!').required('Required'),
-    email: Yup.string().email().min(2, 'Too Short!').max(25, 'Too Long!').required('Required'),
-    qbId: Yup.number().positive().integer().min(1, 'Invalid min.').max(10000, 'Invalid mx.').required('Required'),
-    designation: Yup.string().min(2, 'Too Short!').max(25, 'Too Long!').required('Required'),
+    fullName: Yup.string().min(2, 'Too Short!').max(50, 'Too Long!').required('Required'),
+    email: Yup.string().email().min(2, 'Too Short!').max(50, 'Too Long!').required('Required'),
+    qbId: Yup.number().positive().integer().min(1, 'Invalid min.').max(100000, 'Invalid mx.').required('Required'),
+    designation: Yup.string().min(2, 'Too Short!').max(50, 'Too Long!').required('Required'),
 });
 
 const availableSelection = ['admin', 'manager', 'user'];
@@ -36,7 +36,7 @@ const UsersList = (props) => {
         fullName: '',
         email: '',
         qbId: '',
-        skill: [],
+        technology: [],
         designation: 'Engineer',
         role: '3',
     };
@@ -72,8 +72,8 @@ const UsersList = (props) => {
             const editValues = parseEditData(values);
             dispatch(editUserfuntion('/user/' + props.initialState.id, editValues));
         } else {
-            parseData(values);
-            dispatch(addUserfuntion('/user', values));
+            const parsedData = parseData(values);
+            dispatch(addUserfuntion('/user', parsedData));
         }
 
         props.toggleDialogBox(false);
@@ -87,6 +87,8 @@ const UsersList = (props) => {
             values.existingSkill = existingSkill;
         }
         values.role = [availableSelection[values.role - 1]];
+        const { technology,  ...data } = values;
+        return data;
     };
 
     const parseEditData = (values) => {
@@ -94,23 +96,28 @@ const UsersList = (props) => {
         if (values.role === index.toString()) {
         } else {
             values.newRole = [availableSelection[values.role - 1]];
-            values.removeRole = [availableSelection[index - 1]];
+            if (index) {
+                values.removeRole = [availableSelection[index - 1]];
+            }
         }
-        if (skill) {
+        if (skill && skill.length) {
             values.skill = skill;
         }
-        if (existingSkill) {
+        if (existingSkill && existingSkill.length) {
             values.existingSkill = existingSkill;
         }
-        const { id, qbId, email, roleName, role, projects, ...data } = values;
+        if (removeTag.length) {
+            values.removeSkill = removeTag;
+        }
+        const { id, qbId, email, roleName, role, projects, technology,  ...data } = values;
         return data;
     };
 
     const createTagsArray = (form, edit = false) => {
         const tagValues: any = [];
         const existingTagValues: any = [];
-        if (form.values.skill && form.values.skill.length) {
-            form.values.skill.map((tagItem) => {
+        if (form.values.technology && form.values.technology.length) {
+            form.values.technology.map((tagItem) => {
                 if (edit) {
                     if (tagItem.isActive) {
                         if (tagItem.id) {
@@ -197,11 +204,13 @@ const UsersList = (props) => {
                                     <label>Technologies</label>
                                     <AutoCompleteChip
                                         onChange={(e) => {
-                                            setFieldTouched(`skill`, true);
-                                            setFieldValue(`skill`, e);
+                                            setFieldTouched(`technology`, true);
+                                            setFieldValue(`technology`, e);
                                         }}
-                                        onDelete={(id) => setRemoveTag([...removeTag, id])}
-                                        value={values.skill || []}
+                                        onDelete={(id) => {
+                                            setRemoveTag([...removeTag, id])}
+                                        }
+                                        value={values.technology || []}
                                     />
                                 </div>
                                 <div className="col-12 pt-2">

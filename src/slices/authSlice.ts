@@ -4,9 +4,10 @@ import { UserAuth } from '../core/model/user.model';
 import { getAccessToken, getUserName, setUserSession, removeUserSession } from '../core/utils/sessionHandler';
 import axios from '../core/axios/index';
 import { showToaster } from './toasterSlice';
-import { createBrowserHistory } from 'history';
+// import { createBrowserHistory } from 'history';
 
-export const history = createBrowserHistory();
+// export const history = createBrowserHistory();
+import { history } from '../core/helpers/history';
 
 const accessToken = getAccessToken();
 const initialState: UserAuth = {
@@ -80,11 +81,12 @@ export const refresh = () => async (dispatch) => {
         const refreshToken = loggedUser.refreshToken;
         const role = loggedUser.role;
         const picture = loggedUser.picture;
+        const email = loggedUser.email;
         const response = await axios.get('sso/auth/refresh?refreshToken=' + refreshToken);
         const payload = {
             name: response.data.name,
             token: response.data.token,
-            email: response.data.email,
+            email: email,
             picture: picture,
             refreshToken: response.data.refreshToken,
             role: role,
@@ -119,4 +121,9 @@ export const logoutEvent = () => async (dispatch) => {
         dispatch(showToaster({ message: 'Sign out successful' }));
         history.push('/login');
     } catch (error) {}
+};
+
+export const logoutInterceptor = () => (dispatch) => {
+    dispatch(getLogoutSuccess());
+    history.push('/login');
 };

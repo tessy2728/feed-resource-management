@@ -3,6 +3,10 @@ import AutoCompleteChip from '../../components/AutoCompleteTags/component';
 import { Layout } from './style';
 
 const selectSearchFilter = (props) => {
+    const deleteMethod = () => {
+
+    }
+
     return (
         <Layout>
             <div className="searchable-select">
@@ -13,6 +17,7 @@ const selectSearchFilter = (props) => {
                     classTag='tags-filter'
                     tagPlaceHolder="Filter with Technology"
                     clear
+                    onDelete={deleteMethod}
                 ></AutoCompleteChip>
             </div>
         </Layout>

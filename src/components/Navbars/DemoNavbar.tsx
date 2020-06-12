@@ -6,9 +6,10 @@ import { MainContainer } from './Styles';
 import KeyboardArrowDownIcon from '@material-ui/icons/KeyboardArrowDown';
 import { useDispatch } from 'react-redux';
 import { logoutEvent } from '../../slices/authSlice';
+import DehazeIcon from '@material-ui/icons/Dehaze';
 
 
-const SimpleMenu = () => {
+const SimpleMenu = (props) => {
     const profileData = JSON.parse(localStorage.getItem('Feed_portal') || '{}');
     let imageUrl = profileData.picture;
     let fullName = profileData.name;
@@ -30,6 +31,7 @@ const SimpleMenu = () => {
     return (
         <MainContainer>
             <div className="navbar-container">
+            <DehazeIcon className="dehaze-icon" onClick={props.handleClick}></DehazeIcon>
                 <div className="dropdown-container">
                     <div className="image-container">
                         <img src={imageUrl} alt="Profile" />

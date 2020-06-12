@@ -24,7 +24,7 @@ const UserDetailComponent = (props) => {
                     <label>Technologies: </label>
                 </div>
                 <div className="col-9">
-                    <div>{props.initialState.projects}</div>
+                    <div>{props.initialState.technology}</div>
                 </div>
             </div>
             <div className="row mt-3">

@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 import { DefaultStore } from './core/model/store.model';
 import LoaderSpinner from './components/LoaderSpinner/component';
+import Loader from './components/Loader/component';
 
 const waitFor = (Tag) => (props) => <Tag {...props} />;
 const Login = lazy(() => import('./pages/Login/index'));
@@ -16,7 +17,7 @@ const Routes = (props) => {
     const listofPages = ['/', '/login'];
     if (listofPages.indexOf(location.pathname) > -1) {
         return (
-            <Suspense fallback={<div>Loading</div>}>
+            <Suspense fallback={<LoaderSpinner show={true}></LoaderSpinner>}>
                 <Switch location={location}>
                     <Route path="/" component={waitFor(Login)} />
                     <Route path="/login" component={waitFor(Login)} />
@@ -25,8 +26,8 @@ const Routes = (props) => {
         );
     }
     return (
-        <Suspense fallback={<div>Loading</div>}>
-            <LoaderSpinner />
+        <Suspense fallback={<LoaderSpinner show={true}></LoaderSpinner>}>
+            <LoaderSpinner show={false}/>
             <Switch location={location}>
                 <PrivateRoute path="/home" component={waitFor(Home)} access={isSignedIn} />
             </Switch>

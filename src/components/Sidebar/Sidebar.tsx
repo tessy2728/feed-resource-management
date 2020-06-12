@@ -16,6 +16,9 @@ const Sidebar = (props) => {
     function activeRoute(routeName) {
         return props.location.pathname.indexOf(routeName) > -1 ? 'active' : '';
     }
+    if (!props.show) {
+        return null;
+    }
 
     return (
         <MainContainer>

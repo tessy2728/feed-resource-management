@@ -4,10 +4,6 @@ import { useSelector } from 'react-redux';
 import { DefaultStore } from '../../core/model/store.model';
 
 const Loader = () => {
-    const loading = useSelector((state: DefaultStore) => state.auth.loading);
-    if (!loading) {
-        return null
-    }
     return (
         <MainContainer>
             <div id="fury-splash-screen">

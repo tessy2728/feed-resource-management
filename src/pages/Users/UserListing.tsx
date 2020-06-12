@@ -25,6 +25,9 @@ const Projects = () => {
     const [rows, setRows]: any = useState([]);
     const [addProject, setAddProject] = useState(false);
     const [detail, setDetail] = useState(false);
+    const [filterValue, setFilterValue]: any = useState(null);
+    const [searchFilterValue, setSearchFilterValue]: any = useState(null);
+    const [searchUserValue, setSearchUserValue]: any = useState(null);
 
     useEffect(() => {
         if (!isCrud) {
@@ -40,6 +43,12 @@ const Projects = () => {
     }, []);
 
     useEffect(() => {
+        if (filterValue || searchFilterValue || searchUserValue) {
+            allSearch();
+        }
+    }, [filterValue, searchFilterValue, searchUserValue]);
+
+    useEffect(() => {
         let edited = [];
         if (usersList.length > 0) {
             edited = usersList.map((item) =>
@@ -49,13 +58,22 @@ const Projects = () => {
                     item.fullName,
                     item.email,
                     item.projects.map((data) => data.project.projectName).join(', '),
-                    item.userSkills.map((user) => user.skill.tag),
+                    item.userSkills.map((user) => {
+                        const tagDetail = {
+                            id: user.skill.id,
+                            tag: user.skill.tag,
+                        };
+                        return tagDetail;
+                    }),
                     item.designation,
                     item.roles.length > 0 ? item.roles[0].role.roleName : '',
                     item.roles.length > 0 ? item.roles[0].role.roleCode : '',
                 ),
             );
             setRows(edited);
+        }
+        if (usersList && usersList.length === 0) {
+            setRows([]);
         }
     }, [usersList]);
 
@@ -65,12 +83,12 @@ const Projects = () => {
         fullName: string,
         email: string,
         projects: string,
-        skill: string,
+        technology: string,
         designation: string,
         roleName: string,
         role: string,
     ) => {
-        return { id, qbId, fullName, email, projects, roleName, skill, designation, role };
+        return { id, qbId, fullName, email, projects, roleName, technology, designation, role };
     };
 
     const togglePopup = (value) => {
@@ -119,21 +137,50 @@ const Projects = () => {
 
         const debouncedFn = _.debounce(() => {
             let searchString = event.target.value;
-            if (searchString !== '') {
-                dispatch(searchUserfuntion('user/list?limit=10&skip=0&search=' + searchString));
-                setPage(0);
-            } else {
-                dispatch(searchUserfuntion('user/list?limit=10&skip=0'));
-                setPage(0);
-            }
+            setSearchUserValue(searchString);
+            // if (searchString !== '') {
+            //     dispatch(searchUserfuntion('user/list?limit=10&skip=0&search=' + searchString));
+            //     setPage(0);
+            // } else {
+            //     dispatch(searchUserfuntion('user/list?limit=10&skip=0'));
+            //     setPage(0);
+            // }
         }, 500);
         debouncedFn();
     };
 
     const filterChanged = (val) => {
         if (val && val.length) {
-            dispatch(searchUserfuntion('user/list?limit=10&skip=0&inBench=' + val));
+            setFilterValue(val);
+            // dispatch(searchUserfuntion('user/list?limit=10&skip=0&inBench=' + val));
         }
+    };
+
+    const searchFilterChanged = (val) => {
+        if (val && val.length) {
+            setSearchFilterValue(val);
+            // if (filterValue) {
+            //     dispatch(searchUserfuntion('user/list?limit=10&skip=0&inBench=' + filterValue + '&skill=' + arrStr));
+            // } else {
+            //     dispatch(searchUserfuntion('user/list?limit=50&skip=0&skill=' + arrStr));
+            // }
+        }
+    };
+
+    const allSearch = () => {
+        let url = '';
+        if (searchFilterValue) {
+            const arrStr = encodeURIComponent(JSON.stringify(searchFilterValue));
+            url += '&skill=' + arrStr;
+        }
+        if (filterValue) {
+            url += '&inBench=' + filterValue;
+        }
+        if (searchUserValue && searchUserValue !== '') {
+            url += '&search=' + searchUserValue;
+        }
+        dispatch(searchUserfuntion('user/list?limit=10&skip=0' + url));
+        setPage(0);
     };
 
     const changePage = (page) => {
@@ -146,6 +193,7 @@ const Projects = () => {
         setDetail(true);
         let user = usersList.find((user) => user.id === data.id);
         const tempUser = { ...user };
+        tempUser.technology = tempUser.userSkills.map((item) => item.skill.tag).join(',');
         const userData = parseUserData(tempUser);
         setInitialState(userData);
         setOpen(true);
@@ -166,7 +214,7 @@ const Projects = () => {
     let popupContent: any = null;
     let heading: any = null;
     if (addProject) {
-        heading = 'Assign to Project'
+        heading = 'Assign to Project';
         popupContent = (
             <UserProject
                 submitted={submitted}
@@ -177,10 +225,13 @@ const Projects = () => {
             ></UserProject>
         );
     } else if (detail) {
-        heading = initialState.fullName
+        heading = initialState.fullName;
         popupContent = <UserDetail initialState={initialState} toggleDialogBox={togglePopup}></UserDetail>;
     } else {
-        heading = 'Add User'
+        heading = 'Add User';
+        if (edit) {
+            heading = 'Edit User';
+        }
         popupContent = (
             <AddUser
                 submitted={submitted}
@@ -201,6 +252,7 @@ const Projects = () => {
                 isUser
                 searchString={(e) => searchUser(e)}
                 filterChanged={(val) => filterChanged(val)}
+                searchFilterChanged={(val) => searchFilterChanged(val)}
             ></UILayout>
             <div className="table-container">
                 <UserTable
@@ -217,13 +269,7 @@ const Projects = () => {
                     gotoDetails={(data) => gotoDetails(data)}
                 ></UserTable>
             </div>
-            <Dialog
-                state={open}
-                toggleDialogBox={togglePopup}
-                handleSubmit={submit}
-                width="sm"
-                heading={heading}
-            >
+            <Dialog state={open} toggleDialogBox={togglePopup} handleSubmit={submit} width="sm" heading={heading}>
                 {popupContent}
             </Dialog>
         </MainContainer>

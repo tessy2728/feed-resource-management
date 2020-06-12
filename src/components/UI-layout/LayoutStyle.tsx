@@ -28,7 +28,7 @@ export const Layout = styled.div`
         background-color: #fff;
         padding: 7px;
         border-radius: 5px;
-        min-width: 30rem;
+        min-width: 10rem;
         .search-icon {
             color: gray;
             margin-right: 5px;
@@ -39,6 +39,10 @@ export const Layout = styled.div`
         }
         .filter-text {
             width: 30rem;
+            padding: 0;  
+        }
+        .user-filter-text {
+            width: 20rem;
             padding: 0;  
         }
     }

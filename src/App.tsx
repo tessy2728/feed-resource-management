@@ -1,14 +1,15 @@
 import React, { Component } from 'react';
 import './App.scss';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, Router } from 'react-router-dom';
 import Routes from './Routes';
+import {history} from './core/helpers/history';
 
 class App extends Component {
     render() {
         return (
-            <BrowserRouter>
+            <Router history={history}>
                 <Routes />
-            </BrowserRouter>
+            </Router>
         );
     }
 }
