@@ -1,5 +1,5 @@
 //ToDO
-import Dashboard from './pages/Dashboard/Dashboard';
+import Dashboard from './pages/Dashboard';
 import Projects from './pages/Projects/component';
 import Users from './pages/Users/UserListing';
 import InvoiceGenerator from './pages/Invoice Trcker/component';
@@ -10,14 +10,22 @@ import { Roles } from './components/PrivateRoutes/roles';
 // import Upgrade from "./views/Upgrade";
 // import UserPage from "./views/UserPage";
 
-var dashRoutes = [
+const dashRoutes = [
+    {
+        path: '/dashboard',
+        name: 'Dashboard',
+        icon: 'business_chart-bar-32',
+        component: Dashboard,
+        layout: '/home',
+        role: [Roles.Admin, Roles.Manager, Roles.User],
+    },
     {
         path: '/user-page',
         name: 'Users',
         icon: 'users_single-02',
         component: Users,
         layout: '/home',
-        role: [Roles.Admin, Roles.Manager, Roles.User]
+        role: [Roles.Admin, Roles.Manager, Roles.User],
     },
     {
         path: '/projects',
@@ -25,7 +33,7 @@ var dashRoutes = [
         icon: 'location_map-big',
         component: Projects,
         layout: '/home',
-        role: [Roles.Admin, Roles.Manager, Roles.User]
+        role: [Roles.Admin, Roles.Manager, Roles.User],
     },
     {
         path: '/invoice',
@@ -33,7 +41,7 @@ var dashRoutes = [
         icon: 'ui-1_bell-53',
         component: InvoiceGenerator,
         layout: '/home',
-        role: [Roles.Admin, Roles.Manager]
+        role: [Roles.Admin, Roles.Manager],
     },
     // {
     //   path: "/extended-tables",
