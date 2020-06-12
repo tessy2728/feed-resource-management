@@ -4,7 +4,6 @@ import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 import { DefaultStore } from './core/model/store.model';
 import LoaderSpinner from './components/LoaderSpinner/component';
-import Loader from './components/Loader/component';
 
 const waitFor = (Tag) => (props) => <Tag {...props} />;
 const Login = lazy(() => import('./pages/Login/index'));
