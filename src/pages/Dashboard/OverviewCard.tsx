@@ -2,50 +2,23 @@ import React from 'react';
 import Typography from '@material-ui/core/Typography';
 import SettingsIcon from '@material-ui/icons/Settings';
 
-import { OverviewCardWrapper, ContentWrapper } from './DashboardStyle';
+import { OverviewCardWrapper, MainContentWrapper, ContentWrapper } from './DashboardStyle';
 
-const OverviewCard = (props) => {
-    // const handleExpandClick = () => {
-    //     setExpanded(!expanded);
-    // };
-
+const OverviewCard = (props: Props) => {
     return (
         <OverviewCardWrapper>
-            {props.icon}
-            {/* <CardHeader title={props.title} subheader={props.subheader} />
-            <CardContent> */}
-            <ContentWrapper>
-                <Typography variant="h4" color="textSecondary" component="p">
-                    {props.content}
-                </Typography>
-                <Typography variant="subtitle1" color="textSecondary" component="p">
-                    {props.title}
-                </Typography>
-            </ContentWrapper>
-            {/* </CardContent> */}
-            {/* {props.expandable && (
-                <>
-                    <CardActions disableSpacing>
-                        <IconButton
-                            // className={clsx(classes.expand, {
-                            //     [classes.expandOpen]: expanded,
-                            // })}
-                            onClick={handleExpandClick}
-                            aria-expanded={expanded}
-                            aria-label="show more"
-                        >
-                            <ExpandMoreIcon />
-                        </IconButton>
-                    </CardActions>
-                    <Collapse in={expanded} timeout="auto" unmountOnExit>
-                        <CardContent>
-                            <Typography paragraph>60 Engineers</Typography>
-                            <Typography paragraph>5 Lead Engineers</Typography>
-                            <Typography paragraph>5 Architects</Typography>
-                        </CardContent>
-                    </Collapse>
-                </>
-            )} */}
+            <MainContentWrapper>
+                {props.icon}
+                <ContentWrapper>
+                    <Typography variant="h4" color="textSecondary" component="p">
+                        {props.content}
+                    </Typography>
+                    <Typography variant="subtitle1" color="textSecondary" component="p">
+                        {props.title}
+                    </Typography>
+                </ContentWrapper>
+            </MainContentWrapper>
+            {props.subInfo && props.subInfo}
         </OverviewCardWrapper>
     );
 };
@@ -53,5 +26,12 @@ const OverviewCard = (props) => {
 OverviewCard.defaultProps = {
     icon: <SettingsIcon style={{ fontSize: 60 }} />,
 };
+
+interface Props {
+    icon: React.ReactNode;
+    content: string | number;
+    title: string;
+    subInfo?: React.ReactNode;
+}
 
 export default OverviewCard;
