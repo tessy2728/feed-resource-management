@@ -48,7 +48,7 @@ class Dashboard extends React.Component<{}, DashboardState> {
                                 />
                             );
                         })}
-                        <Redirect from="/home" to="/home/user-page" />
+                        <Redirect from="/home" to="/home/dashboard" />
                     </Switch>
 
                     {/* <Footer fluid /> */}

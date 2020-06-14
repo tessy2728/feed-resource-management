@@ -21,6 +21,8 @@ const Projects = () => {
     const totalCount = useSelector((state: DefaultStore) => state.projectCrud.count);
     const [rows, setRows]: any = useState([]);
     const [page, setPage] = React.useState(0);
+    const [searchFilterValue, setSearchFilterValue]: any = useState(null);
+    const [searchProjectValue, setSearchProjectValue]: any = useState(null);
 
     useEffect(() => {
         if (!isCrud) {
@@ -29,17 +31,31 @@ const Projects = () => {
     }, [isCrud]);
 
     useEffect(() => {
+        if (searchProjectValue || searchFilterValue) {
+            allSearch();
+        }
+    }, [searchProjectValue, searchFilterValue]);
+
+    useEffect(() => {
         let edited = [];
         if (projectsList.length > 0) {
             edited = projectsList.map((item) =>
-                createData(item.id, item.projectName, item.projectType === 'TM' ? 'Time & Material': 'Fixed Cost', item.createdBy.fullName),
+                createData(
+                    item.id,
+                    item.projectName,
+                    item.projectType === 'TM' ? 'Time & Material' : 'Fixed Cost',
+                    item.technology.map((user) => user.tag.tag).join(',')
+                    ),
             );
             setRows(edited);
         }
+        if (projectsList && projectsList.length === 0) {
+            setRows([]);
+        }
     }, [projectsList]);
 
-    const createData = (id: string, projectName: string, projectType: string, createdBy: string) => {
-        return { id, projectName, projectType, createdBy };
+    const createData = (id: string, projectName: string, projectType: string, technology: string) => {
+        return { id, projectName, projectType, technology };
     };
 
     const togglePopup = (value) => {
@@ -79,27 +95,33 @@ const Projects = () => {
 
         const debouncedFn = _.debounce(() => {
             let searchString = event.target.value;
-            if (searchString !== '') {
-                dispatch(listProject('project?limit=50&skip=0&search=' + searchString));
-                setPage(0);
-            } else {
-                dispatch(listProject('project?limit=50&skip=0'));
-                setPage(0);
-            }
+            setSearchProjectValue(searchString);
         }, 500);
         debouncedFn();
     };
 
     const filterChanged = (val) => {
-        if (val && val.length) {
-            const arrStr = encodeURIComponent(JSON.stringify(val));
-            dispatch(listProject('project?limit=50&skip=0&tag=' + arrStr));
+        if (val) {
+            setSearchFilterValue(val);
         }
     };
 
-    const changePage = (page) => {
-        
-    }
+    const allSearch = () => {
+        let url = '';
+        if (searchProjectValue && searchProjectValue !== '') {
+            url += '&search=' + searchProjectValue;
+        }
+        if (searchFilterValue) {
+            if (searchFilterValue.length !== 0) {
+                const arrStr = encodeURIComponent(JSON.stringify(searchFilterValue));
+                url += '&tag=' + arrStr;
+            }
+        }
+        dispatch(listProject('project?limit=50&skip=0' + url));
+        setPage(0);
+    };
+
+    const changePage = (page) => {};
 
     return (
         <MainContainer>

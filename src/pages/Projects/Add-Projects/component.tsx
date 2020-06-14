@@ -64,7 +64,7 @@ const FriendList = (props) => {
         projectType: '',
         details: '',
         technology: [],
-        resources: [],
+        resources: [] as any,
     });
     const [removeResource, setRemoveResources]: any = useState([]);
     const [newResource, setnewResource]: any = useState([]);
@@ -90,7 +90,7 @@ const FriendList = (props) => {
 
     const addRemoved = (item: any) => {
         if (item.id) {
-            setRemoveResources([...removeResource, item.id]);
+            setRemoveResources([...removeResource, item.userId]);
         }
     };
 
@@ -131,10 +131,9 @@ const FriendList = (props) => {
         if (existingTag.length) {
             values.existingTag = existingTag;
         }
-        // if (values.resources.length > 0) {
-        //     // return values;
-        // } else {
-        // }
+        if (values.resources.length > 0) {
+            values.resources = values.resources.map(({ userDetails, ...item }) => item);
+        }
         const { technology, ...data } = values;
         return data;
     };
@@ -154,6 +153,7 @@ const FriendList = (props) => {
         }
         if (newResource.length) {
             values.newResource = newResource;
+            values.newResource = values.newResource.map(({ userDetails, ...item }) => item);
         }
         if (editResource.length) {
             values.editResource = editResource;
@@ -166,8 +166,10 @@ const FriendList = (props) => {
         if (values.touched.resources && values.touched.resources.length) {
             values.touched.resources.map((item, ind) => {
                 if (item && item.userType) {
-                    const { userName, ...data } = values.values.resources[ind];
-                    seteditResource([...editResource, data]);
+                    if (values.values.resources[ind].id) {
+                        const { userName, ...data } = values.values.resources[ind];
+                        seteditResource([...editResource, data]);
+                    }
                 }
             });
         }
@@ -232,6 +234,7 @@ const FriendList = (props) => {
                     setFieldTouched,
                 }) => (
                     <Form>
+                        {console.log(values)}
                         <FieldArray
                             name="resources"
                             render={(arrayHelpers) => {
@@ -256,7 +259,7 @@ const FriendList = (props) => {
                                             </div>
                                             <div className="col-3 col-xs-12">
                                                 <Field
-                                                disabled={props.edit}
+                                                    disabled={props.edit}
                                                     as="select"
                                                     className={
                                                         errors.projectType && submitted
@@ -334,9 +337,9 @@ const FriendList = (props) => {
                                             values.resources.length > 0 &&
                                             (buttonClicked || edit) &&
                                             values.projectType === 'TM' ? (
-                                                values.resources.map((_emp, index) => {
+                                                values.resources.map((_emp: any, index) => {
                                                     return (
-                                                        <div key={index}>
+                                                        <div key={`${_emp.userId} ${String(index)}`}>
                                                             <div className="row pt-3">
                                                                 <div className="col-6 col-xs-12">
                                                                     <label>Employee Name </label>
@@ -346,23 +349,32 @@ const FriendList = (props) => {
                                                                 </div>
                                                             </div>
                                                             <div className="row">
-                                                                <div className={'col-6 col-xs-12'}>
+                                                                <div className={props.edit ? 'pointer-disabled col-6': 'col-6'}>
                                                                     <AutoComplete
                                                                         errors={
                                                                             `errors.resources[${index}].userId` &&
                                                                             submitted
                                                                         }
-                                                                        value={values.resources[index] || ''}
                                                                         onChange={(e) => {
                                                                             setFieldTouched(
                                                                                 `resources[${index}].userId`,
                                                                                 true,
                                                                             );
                                                                             setFieldValue(
-                                                                                `resources[${index}].userId`,
+                                                                                `resources[${index}].userDetails`,
                                                                                 e,
                                                                             );
+                                                                            setFieldValue(
+                                                                                `resources[${index}].userId`,
+                                                                                e.id,
+                                                                            );
                                                                         }}
+                                                                        defaultValue={
+                                                                            values.resources[index].id
+                                                                                ? values.resources[index]
+                                                                                : values.resources[index].userDetails ||
+                                                                                  ''
+                                                                        }
                                                                     ></AutoComplete>
                                                                 </div>
                                                                 <div className="col-3">

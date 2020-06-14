@@ -121,7 +121,7 @@ export const getProjectDetails = (url) => async (dispatch) => {
                 userId: resp.user.id,
                 userType: resp.userType,
                 userName: resp.user.fullName,
-                id: resp.user.id
+                id: resp.id
             }
             userData.push(userDetail);
         })

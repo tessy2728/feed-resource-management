@@ -1,15 +1,19 @@
 export const BenchFilterSelect = [
     {
         value: '',
-        label: 'Bench Status'
+        label: 'Allocation Type'
     },
     {
-        value: 'true',
-        label: 'In Bench'
+        value: 'billable',
+        label: 'Billable'
     },
     {
-        value: 'false',
-        label: 'Allocated'
+        value: 'nonBillable',
+        label: 'Shadow'
+    },
+    {
+        value: 'unallocated',
+        label: 'Bench'
     },
     {
         value: 'all',

@@ -18,6 +18,12 @@ const Asynchronous = (props) => {
     const [open, setOpen] = React.useState(false);
     const [options, setOptions] = React.useState<UserType[]>([]);
     const loading = open && options.length === 0;
+    const [initailValue, setInitailValue] = React.useState(
+        props.defaultValue && props.defaultValue.fullName ? props.defaultValue.fullName
+            : props.defaultValue.userName
+            ? props.defaultValue.userName
+            : null,
+    );
 
     React.useEffect(() => {
         let active = true;
@@ -37,16 +43,32 @@ const Asynchronous = (props) => {
         }
     }, [open]);
 
+    React.useEffect(() => {
+        setInitailValue(
+            props.defaultValue && props.defaultValue.fullName
+                ? props.defaultValue.fullName
+                : props.defaultValue.userName
+                ? props.defaultValue.userName
+                : null,
+        );
+    }, [props.defaultValue]);
+
     const onChangeHandle = async (value) => {
         let response: any = [];
         if (value && value.target.value && value.target.value !== '') {
             response = await axios.get('user/list?limit=20&skip=0&search=' + value.target.value);
-        } else {
+        } else if (value) {
             response = await axios.get('user/list?limit=20&skip=0');
         }
 
         const users = await response.data;
-        setOptions(Object.keys(users).map((key) => users[key]) as UserType[]);
+        if (users) {
+            setOptions(Object.keys(users).map((key) => users[key]) as UserType[]);
+        }
+    };
+
+    const handleChange = (value) => {
+        setInitailValue(value.fullName);
     };
 
     return (
@@ -60,22 +82,23 @@ const Asynchronous = (props) => {
                 setOpen(false);
             }}
             onInputChange={onChangeHandle}
-            getOptionLabel={(option) => (option.fullName ? option.fullName : option)}
-            getOptionSelected={(option, value) => {
-                return option.fullName === value.fullName ? value.fullName: value;
+            getOptionLabel={(option: any) => (option.fullName ? option.fullName : option)}
+            getOptionSelected={(option: any, value) => {
+                return option.fullName === value.fullName ? value.fullName : value;
             }}
             // getOptionLabel={(option) => option.fullName}
             options={options}
             loading={loading}
             onChange={(event, val) => {
                 if (val && val.id) {
-                    props.onChange(val.id);
+                    handleChange(val);
+                    props.onChange(val);
                 }
             }}
-            defaultValue={props.value && props.value.userName ? props.value.userName: null}
+            value={initailValue}
             renderInput={(params) => (
                 <TextField
-                    className={"TextField " + (props.errors ? 'input-danger': '')}
+                    className={'TextField ' + (props.errors ? 'input-danger' : '')}
                     {...params}
                     fullWidth
                     placeholder="Resource Name"

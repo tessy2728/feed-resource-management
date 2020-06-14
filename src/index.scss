@@ -273,3 +273,6 @@ circle {
 .main-panel-full {
     width: 100% !important;
 }
+.pointer-disabled {
+    pointer-events: none;
+}

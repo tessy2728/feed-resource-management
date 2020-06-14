@@ -157,7 +157,7 @@ const Projects = () => {
     };
 
     const searchFilterChanged = (val) => {
-        if (val && val.length) {
+        if (val) {
             setSearchFilterValue(val);
             // if (filterValue) {
             //     dispatch(searchUserfuntion('user/list?limit=10&skip=0&inBench=' + filterValue + '&skill=' + arrStr));
@@ -169,15 +169,19 @@ const Projects = () => {
 
     const allSearch = () => {
         let url = '';
-        if (searchFilterValue) {
-            const arrStr = encodeURIComponent(JSON.stringify(searchFilterValue));
-            url += '&skill=' + arrStr;
-        }
+
         if (filterValue) {
             url += '&inBench=' + filterValue;
         }
         if (searchUserValue && searchUserValue !== '') {
             url += '&search=' + searchUserValue;
+        }
+        if (searchFilterValue) {
+            if (searchFilterValue.length == 0) {
+            } else {
+                const arrStr = encodeURIComponent(JSON.stringify(searchFilterValue));
+                url += '&skill=' + arrStr;
+            }
         }
         dispatch(searchUserfuntion('user/list?limit=10&skip=0' + url));
         setPage(0);

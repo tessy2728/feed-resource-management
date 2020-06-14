@@ -16,6 +16,13 @@ function sleep(delay = 0) {
     });
 }
 
+const colours = {
+    'React Native': '#9C27B0',
+    Angular: '#00ACC1',
+    React: '#4CAF50',
+    'Node.js': '#E91E63'
+}
+
 const Asynchronous = (props) => {
     const [open, setOpen] = React.useState(false);
     const [options, setOptions] = React.useState<TechnologyType[]>([]);
@@ -64,6 +71,7 @@ const Asynchronous = (props) => {
     const handleDelete = (chip) => {
         let s = initailValue.filter(chipInit => chipInit.tag !== chip.tag);
         setInitailValue(s);
+        props.onChange(s);
         if (chip.id) {
             props.onDelete(chip.id);
         }
@@ -79,7 +87,7 @@ const Asynchronous = (props) => {
             disableClearable={props.clear}
             limitTags={props.clear ? 2 : 10}
             onInputChange={onChangeHandle}
-            getOptionLabel={(option: any) => (option.tag ? option.tag : option)}
+            getOptionLabel={(option: any) => (option.tag ? option.tag : option.skill ? option.skill : option)}
             options={options}
             value={initailValue}
             inputValue={inputValue}
@@ -94,11 +102,8 @@ const Asynchronous = (props) => {
                 return value.map((option: any, index: number) => (
                     <Chip
                         {...getTagProps({ index })}
-                        variant="outlined"
+                        style={{backgroundColor:colours[option.tag ? option.tag: option], color:"#fff"}}
                         color="primary"
-                        onMouseDown={(event) => {
-                            event.stopPropagation();
-                        }}
                         onDelete={(e) => {
                             handleDelete(option);
                         }}

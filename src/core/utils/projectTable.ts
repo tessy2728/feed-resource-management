@@ -8,8 +8,8 @@ export const ProjectListingHeader = [
         label: 'Type'
     },
     {
-        key: 'createdBy',
-        label: 'Created By'
+        key: 'technology',
+        label: 'Technologies'
     },
 ];
 
