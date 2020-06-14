@@ -5,8 +5,10 @@ import { authStart, authFinished, authFail } from './authSlice';
 
 const initialState = {
     loading: false,
+    totalUsers: 0,
     allocatedUserCount: 0,
     unallocatedUserCount: 0,
+    shadowUserCount: 0,
     projectCount: 0,
     splittedUserSkillCount: [],
     splittedAllocatedUserSkillCount: [],
@@ -29,6 +31,7 @@ const dashboard = createSlice({
             state.splittedAllocatedUserSkillCount = action.payload.splittedAllocatedUserSkillCount;
             state.splittedUnAllocatedUserSkillCount = action.payload.splittedUnAllocatedUserSkillCount;
             state.splittedUserSkillCount = action.payload.splittedUserSkillCount;
+            state.shadowUserCount = action.payload.shadowUserCount;
         },
     },
 });

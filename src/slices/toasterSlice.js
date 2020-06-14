@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
     message: '',
     show: false,
+    type: '',
 };
 
 const toaster = createSlice({
@@ -12,10 +13,12 @@ const toaster = createSlice({
         showToaster(state, action) {
             state.message = action.payload.message;
             state.show = true;
+            state.type = action.payload.type || '';
         },
         hideToaster(state) {
             state.message = '';
             state.show = false;
+            state.type = '';
         },
     },
 });

@@ -53,9 +53,15 @@ export const editProject= (url, data) => async (dispatch) => {
     try {
         dispatch(authStart());
         dispatch(projectsCrudStart());
-        const response = await axios.patch(url, data);
+        const response: any = await axios.patch(url, data);
         dispatch(projectsCrudEnd());
         dispatch(authFinished());
+        dispatch(
+            showToaster({
+                message: response.message,
+                type: 'success',
+            }),
+        );
     } catch (error) {
         dispatch(projectsCrudEnd());
         dispatch(authFail(error));
@@ -93,9 +99,15 @@ export const deleteProject = (url, data) => async (dispatch) => {
     try {
         dispatch(authStart());
         dispatch(projectsCrudStart());
-        await axios.delete(url, {data});
+        const response: any = await axios.delete(url, {data});
         dispatch(authFinished());
         dispatch(projectsCrudEnd());
+        dispatch(
+            showToaster({
+                message: response.message,
+                type: 'success',
+            }),
+        );
     } catch (error) {
         dispatch(authFail(error));
         dispatch(projectsCrudEnd());

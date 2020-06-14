@@ -61,15 +61,21 @@ export const editUserfuntion = (url, data) => async (dispatch) => {
     try {
         dispatch(usersCrudStart());        
         dispatch(authStart());
-        const response = await axios.patch(url, data);
+        const response: any = await axios.patch(url, data);
         dispatch(authFinished());
         dispatch(usersCrudEnd());
+        dispatch(
+            showToaster({
+                message: response.message,
+                type: 'success',
+            }),
+        );
     } catch (error) {
         dispatch(usersCrudEnd());
         dispatch(authFail(error));
         dispatch(
             showToaster({
-                message: 'Unable to sign in. Please try again.',
+                message: 'Unable to update.',
             }),
         );
     }
@@ -122,9 +128,15 @@ export const deleteUserfuntion = (url, data) => async (dispatch) => {
     try {
         dispatch(usersCrudStart());
         dispatch(authStart());
-        await axios.delete(url, {data});
+        const response: any = await axios.delete(url, {data});
         dispatch(usersCrudEnd());
         dispatch(authFinished());
+        dispatch(
+            showToaster({
+                message: response.message,
+                type: 'success',
+            }),
+        );
     } catch (error) {
         dispatch(usersCrudEnd());
         dispatch(authFail(error));
@@ -141,9 +153,15 @@ export const addUserToProject = (url, data) => async (dispatch) => {
     try {
         dispatch(usersCrudStart());
         dispatch(authStart());
-        await axios.post(url, data);
+        const response: any = await axios.post(url, data);
         dispatch(usersCrudEnd());
         dispatch(authFinished());
+        dispatch(
+            showToaster({
+                message: response.message,
+                type: 'success',
+            }),
+        );
     } catch (error) {
         dispatch(usersCrudEnd());
         dispatch(authFail(error));
