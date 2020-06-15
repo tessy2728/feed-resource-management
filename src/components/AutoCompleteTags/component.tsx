@@ -52,7 +52,6 @@ const Asynchronous = (props) => {
     }, [props.value]);
 
     const onChangeHandle = async (value) => {
-        debugger
         setInputValue(value.target.value);
         if (value && value.target.value) {
         }

@@ -46,6 +46,10 @@ const Projects = () => {
         if (filterValue || searchFilterValue || searchUserValue) {
             allSearch();
         }
+        if (searchUserValue === '') {
+            dispatch(searchUserfuntion('user/list?limit=10&skip=0'));
+            setPage(0);
+        }
     }, [filterValue, searchFilterValue, searchUserValue]);
 
     useEffect(() => {
@@ -138,13 +142,6 @@ const Projects = () => {
         const debouncedFn = _.debounce(() => {
             let searchString = event.target.value;
             setSearchUserValue(searchString);
-            // if (searchString !== '') {
-            //     dispatch(searchUserfuntion('user/list?limit=10&skip=0&search=' + searchString));
-            //     setPage(0);
-            // } else {
-            //     dispatch(searchUserfuntion('user/list?limit=10&skip=0'));
-            //     setPage(0);
-            // }
         }, 500);
         debouncedFn();
     };
@@ -152,18 +149,12 @@ const Projects = () => {
     const filterChanged = (val) => {
         if (val && val.length) {
             setFilterValue(val);
-            // dispatch(searchUserfuntion('user/list?limit=10&skip=0&inBench=' + val));
         }
     };
 
     const searchFilterChanged = (val) => {
         if (val) {
             setSearchFilterValue(val);
-            // if (filterValue) {
-            //     dispatch(searchUserfuntion('user/list?limit=10&skip=0&inBench=' + filterValue + '&skill=' + arrStr));
-            // } else {
-            //     dispatch(searchUserfuntion('user/list?limit=50&skip=0&skill=' + arrStr));
-            // }
         }
     };
 
