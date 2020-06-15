@@ -223,7 +223,7 @@ const UsersList = (props) => {
                                     <Field
                                         as="select"
                                         name="designation"
-                                        className="mySelect"
+                                        className={errors.designation && submitted ? 'mySelect input-danger' : 'mySelect'}
                                         placeholder="Designation"
                                     >
                                         {DesignationFilter.map((option, index) => {
