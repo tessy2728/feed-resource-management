@@ -45,8 +45,7 @@ const Projects = () => {
     useEffect(() => {
         if (filterValue || searchFilterValue || searchUserValue) {
             allSearch();
-        }
-        if (searchUserValue === '') {
+        } else if (searchUserValue === '') {
             dispatch(searchUserfuntion('user/list?limit=10&skip=0'));
             setPage(0);
         }

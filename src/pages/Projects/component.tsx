@@ -33,8 +33,7 @@ const Projects = () => {
     useEffect(() => {
         if (searchProjectValue || searchFilterValue) {
             allSearch();
-        }
-        if (searchFilterValue === '') {
+        } else if (searchProjectValue === '') {
             dispatch(listProject('project?limit=50&skip=0'));
             setPage(0);
         }
