@@ -201,12 +201,18 @@ const Projects = () => {
         if (data.inBench) {
             data.diffDays = diffDays;
         }
-        data.projects = data.projects.map((data) => data.project.projectName).join(', ');
+        // data.projects = data.projects.map((data) => data.project.projectName).join(', ');
+        data.projects = data.projects.map((item) => 
+            (item.project.projectName + ' (' + item.userType + ')  ,').split(',').join('')
+        )
+
+
         return data;
     };
 
     let popupContent: any = null;
     let heading: any = null;
+    let showSave = true;
     if (addProject) {
         heading = 'Assign to Project';
         popupContent = (
@@ -220,6 +226,7 @@ const Projects = () => {
         );
     } else if (detail) {
         heading = initialState.fullName;
+        showSave = false;
         popupContent = <UserDetail initialState={initialState} toggleDialogBox={togglePopup}></UserDetail>;
     } else {
         heading = 'Add User';
@@ -263,7 +270,14 @@ const Projects = () => {
                     gotoDetails={(data) => gotoDetails(data)}
                 ></UserTable>
             </div>
-            <Dialog state={open} toggleDialogBox={togglePopup} handleSubmit={submit} width="sm" heading={heading}>
+            <Dialog
+                state={open}
+                toggleDialogBox={togglePopup}
+                showSave={showSave}
+                handleSubmit={submit}
+                width="sm"
+                heading={heading}
+            >
                 {popupContent}
             </Dialog>
         </MainContainer>

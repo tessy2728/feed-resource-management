@@ -28,7 +28,6 @@ export const Layout = styled.div`
         background-color: #fff;
         padding: 8px;
         border-radius: 5px;
-        min-width: 10rem;
         .search-icon {
             color: gray;
             margin-right: 5px;
@@ -39,11 +38,17 @@ export const Layout = styled.div`
         }
         .filter-text {
             width: 30rem;
-            padding: 0;  
+            padding: 0;
         }
         .user-filter-text {
             width: 20rem;
-            padding: 0;  
+            padding: 0;
+        }
+        @media (max-width: 1368px) {
+            .user-filter-text {
+                width: 10rem;
+                padding: 0;
+            }
         }
     }
     .btn {
@@ -51,7 +56,7 @@ export const Layout = styled.div`
         padding: 10px 22px;
     }
     .btn-add {
-        background-color: #61DAFB;
+        background-color: #61dafb;
         border-radius: 5px;
         color: black;
         font-size: 1rem;

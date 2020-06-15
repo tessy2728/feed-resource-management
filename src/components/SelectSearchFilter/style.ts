@@ -5,6 +5,6 @@ export const Layout = styled.div`
         margin-right: 10px;
         padding: 0 !important;  
         border-radius: 5px !important;
-        width: 20rem !important;
+        width: 15rem !important;
     }
 `;

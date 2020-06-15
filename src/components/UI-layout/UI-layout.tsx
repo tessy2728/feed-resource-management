@@ -19,13 +19,13 @@ const layout = (props) => {
     if (props.isUser) {
         filterStatus = (
             <React.Fragment>
-                <SelectSearchFilter searchTag={(value) => props.searchFilterChanged(value)}></SelectSearchFilter>
                 {showButton ? (
                     <SelectFilter
                         options={BenchFilterSelect}
                         selected={(value) => props.filterChanged(value)}
                     ></SelectFilter>
                 ): null}
+                <SelectSearchFilter searchTag={(value) => props.searchFilterChanged(value)}></SelectSearchFilter>
             </React.Fragment>
         );
     } else if (props.filterProjects) {

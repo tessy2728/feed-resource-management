@@ -62,7 +62,17 @@ const DialogActions = withStyles((theme: Theme) => ({
     },
 }))(MuiDialogActions);
 
-const CustomizedDialogs = (props) => {
+interface PopupProps {
+    state: boolean;
+    toggleDialogBox: Function;
+    showSave?: boolean;
+    handleSubmit: Function;
+    width?: any;
+    heading: string;
+    children: any;
+}
+
+const CustomizedDialogs = (props: PopupProps) => {
     const [open, setOpen] = useState(false);
     const [submitted, setSubmitted] = useState(false);
 
@@ -99,9 +109,11 @@ const CustomizedDialogs = (props) => {
                     <Button type="button" onClick={handleClose}>
                         Cancel
                     </Button>
+                    {props.showSave ? (
                     <Button type="button" onClick={handleSubmit} className="primaryButton">
                         Save
                     </Button>
+                    ): null}
                 </DialogActions>
             </Dialog>
         </div>

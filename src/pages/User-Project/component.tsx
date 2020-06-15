@@ -75,13 +75,7 @@ const UserProject = (props) => {
                 onSubmit={onSubmit}
             >
                 {({
-                    values,
                     errors,
-                    touched,
-                    handleChange,
-                    handleBlur,
-                    handleSubmit,
-                    isSubmitting,
                     setFieldValue,
                     setFieldTouched,
                 }) => (
