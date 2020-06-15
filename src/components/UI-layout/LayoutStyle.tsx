@@ -26,7 +26,7 @@ export const Layout = styled.div`
     }
     .search-container {
         background-color: #fff;
-        padding: 7px;
+        padding: 8px;
         border-radius: 5px;
         min-width: 10rem;
         .search-icon {

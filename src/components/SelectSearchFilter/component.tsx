@@ -15,7 +15,7 @@ const selectSearchFilter = (props) => {
                         {props.searchTag(item.map(e => e.tag))}
                     }}
                     classTag='tags-filter'
-                    tagPlaceHolder="Filter with Technology"
+                    tagPlaceHolder="Filter skills"
                     clear
                     onDelete={deleteMethod}
                 ></AutoCompleteChip>

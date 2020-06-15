@@ -13,6 +13,7 @@ const Sidebar = (props) => {
     let imageUrl = profileData.picture;
     let fullName = profileData.name;
     let email = profileData.email;
+    const currentUser = profileData.role;
     function activeRoute(routeName) {
         return props.location.pathname.indexOf(routeName) > -1 ? 'active' : '';
     }
@@ -42,6 +43,10 @@ const Sidebar = (props) => {
                     <div className="sidebar-wrapper">
                         <Nav>
                             {props.routes.map((prop, key) => {
+                                if (prop.role && currentUser && prop.role.indexOf(currentUser) === -1) {
+                                    // role not authorised so redirect to home page
+                                    return null;
+                                }
                                 if (prop.redirect) return null;
                                 return (
                                     <li

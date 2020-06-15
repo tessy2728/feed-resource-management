@@ -20,10 +20,12 @@ const layout = (props) => {
         filterStatus = (
             <React.Fragment>
                 <SelectSearchFilter searchTag={(value) => props.searchFilterChanged(value)}></SelectSearchFilter>
-                <SelectFilter
-                    options={BenchFilterSelect}
-                    selected={(value) => props.filterChanged(value)}
-                ></SelectFilter>
+                {showButton ? (
+                    <SelectFilter
+                        options={BenchFilterSelect}
+                        selected={(value) => props.filterChanged(value)}
+                    ></SelectFilter>
+                ): null}
             </React.Fragment>
         );
     } else if (props.filterProjects) {
