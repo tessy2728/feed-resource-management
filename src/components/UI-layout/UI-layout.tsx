@@ -45,7 +45,7 @@ const layout = (props) => {
                     <input
                         type="text"
                         placeholder="Search.."
-                        className={props.isUser ? 'user-filter-text': 'filter-text'}
+                        className={props.isUser ? 'user-filter-text': 'user-filter-text'}
                         onChange={(e) => props.searchString(e)}
                     />
                 </div>

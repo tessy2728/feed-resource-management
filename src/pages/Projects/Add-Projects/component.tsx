@@ -234,7 +234,6 @@ const FriendList = (props) => {
                     setFieldTouched,
                 }) => (
                     <Form>
-                        {console.log(values)}
                         <FieldArray
                             name="resources"
                             render={(arrayHelpers) => {
