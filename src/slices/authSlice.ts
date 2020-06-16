@@ -82,9 +82,10 @@ export const refresh = () => async (dispatch) => {
         const role = loggedUser.role;
         const picture = loggedUser.picture;
         const email = loggedUser.email;
+        const name = loggedUser.name;
         const response = await axios.get('sso/auth/refresh?refreshToken=' + refreshToken);
         const payload = {
-            name: response.data.name,
+            name: name,
             token: response.data.token,
             email: email,
             picture: picture,
@@ -120,7 +121,13 @@ export const logoutEvent = () => async (dispatch) => {
         dispatch(getLogoutSuccess());
         dispatch(showToaster({ message: 'Sign out successful' }));
         history.push('/login');
-    } catch (error) {}
+    } catch (error) {
+        dispatch(
+            showToaster({
+                message: error.response?.data?.error?.message ? error.response?.data?.error?.message: error.response?.data?.message,
+            }),
+        );
+    }
 };
 
 export const logoutInterceptor = () => (dispatch) => {

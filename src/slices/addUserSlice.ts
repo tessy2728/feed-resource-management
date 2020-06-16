@@ -38,15 +38,21 @@ export const addUserfuntion = (url, data) => async (dispatch) => {
     try {
         dispatch(authStart());
         dispatch(usersCrudStart());
-        const response = await axios.post(url, data);
+        const response: any = await axios.post(url, data);
         dispatch(usersCrudEnd());
         dispatch(authFinished());
+        dispatch(
+            showToaster({
+                message: response.message,
+                type: 'success',
+            }),
+        );
     } catch (error) {
         dispatch(authFail(error));
         dispatch(usersCrudEnd());
         dispatch(
             showToaster({
-                message: error.response?.data?.error?.message,
+                message: error.response?.data?.error?.message ? error.response?.data?.error?.message: error.response?.data?.message,
             }),
         );
     }
@@ -75,7 +81,7 @@ export const editUserfuntion = (url, data) => async (dispatch) => {
         dispatch(authFail(error));
         dispatch(
             showToaster({
-                message: error.response?.data?.error?.message,
+                message: error.response?.data?.error?.message ? error.response?.data?.error?.message: error.response?.data?.message,
             }),
         );
     }
@@ -96,7 +102,7 @@ export const listUserfuntion = (url) => async (dispatch) => {
         dispatch(authFail(error));
         dispatch(
             showToaster({
-                message: error.response?.data?.error?.message,
+                message: error.response?.data?.error?.message ? error.response?.data?.error?.message: error.response?.data?.message,
             }),
         );
         return error;
@@ -142,7 +148,7 @@ export const deleteUserfuntion = (url, data) => async (dispatch) => {
         dispatch(authFail(error));
         dispatch(
             showToaster({
-                message: error.response?.data?.error?.message,
+                message: error.response?.data?.error?.message ? error.response?.data?.error?.message: error.response?.data?.message,
             }),
         );
         return error;
@@ -167,7 +173,7 @@ export const addUserToProject = (url, data) => async (dispatch) => {
         dispatch(authFail(error));
         dispatch(
             showToaster({
-                message: error.response?.data?.error?.message,
+                message: error.response?.data?.error?.message ? error.response?.data?.error?.message: error.response?.data?.message,
             }),
         );
         return error;

@@ -43,7 +43,7 @@ export const addProjectfuntion = (data) => async (dispatch) => {
         dispatch(authFail(error));
         dispatch(
             showToaster({
-                message: 'Unable to sign in. Please try again.',
+                message: error.response?.data?.error?.message ? error.response?.data?.error?.message: error.response?.data?.message,
             }),
         );
     }
@@ -67,7 +67,7 @@ export const editProject= (url, data) => async (dispatch) => {
         dispatch(authFail(error));
         dispatch(
             showToaster({
-                message: 'Unable to sign in. Please try again.',
+                message: error.response?.data?.error?.message ? error.response?.data?.error?.message: error.response?.data?.message,
             }),
         );
     }
@@ -87,7 +87,7 @@ export const listProject = (url) => async (dispatch) => {
         dispatch(authFail(error));
         dispatch(
             showToaster({
-                message: 'Unable to sign in. Please try again.',
+                message: error.response?.data?.error?.message ? error.response?.data?.error?.message: error.response?.data?.message,
             }),
         );
         return error;
@@ -113,7 +113,7 @@ export const deleteProject = (url, data) => async (dispatch) => {
         dispatch(projectsCrudEnd());
         dispatch(
             showToaster({
-                message: 'Unable to sign in. Please try again.',
+                message: error.response?.data?.error?.message ? error.response?.data?.error?.message: error.response?.data?.message,
             }),
         );
         return error;
@@ -153,7 +153,7 @@ export const getProjectDetails = (url) => async (dispatch) => {
         dispatch(authFail(error));
         dispatch(
             showToaster({
-                message: 'Unable to get details. Please try again.',
+                message: error.response?.data?.error?.message ? error.response?.data?.error?.message: error.response?.data?.message,
             }),
         );
         return error;

@@ -1,45 +1,46 @@
 export const BenchFilterSelect = [
     {
         value: '',
-        label: 'Allocation Type'
+        label: 'Allocation Type',
     },
     {
         value: 'billable',
-        label: 'Billable'
+        label: 'Billable',
     },
     {
         value: 'nonBillable',
-        label: 'Shadow'
+        label: 'Shadow',
     },
     {
         value: 'unallocated',
-        label: 'Bench'
+        label: 'Bench',
     },
     {
         value: 'all',
-        label: 'All'
+        label: 'All',
     },
 ];
 
 export const DesignationFilter = [
     {
-        value: 'Engineer'
+        value: 'Engineer',
     },
     {
-        value: 'Senior Engineer'
+        value: 'Senior Engineer',
     },
     {
-        value: 'Lead Engineer'
+        value: 'Lead Engineer',
     },
     {
-        value: 'Associate Principal Engineer'
+        value: 'Associate Architect',
     },
     {
-        value: 'Engineer, QA'
+        value: 'Architect',
     },
     {
-        value: 'Lead Engineer, QA'
-    },    {
-        value: 'Senior Engineer, QA'
+        value: 'Senior Architect',
+    },
+    {
+        value: 'Director',
     },
 ];
