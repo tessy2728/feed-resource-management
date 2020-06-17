@@ -57,12 +57,12 @@ const Asynchronous = (props) => {
         let response: any = [];
         if (value && value.target.value && value.target.value !== '') {
             response = await axios.get('user/list?limit=20&skip=0&search=' + value.target.value);
-        } else if (value) {
+        } else if (value === '') {
             response = await axios.get('user/list?limit=20&skip=0');
         }
 
         const users = await response.data;
-        if (users) {
+        if (users && users.length) {
             setOptions(Object.keys(users).map((key) => users[key]) as UserType[]);
         }
     };

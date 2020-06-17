@@ -348,7 +348,7 @@ const FriendList = (props) => {
                                                                 </div>
                                                             </div>
                                                             <div className="row">
-                                                                <div className={props.edit ? 'pointer-disabled col-6': 'col-6'}>
+                                                                <div className={props.edit && _emp.id ? 'pointer-disabled col-6': 'col-6'}>
                                                                     <AutoComplete
                                                                         errors={
                                                                             `errors.resources[${index}].userId` &&

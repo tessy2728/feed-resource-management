@@ -14,7 +14,7 @@ const Projects = () => {
     const [open, setOpen] = useState(false);
     const [submitted, setSubmitted] = useState(false);
     const [edit, setEdit] = useState(false);
-    const [initialState, setInitialState] = useState([]);
+    const [initialState, setInitialState]: any = useState([]);
     const dispatch = useDispatch();
     const projectsList = useSelector((state: DefaultStore) => state.projectCrud.projects);
     const isCrud = useSelector((state: DefaultStore) => state.projectCrud.updating);
@@ -23,6 +23,8 @@ const Projects = () => {
     const [page, setPage] = React.useState(0);
     const [searchFilterValue, setSearchFilterValue]: any = useState(null);
     const [searchProjectValue, setSearchProjectValue]: any = useState(null);
+    const [btnText, setBtnText]: any = useState('Save');
+    const [deleteConfirmationId, setDeleteConfirmationId]: any = useState(null);
 
     useEffect(() => {
         if (!isCrud) {
@@ -47,8 +49,8 @@ const Projects = () => {
                     item.id,
                     item.projectName,
                     item.projectType === 'TM' ? 'Time & Material' : 'Fixed Cost',
-                    item.technology.map((user) => user.tag.tag).join(',')
-                    ),
+                    item.technology.map((user) => user.tag.tag).join(','),
+                ),
             );
             setRows(edited);
         }
@@ -65,10 +67,15 @@ const Projects = () => {
         setOpen(value);
         setSubmitted(false);
         setEdit(false);
+        setDeleteConfirmationId(null);
         setInitialState([]);
     };
 
-    const submit = (value) => {
+    const submit = async (value) => {
+        if (deleteConfirmationId) {
+            await dispatch(deleteProject('project/remove', deleteConfirmationId));
+            togglePopup(false);
+        }
         setSubmitted(true);
     };
 
@@ -89,7 +96,11 @@ const Projects = () => {
         const deleteData = {
             ids,
         };
-        dispatch(deleteProject('project/remove', deleteData));
+        setInitialState(data);
+        setDeleteConfirmationId(deleteData);
+        setOpen(true);
+        setBtnText('Confirm');
+        // dispatch(deleteProject('project/remove', deleteData));
     };
 
     const searchProject = (event) => {
@@ -99,7 +110,7 @@ const Projects = () => {
         const debouncedFn = _.debounce(() => {
             let searchString = event.target.value;
             setSearchProjectValue(searchString);
-        }, 500);
+        }, 1000);
         debouncedFn();
     };
 
@@ -126,6 +137,29 @@ const Projects = () => {
 
     const changePage = (page) => {};
 
+    let popupContent: any = null;
+    let heading: any = null;
+    let width = 'md';
+    if (deleteConfirmationId) {
+        heading = 'Delete Confirmation';
+        width='sm';
+        popupContent = 'Are you sure you want to delete project ' + initialState.projectName + ' ?';
+    } else {
+        heading = 'Add Project';
+        if (edit) {
+            heading = 'Edit Project';
+        }
+        popupContent = (
+            <AddProject
+                submitted={submitted}
+                edit={edit}
+                initialState={initialState}
+                submitError={errorSubmit}
+                toggleDialogBox={togglePopup}
+            ></AddProject>
+        );
+    }
+
     return (
         <MainContainer>
             <UILayout
@@ -148,14 +182,16 @@ const Projects = () => {
                     changePage={(page) => changePage(page)}
                 ></ProjectTable>
             </div>
-            <Dialog state={open} toggleDialogBox={togglePopup} handleSubmit={submit} heading="Add Project">
-                <AddProject
-                    submitted={submitted}
-                    edit={edit}
-                    initialState={initialState}
-                    submitError={errorSubmit}
-                    toggleDialogBox={togglePopup}
-                ></AddProject>
+            <Dialog
+                state={open}
+                toggleDialogBox={togglePopup}
+                btnText={btnText}
+                showSave={true}
+                handleSubmit={submit}
+                heading={heading}
+                width={width}
+            >
+                {popupContent}
             </Dialog>
         </MainContainer>
     );

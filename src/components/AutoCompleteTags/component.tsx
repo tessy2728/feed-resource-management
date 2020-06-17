@@ -4,6 +4,7 @@ import Autocomplete from '@material-ui/lab/Autocomplete';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import axios from '../../core/axios/index';
 import Chip from '@material-ui/core/Chip';
+import {colours} from '../../core/utils/tagColors';
 
 interface TechnologyType {
     tag: string;
@@ -16,12 +17,6 @@ function sleep(delay = 0) {
     });
 }
 
-const colours = {
-    'React Native': '#9C27B0',
-    Angular: '#00ACC1',
-    React: '#4CAF50',
-    'Node.js': '#E91E63'
-}
 
 const Asynchronous = (props) => {
     const [open, setOpen] = React.useState(false);
@@ -48,17 +43,21 @@ const Asynchronous = (props) => {
     }, [open]);
 
     React.useEffect(() => {
+        onChangeHandle('')
+    }, [open]);
+
+    React.useEffect(() => {
         setInitailValue(props.value && props.value.length > 0 ? props.value : []);
     }, [props.value]);
 
     const onChangeHandle = async (value) => {
-        setInputValue(value.target.value);
-        if (value && value.target.value) {
+        if (value) {
+            setInputValue(value.target.value);
         }
         let response: any = [];
         if (value && value.target.value && value.target.value !== '') {
             response = await axios.get('project/tag?limit=20&skip=0&search=' + value.target.value);
-        } else if (value) {
+        } else if (value === '') {
             response = await axios.get('project/tag?limit=20&skip=0');
         }
 

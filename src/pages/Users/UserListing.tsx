@@ -24,10 +24,12 @@ const Projects = () => {
     const totalCount = useSelector((state: DefaultStore) => state.userCrud.count);
     const [rows, setRows]: any = useState([]);
     const [addProject, setAddProject] = useState(false);
+    const [deleteConfirmationId, setDeleteConfirmationId]: any = useState(null);
     const [detail, setDetail] = useState(false);
     const [filterValue, setFilterValue]: any = useState(null);
     const [searchFilterValue, setSearchFilterValue]: any = useState(null);
     const [searchUserValue, setSearchUserValue]: any = useState(null);
+    const [btnText, setBtnText]: any = useState('Save');
 
     useEffect(() => {
         if (!isCrud) {
@@ -102,9 +104,15 @@ const Projects = () => {
         setInitialState([]);
         setDetail(false);
         setAddProject(false);
+        setDeleteConfirmationId(null);
+        setBtnText('Save');
     };
 
-    const submit = (value) => {
+    const submit = async (value) => {
+        if (deleteConfirmationId) {
+        await dispatch(deleteUserfuntion('user/remove', deleteConfirmationId));
+        togglePopup(false);
+        }
         setSubmitted(true);
     };
 
@@ -124,7 +132,11 @@ const Projects = () => {
         const deleteData = {
             ids,
         };
-        dispatch(deleteUserfuntion('user/remove', deleteData));
+        setInitialState(data);
+        setDeleteConfirmationId(deleteData);
+        setOpen(true);
+        setBtnText('Confirm');
+        // dispatch(deleteUserfuntion('user/remove', deleteData));
     };
 
     const maptoProject = (data) => {
@@ -141,7 +153,7 @@ const Projects = () => {
         const debouncedFn = _.debounce(() => {
             let searchString = event.target.value;
             setSearchUserValue(searchString);
-        }, 500);
+        }, 1000);
         debouncedFn();
     };
 
@@ -228,6 +240,9 @@ const Projects = () => {
         heading = initialState.fullName;
         showSave = false;
         popupContent = <UserDetail initialState={initialState} toggleDialogBox={togglePopup}></UserDetail>;
+    } else if (deleteConfirmationId) {
+        heading = 'Delete Confirmation';
+        popupContent = 'Are you sure you want to delete user ' + initialState.fullName + ' ?'
     } else {
         heading = 'Add User';
         if (edit) {
@@ -276,6 +291,7 @@ const Projects = () => {
                 showSave={showSave}
                 handleSubmit={submit}
                 width="sm"
+                btnText={btnText}
                 heading={heading}
             >
                 {popupContent}
