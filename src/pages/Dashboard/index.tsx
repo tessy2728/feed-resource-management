@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import Grid from '@material-ui/core/Grid';
 import Typography from '@material-ui/core/Typography';
 import Divider from '@material-ui/core/Divider';
@@ -7,14 +7,22 @@ import PersonIcon from '@material-ui/icons/Person';
 import PieChartIcon from '@material-ui/icons/PieChart';
 import EventSeaticon from '@material-ui/icons/EventSeat';
 import AssignmentIcon from '@material-ui/icons/Assignment';
-import AssignmentTurnedInIcon from '@material-ui/icons/AssignmentTurnedIn';
-import LinearProgress from '@material-ui/core/LinearProgress';
 import { useDispatch, useSelector } from 'react-redux';
 import { get, find } from 'lodash';
+import { Link } from 'react-router-dom';
 
-import { DashboardWrapper, GridWrapper, useStyles } from './DashboardStyle';
+import {
+    DashboardWrapper,
+    GridWrapper,
+    ProjectsOverviewCardWrapper,
+    MainContentWrapper,
+    ContentWrapper,
+    useStyles,
+} from './DashboardStyle';
 import { getDashboardData } from '../../slices/dashboardSlice';
 import OverviewCard from './OverviewCard';
+import ProgressBar from './ProgressBar';
+import { colours as technologiesThemeColors } from '../../core/utils/tagColors';
 import { DefaultStore } from '../../core/model/store.model';
 
 const barChartOptions = {
@@ -33,6 +41,9 @@ const barChartOptions = {
         display: true,
         text: 'Employees by skills',
     },
+    legend: {
+        display: false,
+    },
 };
 
 const doughnutChartOptions = {
@@ -44,8 +55,27 @@ const doughnutChartOptions = {
     },
 };
 
+const dashboardColours = {
+    users: {
+        primary: 'rgb(255, 190, 11)',
+        light: 'rgb(255, 190, 11, 0.3)',
+    },
+    billable: {
+        primary: 'rgb(6, 214, 160)',
+        light: 'rgb(6, 214, 160, 0.3)',
+    },
+    benched: {
+        primary: 'rgb(230, 57, 70)',
+        light: 'rgb(230, 57, 70, 0.3)',
+    },
+    shadow: {
+        primary: 'rgb(230, 57, 70)',
+        light: 'rgb(230, 57, 70, 0.3)',
+    },
+};
+
 const Dashboard = () => {
-    const styles = useStyles();
+    const styles = useStyles({});
 
     const dispatch = useDispatch();
 
@@ -73,7 +103,16 @@ const Dashboard = () => {
 
     const splittedUserSkillCount = useSelector((state: DefaultStore) => state.dashboard.splittedUserSkillCount);
 
-    const technologies = splittedUserSkillCount.map((elem: Record<any, string>) => elem.skill);
+    const projectTechnologyCount = useSelector((state: DefaultStore) => state.dashboard.projectTechnologyCount);
+
+    const technologies = useMemo(() => splittedUserSkillCount.map((elem: Record<any, string>) => elem.skill), [
+        splittedUserSkillCount,
+    ]);
+
+    const technologiesThemeArray = useMemo(
+        () => technologies.map((technology) => technologiesThemeColors[technology]),
+        [technologies],
+    );
 
     const allocatedCount: Array<number> = [],
         unallocatedCount: Array<number> = [];
@@ -90,22 +129,10 @@ const Dashboard = () => {
         labels: technologies,
         datasets: [
             {
-                label: 'Billable',
-                backgroundColor: 'rgb(42, 157, 143, 0.4)',
-                borderColor: 'rgb(42, 157, 143, 0.7)',
-                borderWidth: '2',
-                barThickness: 'flex',
+                backgroundColor: technologiesThemeArray,
+                barThickness: 20,
                 categoryPercentage: 0.4,
                 data: allocatedCount,
-            },
-            {
-                label: 'Unallocated',
-                backgroundColor: 'rgb(239, 35, 60, 0.4)',
-                borderColor: 'rgb(239, 35, 60, 0.7)',
-                borderWidth: '2',
-                barThickness: 'flex',
-                categoryPercentage: 0.4,
-                data: unallocatedCount,
             },
         ],
     };
@@ -113,18 +140,7 @@ const Dashboard = () => {
     const doughnutChartData = {
         datasets: [
             {
-                backgroundColor: [
-                    'rgb(42, 157, 143, 0.4)',
-                    'rgb(3, 4, 94, 0.4)',
-                    'rgb(239, 35, 60, 0.4)',
-                    'rgb(0, 150, 199, 0.4)',
-                ],
-                borderColor: [
-                    'rgb(42, 157, 143, 0.7)',
-                    'rgb(3, 4, 94, 0.7)',
-                    'rgb(239, 35, 60, 0.7)',
-                    'rgb(0, 150, 199, 0.7)',
-                ],
+                backgroundColor: technologiesThemeArray,
                 data: unallocatedCount,
             },
         ],
@@ -142,71 +158,100 @@ const Dashboard = () => {
                     <GridWrapper>
                         <Grid container spacing={4} justify="flex-start">
                             <Grid item xs={12} lg={5}>
-                                <OverviewCard
-                                    title="Users"
-                                    content={totalUsers}
-                                    icon={
-                                        <PersonIcon
-                                            style={{
-                                                color: 'rgb(255, 190, 11)',
-                                            }}
-                                            className={styles.cardIcon}
-                                        />
-                                    }
-                                    subInfo={
-                                        <LinearProgress
-                                            variant="determinate"
-                                            style={{ width: '100%' }}
-                                            classes={{
-                                                barColorPrimary: styles.billableSparkLine,
-                                                colorPrimary: styles.billableSparkLineBuffer,
-                                            }}
-                                            value={(allocatedUserCount / totalUsers) * 100}
-                                        />
-                                    }
-                                />
+                                <Link to="/home/user-page">
+                                    <OverviewCard
+                                        title="Employees"
+                                        content={totalUsers}
+                                        icon={
+                                            <PersonIcon
+                                                style={{
+                                                    color: dashboardColours.users.primary,
+                                                }}
+                                                className={styles.cardIcon}
+                                            />
+                                        }
+                                        subInfo={
+                                            <ProgressBar
+                                                barColor={dashboardColours.users.primary}
+                                                barBackgroungColor={dashboardColours.users.light}
+                                                value={100}
+                                                tooltip={`${totalUsers} / ${totalUsers} employees`}
+                                            />
+                                        }
+                                    />
+                                </Link>
                             </Grid>
                             <Grid item xs={12} lg={5}>
-                                <OverviewCard
-                                    title="Billable"
-                                    content={allocatedUserCount}
-                                    icon={
-                                        <PieChartIcon
-                                            style={{
-                                                color: 'rgb(6, 214, 160)',
-                                            }}
-                                            className={styles.cardIcon}
-                                        />
-                                    }
-                                />
+                                <Link to={{ pathname: '/home/user-page', state: { filterValue: 'billable' } }}>
+                                    <OverviewCard
+                                        title="Billable"
+                                        content={allocatedUserCount}
+                                        icon={
+                                            <PieChartIcon
+                                                style={{
+                                                    color: dashboardColours.billable.primary,
+                                                }}
+                                                className={styles.cardIcon}
+                                            />
+                                        }
+                                        subInfo={
+                                            <ProgressBar
+                                                barColor={dashboardColours.billable.primary}
+                                                barBackgroungColor={dashboardColours.billable.light}
+                                                value={(allocatedUserCount / totalUsers) * 100}
+                                                tooltip={`${allocatedUserCount} / ${totalUsers} employees`}
+                                            />
+                                        }
+                                    />
+                                </Link>
                             </Grid>
                             <Grid item xs={12} lg={5}>
-                                <OverviewCard
-                                    title="Benched"
-                                    content={unallocatedUserCount}
-                                    icon={
-                                        <EventSeaticon
-                                            style={{
-                                                color: 'rgb(230, 57, 70)',
-                                            }}
-                                            className={styles.cardIcon}
-                                        />
-                                    }
-                                />
+                                <Link to={{ pathname: '/home/user-page', state: { filterValue: 'unallocated' } }}>
+                                    <OverviewCard
+                                        title="Benched"
+                                        content={unallocatedUserCount}
+                                        icon={
+                                            <EventSeaticon
+                                                style={{
+                                                    color: dashboardColours.benched.primary,
+                                                }}
+                                                className={styles.cardIcon}
+                                            />
+                                        }
+                                        subInfo={
+                                            <ProgressBar
+                                                barColor={dashboardColours.benched.primary}
+                                                barBackgroungColor={dashboardColours.benched.light}
+                                                value={(unallocatedUserCount / totalUsers) * 100}
+                                                tooltip={`${unallocatedUserCount} / ${totalUsers} employees`}
+                                            />
+                                        }
+                                    />
+                                </Link>
                             </Grid>
                             <Grid item xs={12} lg={5}>
-                                <OverviewCard
-                                    title="Shadow"
-                                    content={shadowUserCount}
-                                    icon={
-                                        <EventSeaticon
-                                            style={{
-                                                color: 'rgb(230, 57, 70)',
-                                            }}
-                                            className={styles.cardIcon}
-                                        />
-                                    }
-                                />
+                                <Link to={{ pathname: '/home/user-page', state: { filterValue: 'nonBillable' } }}>
+                                    <OverviewCard
+                                        title="Shadow"
+                                        content={shadowUserCount}
+                                        icon={
+                                            <EventSeaticon
+                                                style={{
+                                                    color: dashboardColours.shadow.primary,
+                                                }}
+                                                className={styles.cardIcon}
+                                            />
+                                        }
+                                        subInfo={
+                                            <ProgressBar
+                                                barColor={dashboardColours.shadow.primary}
+                                                barBackgroungColor={dashboardColours.shadow.light}
+                                                value={(shadowUserCount / totalUsers) * 100}
+                                                tooltip={`${shadowUserCount} / ${totalUsers} employess`}
+                                            />
+                                        }
+                                    />
+                                </Link>
                             </Grid>
                         </Grid>
                     </GridWrapper>
@@ -216,33 +261,50 @@ const Dashboard = () => {
                     </Typography>
                     <GridWrapper>
                         <Grid container spacing={4} justify="flex-start">
-                            <Grid item xs={12} lg={5}>
-                                <OverviewCard
-                                    title="Active"
-                                    content={projectCount}
-                                    icon={
-                                        <AssignmentIcon
-                                            style={{
-                                                color: 'rgb(49,50,123)',
-                                            }}
-                                            className={styles.cardIcon}
-                                        />
-                                    }
-                                />
-                            </Grid>
-                            <Grid item xs={12} lg={5}>
-                                <OverviewCard
-                                    title="Closed"
-                                    icon={
-                                        <AssignmentTurnedInIcon
-                                            style={{
-                                                color: 'rgb(58,174,212)',
-                                            }}
-                                            className={styles.cardIcon}
-                                        />
-                                    }
-                                    content="N/A"
-                                />
+                            <Grid item xs={12} lg={12}>
+                                <ProjectsOverviewCardWrapper>
+                                    <Grid container spacing={4}>
+                                        <Grid item lg={4}>
+                                            <MainContentWrapper>
+                                                <AssignmentIcon
+                                                    style={{
+                                                        color: 'rgb(49,50,123)',
+                                                    }}
+                                                    className={styles.cardIcon}
+                                                />
+                                                <ContentWrapper>
+                                                    <Typography variant="h4" color="textSecondary" component="p">
+                                                        {projectCount}
+                                                    </Typography>
+                                                    <Typography variant="subtitle1" color="textSecondary" component="p">
+                                                        Active
+                                                    </Typography>
+                                                </ContentWrapper>
+                                            </MainContentWrapper>
+                                        </Grid>
+                                        <Grid item lg={8} className={styles.projectSplitUpWrapper}>
+                                            {technologies.map((technology: string, index: number) => {
+                                                const count = get(
+                                                    find(projectTechnologyCount, { skill: technology }),
+                                                    'count',
+                                                    0,
+                                                );
+                                                return (
+                                                    <div key={technology}>
+                                                        <Typography variant="subtitle1" component="p">
+                                                            {technology}
+                                                        </Typography>
+                                                        <ProgressBar
+                                                            barColor={technologiesThemeColors[technology]}
+                                                            value={(count / projectCount) * 100}
+                                                            tooltip={`${count} / ${projectCount} projects`}
+                                                        />
+                                                    </div>
+                                                );
+                                            })}
+                                        </Grid>
+                                    </Grid>
+                                </ProjectsOverviewCardWrapper>
                             </Grid>
                         </Grid>
                     </GridWrapper>
