@@ -1,6 +1,7 @@
 import styled from 'styled-components';
 import Typography from '@material-ui/core/Typography';
 import { makeStyles } from '@material-ui/core/styles';
+import { type } from 'os';
 
 export const DashboardWrapper = styled.div`
     margin: 50px;
@@ -22,6 +23,11 @@ export const OverviewCardWrapper = styled.div`
     background-color: white;
     box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.14);
     border-radius: 5px;
+`;
+
+export const ProjectsOverviewCardWrapper = styled(OverviewCardWrapper)`
+    max-width: 620px;
+    height: auto;
 `;
 
 export const MainContentWrapper = styled.div`
@@ -52,14 +58,25 @@ export const useStyles = makeStyles({
         backgroundColor: 'white',
         marginTop: '50px',
     },
-    billableSparkLine: {
-        backgroundColor: 'rgb(255, 190, 11) !important',
+    sparkLine: {
+        backgroundColor: (props: SparkLineProps) => `${props.barColor || 'rgb(25, 45, 62)'} !important`,
     },
-    billableSparkLineBuffer: {
-        backgroundColor: 'rgb(255, 190, 11, 0.3) !important',
+    sparkLineBackground: {
+        backgroundColor: (props: SparkLineProps) => `${props.barBackgroungColor || 'rgb(25, 45, 62, 0.3)'} !important`,
     },
     sectionHeader: {
         width: '100%',
         fontWeight: 600,
     },
+    projectSplitUpWrapper: {
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+    },
 });
+
+type SparkLineProps = {
+    barColor?: string;
+    barBackgroungColor?: string;
+};
