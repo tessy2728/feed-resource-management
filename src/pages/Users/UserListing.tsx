@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import UserTable from '../../components/ProjectTableComponent/Component';
 import UILayout from '../../components/UI-layout/UI-layout';
 import { MainContainer } from './UserStyle';
@@ -30,6 +30,8 @@ const Projects = () => {
     const [searchFilterValue, setSearchFilterValue]: any = useState(null);
     const [searchUserValue, setSearchUserValue]: any = useState(null);
     const [btnText, setBtnText]: any = useState('Save');
+    const searchRef: any = useRef();
+
 
     useEffect(() => {
         if (!isCrud) {
@@ -45,13 +47,25 @@ const Projects = () => {
     }, []);
 
     useEffect(() => {
-        if (filterValue || searchFilterValue || searchUserValue) {
+        if (filterValue || searchFilterValue) {
             allSearch();
+        }
+    }, [filterValue, searchFilterValue]);
+
+    useEffect(() => {
+        if (searchUserValue) {
+            let test = searchUserValue;
+            const debouncedFunction = _.debounce(() => {
+                if (test === searchRef.current.value) {
+                    allSearch();
+                }
+            }, 1000);
+            debouncedFunction();
         } else if (searchUserValue === '') {
             dispatch(searchUserfuntion('user/list?limit=10&skip=0'));
             setPage(0);
         }
-    }, [filterValue, searchFilterValue, searchUserValue]);
+    }, [searchUserValue]);
 
     useEffect(() => {
         let edited = [];
@@ -149,12 +163,11 @@ const Projects = () => {
     const searchUser = (event) => {
         /* signal to React not to nullify the event object */
         event.persist();
-
-        const debouncedFn = _.debounce(() => {
-            let searchString = event.target.value;
-            setSearchUserValue(searchString);
-        }, 1000);
-        debouncedFn();
+        let searchString = event.target.value;
+        setSearchUserValue(searchString);
+        // const debouncedFn = _.debounce(() => {
+        // }, 1000);
+        // debouncedFn();
     };
 
     const filterChanged = (val) => {
@@ -222,6 +235,12 @@ const Projects = () => {
         return data;
     };
 
+    const clearFilters = () => {
+        setSearchFilterValue([])
+        setFilterValue('')
+        setSearchUserValue('')
+    }
+
     let popupContent: any = null;
     let heading: any = null;
     let showSave = true;
@@ -263,9 +282,13 @@ const Projects = () => {
         <MainContainer>
             <UILayout
                 addNew={togglePopup}
+                clear={clearFilters}
                 heading="Users"
                 btnText="Add User"
+                parentRef={searchRef}
                 isUser
+                searchStringValue={searchUserValue}
+                filterValue={filterValue}
                 searchString={(e) => searchUser(e)}
                 filterChanged={(val) => filterChanged(val)}
                 searchFilterChanged={(val) => searchFilterChanged(val)}

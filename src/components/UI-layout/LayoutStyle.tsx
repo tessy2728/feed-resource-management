@@ -61,7 +61,22 @@ export const Layout = styled.div`
         color: black;
         font-size: 1rem;
         font-weight: 500;
-        min-width: 10rem;
+        min-width: 8rem;
+        font-family: 'Muli', sans-serif;
+        &:hover {
+            background-color: #33c2f8;
+        }
+    }
+    .btn-cancel {
+        padding: 10px 16px;
+        background-color: #61dafb;
+        opacity: .85;
+        border-radius: 5px;
+        color: black;
+        font-size: 1rem;
+        font-weight: 500;
+        min-width: 5rem;
+        margin-right: 5px;
         font-family: 'Muli', sans-serif;
         &:hover {
             background-color: #33c2f8;

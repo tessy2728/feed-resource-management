@@ -23,8 +23,9 @@ const layout = (props) => {
                     <SelectFilter
                         options={BenchFilterSelect}
                         selected={(value) => props.filterChanged(value)}
+                        value={props.filterValue}
                     ></SelectFilter>
-                ): null}
+                ) : null}
                 <SelectSearchFilter searchTag={(value) => props.searchFilterChanged(value)}></SelectSearchFilter>
             </React.Fragment>
         );
@@ -44,13 +45,18 @@ const layout = (props) => {
                     <SearchIcon className="search-icon"></SearchIcon>
                     <input
                         type="text"
+                        ref={props.parentRef}
                         placeholder="Search.."
-                        className={props.isUser ? 'user-filter-text': 'user-filter-text'}
+                        className={props.isUser ? 'user-filter-text' : 'user-filter-text'}
                         onChange={(e) => props.searchString(e)}
+                        value={props.searchStringValue ? props.searchStringValue: ''}
                     />
                 </div>
                 <div className="add-button-container">
                     {filterStatus}
+                    <button className="btn btn-cancel" onClick={() => props.clear(true)}>
+                        Clear
+                    </button>
                     {showButton ? (
                         <button className="btn btn-add" onClick={() => props.addNew(true)}>
                             {props.btnText}

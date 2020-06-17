@@ -9,6 +9,7 @@ const selectFilter = (props) => {
                     name="role"
                     className="mySelect filterSelect"
                     placeholder="Select Role"
+                    value={props.value ? props.value: ''}
                     onChange={(e) => props.selected(e.target.value)}
                 >
                     {props.options.map((option, index) => {

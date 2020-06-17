@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import ProjectTable from '../../components/ProjectTableComponent/Component';
 import UILayout from '../../components/UI-layout/UI-layout';
 import { MainContainer } from './ProjectsStyle';
@@ -25,6 +25,7 @@ const Projects = () => {
     const [searchProjectValue, setSearchProjectValue]: any = useState(null);
     const [btnText, setBtnText]: any = useState('Save');
     const [deleteConfirmationId, setDeleteConfirmationId]: any = useState(null);
+    const searchRef: any = useRef();
 
     useEffect(() => {
         if (!isCrud) {
@@ -33,13 +34,25 @@ const Projects = () => {
     }, [isCrud]);
 
     useEffect(() => {
-        if (searchProjectValue || searchFilterValue) {
-            allSearch();
+        if (searchProjectValue) {
+            let test = searchProjectValue;
+            const debouncedFunction = _.debounce(() => {
+                if (test === searchRef.current.value) {
+                    allSearch();
+                }
+            }, 1000);
+            debouncedFunction();
         } else if (searchProjectValue === '') {
             dispatch(listProject('project?limit=50&skip=0'));
             setPage(0);
         }
-    }, [searchProjectValue, searchFilterValue]);
+    }, [searchProjectValue]);
+
+    useEffect(() => {
+        if (searchFilterValue) {
+            allSearch();
+        }
+    }, [searchFilterValue]);
 
     useEffect(() => {
         let edited = [];
@@ -107,11 +120,11 @@ const Projects = () => {
         /* signal to React not to nullify the event object */
         event.persist();
 
-        const debouncedFn = _.debounce(() => {
-            let searchString = event.target.value;
-            setSearchProjectValue(searchString);
-        }, 1000);
-        debouncedFn();
+        let searchString = event.target.value;
+        setSearchProjectValue(searchString);
+        // const debouncedFn = _.debounce(() => {
+        // }, 1000);
+        // debouncedFn();
     };
 
     const filterChanged = (val) => {
@@ -122,8 +135,8 @@ const Projects = () => {
 
     const allSearch = () => {
         let url = '';
-        if (searchProjectValue && searchProjectValue !== '') {
-            url += '&search=' + searchProjectValue;
+        if (searchRef.current.value && searchRef.current.value !== '') {
+            url += '&search=' + searchRef.current.value;
         }
         if (searchFilterValue) {
             if (searchFilterValue.length !== 0) {
@@ -135,6 +148,11 @@ const Projects = () => {
         setPage(0);
     };
 
+    const clearFilters = () => {
+        setSearchFilterValue([]);
+        setSearchProjectValue('');
+    };
+
     const changePage = (page) => {};
 
     let popupContent: any = null;
@@ -142,7 +160,7 @@ const Projects = () => {
     let width = 'md';
     if (deleteConfirmationId) {
         heading = 'Delete Confirmation';
-        width='sm';
+        width = 'sm';
         popupContent = 'Are you sure you want to delete project ' + initialState.projectName + ' ?';
     } else {
         heading = 'Add Project';
@@ -164,8 +182,11 @@ const Projects = () => {
         <MainContainer>
             <UILayout
                 addNew={togglePopup}
+                clear={clearFilters}
+                searchStringValue={searchProjectValue}
                 heading="Projects"
                 btnText="Add Project"
+                parentRef={searchRef}
                 filterProjects
                 searchString={(e) => searchProject(e)}
                 filterChanged={(val) => filterChanged(val)}
