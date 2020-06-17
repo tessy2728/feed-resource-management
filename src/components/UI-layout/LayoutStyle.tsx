@@ -69,5 +69,6 @@ export const Layout = styled.div`
     }
     .add-button-container {
         display: flex;
+        align-items: center;
     }
 `;

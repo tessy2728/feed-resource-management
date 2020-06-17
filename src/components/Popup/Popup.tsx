@@ -25,8 +25,8 @@ const styles = (theme: Theme) =>
             color: theme.palette.grey[500],
         },
         title: {
-            fontWeight: 500
-        }
+            fontWeight: 500,
+        },
     });
 
 export interface DialogTitleProps extends WithStyles<typeof styles> {
@@ -70,6 +70,7 @@ interface PopupProps {
     width?: any;
     heading: string;
     children: any;
+    btnText?: string;
 }
 
 const CustomizedDialogs = (props: PopupProps) => {
@@ -80,11 +81,16 @@ const CustomizedDialogs = (props: PopupProps) => {
         // props.toggleDialogBox(false);
         // setOpen(false);
         setSubmitted(true);
-        props.handleSubmit()
+        props.handleSubmit();
     };
     const handleClose = () => {
         setOpen(false);
         props.toggleDialogBox(false);
+    };
+    const handleClickOutside = () => {
+        if (!props.showSave) {
+            handleClose();
+        }
     };
     useEffect(() => {
         setOpen(props.state);
@@ -96,24 +102,29 @@ const CustomizedDialogs = (props: PopupProps) => {
                 aria-labelledby="customized-dialog-title"
                 open={open}
                 fullWidth={true}
+                onClose={handleClickOutside}
                 maxWidth={props.width ? props.width : 'md'}
             >
-                <DialogTitle id="customized-dialog-title" onClose={() => props.toggleDialogBox(false)}>
-                    {props.heading}
-                </DialogTitle>
+                {props.showSave ? (
+                    <DialogTitle id="customized-dialog-title" onClose={() => props.toggleDialogBox(false)}>
+                        {props.heading}
+                    </DialogTitle>
+                ) : null}
                 <DialogContent dividers>
-                {/* {React.cloneElement(props.children, { submitted: submitted })} */}
-                {props.children}
+                    {/* {React.cloneElement(props.children, { submitted: submitted })} */}
+                    {props.children}
                 </DialogContent>
                 <DialogActions className="pb-2">
-                    <Button type="button" onClick={handleClose}>
-                        Cancel
-                    </Button>
                     {props.showSave ? (
-                    <Button type="button" onClick={handleSubmit} className="primaryButton">
-                        Save
-                    </Button>
-                    ): null}
+                        <React.Fragment>
+                            <Button type="button" onClick={handleClose}>
+                                Cancel
+                            </Button>
+                            <Button type="button" onClick={handleSubmit} className="primaryButton">
+                                {props.btnText}
+                            </Button>
+                        </React.Fragment>
+                    ) : null}
                 </DialogActions>
             </Dialog>
         </div>

@@ -48,17 +48,21 @@ const Asynchronous = (props) => {
     }, [open]);
 
     React.useEffect(() => {
+        onChangeHandle('')
+    }, [open]);
+
+    React.useEffect(() => {
         setInitailValue(props.value && props.value.length > 0 ? props.value : []);
     }, [props.value]);
 
     const onChangeHandle = async (value) => {
-        setInputValue(value.target.value);
-        if (value && value.target.value) {
+        if (value) {
+            setInputValue(value.target.value);
         }
         let response: any = [];
         if (value && value.target.value && value.target.value !== '') {
             response = await axios.get('project/tag?limit=20&skip=0&search=' + value.target.value);
-        } else if (value) {
+        } else if (value === '') {
             response = await axios.get('project/tag?limit=20&skip=0');
         }
 
