@@ -1,10 +1,11 @@
 import styled from 'styled-components';
-import Typography from '@material-ui/core/Typography';
 import { makeStyles } from '@material-ui/core/styles';
-import { type } from 'os';
 
 export const DashboardWrapper = styled.div`
     margin: 50px;
+    a:hover {
+        text-decoration: none;
+    }
 `;
 
 export const GridWrapper = styled.div`
@@ -49,7 +50,7 @@ export const useStyles = makeStyles({
     },
     separator: {
         width: '100%',
-        margin: '80px 0',
+        margin: '70px 0',
     },
     graphWrapper: {
         boxShadow: '0 1px 4px 0 rgba(0,0,0,.14)',
@@ -73,6 +74,10 @@ export const useStyles = makeStyles({
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
+        '& a, a:hover': {
+            color: 'rgba(0, 0, 0, 0.54)',
+            cursor: 'pointer',
+        },
     },
 });
 

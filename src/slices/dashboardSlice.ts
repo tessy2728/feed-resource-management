@@ -7,9 +7,11 @@ const initialState = {
     loading: false,
     totalUsers: 0,
     allocatedUserCount: 0,
+    billableUserCount: 0,
     unallocatedUserCount: 0,
     shadowUserCount: 0,
     projectCount: 0,
+    projectTypeCount:[],
     splittedUserSkillCount: [],
     splittedAllocatedUserSkillCount: [],
     splittedUnAllocatedUserSkillCount: [],
@@ -25,15 +27,17 @@ const dashboard = createSlice({
         },
         getDashboardDataEnd(state: any, action) {
             state.loading = false;
-            state.totalUsers = action.payload.totalUsers;
-            state.allocatedUserCount = action.payload.allocatedUserCount;
-            state.unallocatedUserCount = action.payload.unallocatedUserCount;
-            state.projectCount = action.payload.projectCount;
+            state.totalUsers = parseInt(action.payload.totalUsers);
+            state.allocatedUserCount = parseInt(action.payload.allocatedUserCount);
+            state.billableUserCount = parseInt(action.payload.billableUserCount);
+            state.unallocatedUserCount = parseInt(action.payload.unallocatedUserCount);
+            state.projectCount = parseInt(action.payload.projectCount);
+            state.projectTypeCount = action.payload.projectTypeCount;
+            state.shadowUserCount = parseInt(action.payload.shadowUserCount);
             state.splittedAllocatedUserSkillCount = action.payload.splittedAllocatedUserSkillCount;
             state.splittedUnAllocatedUserSkillCount = action.payload.splittedUnAllocatedUserSkillCount;
             state.splittedUserSkillCount = action.payload.splittedUserSkillCount;
             state.projectTechnologyCount = action.payload.projectTechnologyCount;
-            state.shadowUserCount = action.payload.shadowUserCount;
         },
     },
 });

@@ -1,6 +1,7 @@
 export const colours = {
-    'React Native': '#9C27B0',
-    Angular: '#00ACC1',
-    React: '#4CAF50',
-    Node: '#E91E63',
+    'React Native': '#618DFA',
+    Angular: '#DE002D',
+    React: '#61DAFB',
+    Node: '#3E863D',
+    CSS: '#264DE4',
 };
