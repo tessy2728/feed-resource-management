@@ -24,6 +24,10 @@ import OverviewCard from './OverviewCard';
 import ProgressBar from './ProgressBar';
 import { colours as technologiesThemeColors } from '../../core/utils/tagColors';
 import { DefaultStore } from '../../core/model/store.model';
+import { ReactComponent as BillableIcon } from '../../assets/img/billable.svg';
+import { ReactComponent as BenchedIcon } from '../../assets/img/benched.svg';
+import { ReactComponent as ShadowIcon } from '../../assets/img/shadow.svg';
+import { type } from 'os';
 
 const barChartOptions = {
     maintainAspectRatio: false,
@@ -69,10 +73,12 @@ const dashboardColours = {
         light: 'rgb(230, 57, 70, 0.3)',
     },
     shadow: {
-        primary: 'rgb(230, 57, 70)',
-        light: 'rgb(230, 57, 70, 0.3)',
+        primary: 'rgb(69, 73, 74)',
+        light: 'rgb(69, 73, 74, 0.3)',
     },
 };
+
+const technologies = Object.keys(technologiesThemeColors);
 
 const Dashboard = () => {
     const styles = useStyles({});
@@ -85,7 +91,11 @@ const Dashboard = () => {
 
     const totalUsers = useSelector((state: DefaultStore) => state.dashboard.totalUsers);
 
+    const billableUserCount = useSelector((state: DefaultStore) => state.dashboard.billableUserCount);
+
     const allocatedUserCount = useSelector((state: DefaultStore) => state.dashboard.allocatedUserCount);
+
+    const projectTypeCount = useSelector((state: DefaultStore) => state.dashboard.projectTypeCount);
 
     const unallocatedUserCount = useSelector((state: DefaultStore) => state.dashboard.unallocatedUserCount);
 
@@ -105,10 +115,6 @@ const Dashboard = () => {
 
     const projectTechnologyCount = useSelector((state: DefaultStore) => state.dashboard.projectTechnologyCount);
 
-    const technologies = useMemo(() => splittedUserSkillCount.map((elem: Record<any, string>) => elem.skill), [
-        splittedUserSkillCount,
-    ]);
-
     const technologiesThemeArray = useMemo(
         () => technologies.map((technology) => technologiesThemeColors[technology]),
         [technologies],
@@ -119,7 +125,7 @@ const Dashboard = () => {
 
     //parse data from api for graphs
     technologies.forEach((skill: string) => {
-        allocatedCount.push(parseInt(get(find(splittedAllocatedUserSkillCount, { skill }), 'count', 0) || undefined));
+        allocatedCount.push(parseInt(get(find(splittedUserSkillCount, { skill }), 'count', 0) || undefined));
         unallocatedCount.push(
             parseInt(get(find(splittedUnAllocatedUserSkillCount, { skill }), 'count', 0) || undefined),
         );
@@ -147,6 +153,8 @@ const Dashboard = () => {
         // These labels appear in the legend and in the tooltips when hovering different arcs
         labels: technologies,
     };
+
+    const getProjectTypeCount = (type: 'TM' | 'FC') => get(find(projectTypeCount, { projectType: type }), 'count', 0);
 
     return (
         <DashboardWrapper>
@@ -185,21 +193,20 @@ const Dashboard = () => {
                                 <Link to={{ pathname: '/home/user-page', state: { filterValue: 'billable' } }}>
                                     <OverviewCard
                                         title="Billable"
-                                        content={allocatedUserCount}
+                                        content={billableUserCount}
                                         icon={
-                                            <PieChartIcon
-                                                style={{
-                                                    color: dashboardColours.billable.primary,
-                                                }}
-                                                className={styles.cardIcon}
+                                            <BillableIcon
+                                                width={60}
+                                                height={60}
+                                                fill={dashboardColours.billable.primary}
                                             />
                                         }
                                         subInfo={
                                             <ProgressBar
                                                 barColor={dashboardColours.billable.primary}
                                                 barBackgroungColor={dashboardColours.billable.light}
-                                                value={(allocatedUserCount / totalUsers) * 100}
-                                                tooltip={`${allocatedUserCount} / ${totalUsers} employees`}
+                                                value={(billableUserCount / totalUsers) * 100}
+                                                tooltip={`${billableUserCount} / ${totalUsers} employees`}
                                             />
                                         }
                                     />
@@ -211,11 +218,10 @@ const Dashboard = () => {
                                         title="Benched"
                                         content={unallocatedUserCount}
                                         icon={
-                                            <EventSeaticon
-                                                style={{
-                                                    color: dashboardColours.benched.primary,
-                                                }}
-                                                className={styles.cardIcon}
+                                            <BenchedIcon
+                                                width={60}
+                                                height={60}
+                                                fill={dashboardColours.benched.primary}
                                             />
                                         }
                                         subInfo={
@@ -235,12 +241,7 @@ const Dashboard = () => {
                                         title="Shadow"
                                         content={shadowUserCount}
                                         icon={
-                                            <EventSeaticon
-                                                style={{
-                                                    color: dashboardColours.shadow.primary,
-                                                }}
-                                                className={styles.cardIcon}
-                                            />
+                                            <ShadowIcon width={60} height={60} fill={dashboardColours.shadow.primary} />
                                         }
                                         subInfo={
                                             <ProgressBar
@@ -265,32 +266,102 @@ const Dashboard = () => {
                                 <ProjectsOverviewCardWrapper>
                                     <Grid container spacing={4}>
                                         <Grid item lg={4}>
-                                            <MainContentWrapper>
-                                                <AssignmentIcon
-                                                    style={{
-                                                        color: 'rgb(49,50,123)',
-                                                    }}
-                                                    className={styles.cardIcon}
-                                                />
-                                                <ContentWrapper>
-                                                    <Typography variant="h4" color="textSecondary" component="p">
-                                                        {projectCount}
-                                                    </Typography>
-                                                    <Typography variant="subtitle1" color="textSecondary" component="p">
-                                                        Active
-                                                    </Typography>
-                                                </ContentWrapper>
-                                            </MainContentWrapper>
+                                            <Grid container direction="column" spacing={2}>
+                                                <Grid item lg={12}>
+                                                    <Link to="/home/projects">
+                                                        <MainContentWrapper>
+                                                            <AssignmentIcon
+                                                                style={{
+                                                                    color: 'rgb(49,50,123)',
+                                                                }}
+                                                                className={styles.cardIcon}
+                                                            />
+                                                            <ContentWrapper>
+                                                                <Typography
+                                                                    variant="h4"
+                                                                    color="textSecondary"
+                                                                    component="p"
+                                                                >
+                                                                    {projectCount}
+                                                                </Typography>
+                                                                <Typography
+                                                                    variant="h6"
+                                                                    color="textSecondary"
+                                                                    component="p"
+                                                                >
+                                                                    Active
+                                                                </Typography>
+                                                            </ContentWrapper>
+                                                        </MainContentWrapper>
+                                                    </Link>
+                                                </Grid>
+                                                <Grid item lg={12}>
+                                                    <Link
+                                                        to={{
+                                                            pathname: '/home/projects',
+                                                            state: { filterProjectType: 'TM' },
+                                                        }}
+                                                    >
+                                                        <ContentWrapper>
+                                                            <Typography
+                                                                variant="h5"
+                                                                color="textSecondary"
+                                                                component="p"
+                                                            >
+                                                                {getProjectTypeCount('TM')}
+                                                            </Typography>
+                                                            <Typography
+                                                                variant="subtitle2"
+                                                                color="textSecondary"
+                                                                component="p"
+                                                            >
+                                                                Time and material
+                                                            </Typography>
+                                                        </ContentWrapper>
+                                                    </Link>
+                                                </Grid>
+                                                <Grid item lg={12}>
+                                                    <Link
+                                                        to={{
+                                                            pathname: '/home/projects',
+                                                            state: { filterProjectType: 'FC' },
+                                                        }}
+                                                    >
+                                                        <ContentWrapper>
+                                                            <Typography
+                                                                variant="h5"
+                                                                color="textSecondary"
+                                                                component="p"
+                                                            >
+                                                                {getProjectTypeCount('FC')}
+                                                            </Typography>
+                                                            <Typography
+                                                                variant="subtitle2"
+                                                                color="textSecondary"
+                                                                component="p"
+                                                            >
+                                                                Fixed cost
+                                                            </Typography>
+                                                        </ContentWrapper>
+                                                    </Link>
+                                                </Grid>
+                                            </Grid>
                                         </Grid>
                                         <Grid item lg={8} className={styles.projectSplitUpWrapper}>
-                                            {technologies.map((technology: string, index: number) => {
+                                            {technologies.map((technology: string) => {
                                                 const count = get(
                                                     find(projectTechnologyCount, { skill: technology }),
                                                     'count',
                                                     0,
                                                 );
                                                 return (
-                                                    <div key={technology}>
+                                                    <Link
+                                                        to={{
+                                                            pathname: '/home/projects',
+                                                            state: { filterProjectTechnology: technology },
+                                                        }}
+                                                        key={technology}
+                                                    >
                                                         <Typography variant="subtitle1" component="p">
                                                             {technology}
                                                         </Typography>
@@ -299,7 +370,7 @@ const Dashboard = () => {
                                                             value={(count / projectCount) * 100}
                                                             tooltip={`${count} / ${projectCount} projects`}
                                                         />
-                                                    </div>
+                                                    </Link>
                                                 );
                                             })}
                                         </Grid>
