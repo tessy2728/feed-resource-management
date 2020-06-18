@@ -18,6 +18,7 @@ const selectSearchFilter = (props) => {
                     tagPlaceHolder="Filter skills"
                     clear
                     onDelete={deleteMethod}
+                    value={props.skillValue}
                 ></AutoCompleteChip>
             </div>
         </Layout>

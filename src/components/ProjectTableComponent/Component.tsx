@@ -17,6 +17,7 @@ import DeleteIcon from '@material-ui/icons/Delete';
 import AddIcon from '@material-ui/icons/Add';
 import InfoIcon from '@material-ui/icons/Info';
 import { Roles } from '../PrivateRoutes/roles';
+import { colours } from '../../core/utils/tagColors';
 
 const useStyles1 = makeStyles((theme: Theme) =>
     createStyles({
@@ -95,7 +96,7 @@ const CustomPaginationActionsTable = (props) => {
     const totalCount = props.totalCount;
     let rows = props.tableData;
     const classes = useStyles2();
-    const {page, setPage} = props;
+    const { page, setPage } = props;
     const [rowsPerPage, setRowsPerPage] = React.useState(10);
     const emptyRows = rowsPerPage - Math.min(rowsPerPage, rows.length - page * rowsPerPage);
 
@@ -211,8 +212,25 @@ const CustomPaginationActionsTable = (props) => {
                             <TableRow key={row.id}>
                                 {props.tableheader.map((itemHeader, index) => {
                                     return (
-                                        <TableCell className="table-cell" key={`${row.id} ${String(index)}`}>
-                                            {row[itemHeader.key]}
+                                        <TableCell className={'table-cell ' + (itemHeader.label === 'No of Employees' ? 'text-center': '')} key={`${row.id} ${String(index)}`}>
+                                            {' '}
+                                            {itemHeader.label === 'Technologies' ? (
+                                                row[itemHeader.key].split(',').map((item, index) => {
+                                                    return (
+                                                <span key={index}
+                                                    className="skills"
+                                                    style={{
+                                                        marginLeft: '3px',
+                                                        backgroundColor: colours[item],
+                                                    }}
+                                                >
+                                                    {item}
+                                                </span>
+                                            )
+                                            }
+                                            )) : (
+                                                row[itemHeader.key]
+                                            )}
                                         </TableCell>
                                     );
                                 })}

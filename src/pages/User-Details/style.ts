@@ -31,9 +31,13 @@ export const MainContainer = styled.div`
         display: flex;
         justify-content: space-between;
     }
-    .bench-details {
+    .email-skill {
         display: flex;
         justify-content: space-between;
+    }
+    .skills-container {
+        position: absolute;
+        right: 6%;
     }
     .fullName {
         color: #192d3e;

@@ -11,6 +11,10 @@ export const ProjectListingHeader = [
         key: 'technology',
         label: 'Technologies'
     },
+    {
+        key: 'count',
+        label: 'No of Employees'
+    },
 ];
 
 export const UserListingHeader = [
@@ -29,9 +33,5 @@ export const UserListingHeader = [
     {
         key: 'projects',
         label: 'Projects'
-    },
-    {
-        key: 'roleName',
-        label: 'Role'
     },
 ];

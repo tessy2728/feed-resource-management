@@ -28,6 +28,8 @@ export const Layout = styled.div`
         background-color: #fff;
         padding: 8px;
         border-radius: 5px;
+        width: 15rem;
+        margin:  0 8px;
         .search-icon {
             color: gray;
             margin-right: 5px;
@@ -41,12 +43,12 @@ export const Layout = styled.div`
             padding: 0;
         }
         .user-filter-text {
-            width: 20rem;
+            width: 7rem;
             padding: 0;
         }
         @media (max-width: 1368px) {
             .user-filter-text {
-                width: 10rem;
+                width: 4rem;
                 padding: 0;
             }
         }

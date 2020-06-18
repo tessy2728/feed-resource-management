@@ -23,6 +23,7 @@ const Projects = () => {
     const [page, setPage] = React.useState(0);
     const [searchFilterValue, setSearchFilterValue]: any = useState(null);
     const [searchProjectValue, setSearchProjectValue]: any = useState(null);
+    const [projectTypeFilter, setProjectTypeFilter]: any = useState(null);
     const [btnText, setBtnText]: any = useState('Save');
     const [deleteConfirmationId, setDeleteConfirmationId]: any = useState(null);
     const searchRef: any = useRef();
@@ -43,16 +44,15 @@ const Projects = () => {
             }, 1000);
             debouncedFunction();
         } else if (searchProjectValue === '') {
-            dispatch(listProject('project?limit=50&skip=0'));
-            setPage(0);
+            allSearch();
         }
     }, [searchProjectValue]);
 
     useEffect(() => {
-        if (searchFilterValue) {
+        if (searchFilterValue || projectTypeFilter) {
             allSearch();
         }
-    }, [searchFilterValue]);
+    }, [searchFilterValue, projectTypeFilter]);
 
     useEffect(() => {
         let edited = [];
@@ -63,6 +63,7 @@ const Projects = () => {
                     item.projectName,
                     item.projectType === 'TM' ? 'Time & Material' : 'Fixed Cost',
                     item.technology.map((user) => user.tag.tag).join(','),
+                    item.resources.length,
                 ),
             );
             setRows(edited);
@@ -72,8 +73,8 @@ const Projects = () => {
         }
     }, [projectsList]);
 
-    const createData = (id: string, projectName: string, projectType: string, technology: string) => {
-        return { id, projectName, projectType, technology };
+    const createData = (id: string, projectName: string, projectType: string, technology: string, count: number) => {
+        return { id, projectName, projectType, technology, count };
     };
 
     const togglePopup = (value) => {
@@ -133,10 +134,19 @@ const Projects = () => {
         }
     };
 
+    const projectTypeChanged = (val) => {
+        if (val) {
+            setProjectTypeFilter(val);
+        }
+    }
+
     const allSearch = () => {
         let url = '';
         if (searchRef.current.value && searchRef.current.value !== '') {
             url += '&search=' + searchRef.current.value;
+        }
+        if (projectTypeFilter) {
+            url += '&projectType=' + projectTypeFilter;
         }
         if (searchFilterValue) {
             if (searchFilterValue.length !== 0) {
@@ -151,6 +161,7 @@ const Projects = () => {
     const clearFilters = () => {
         setSearchFilterValue([]);
         setSearchProjectValue('');
+        setProjectTypeFilter('');
     };
 
     const changePage = (page) => {};
@@ -190,6 +201,9 @@ const Projects = () => {
                 filterProjects
                 searchString={(e) => searchProject(e)}
                 filterChanged={(val) => filterChanged(val)}
+                technologyFilterValue={searchFilterValue}
+                projectTypeValue={projectTypeFilter}
+                projectTypeChanged={(val) => projectTypeChanged(val)}
             ></UILayout>
             <div className="table-container">
                 <ProjectTable

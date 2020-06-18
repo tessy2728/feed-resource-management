@@ -2,7 +2,7 @@ import React from 'react';
 import { Layout } from './LayoutStyle';
 import MenuBookIcon from '@material-ui/icons/MenuBook';
 import SearchIcon from '@material-ui/icons/Search';
-import { BenchFilterSelect } from '../../core/utils/selectFilter';
+import { BenchFilterSelect, DesignationFilter, ProjectTypeFilter } from '../../core/utils/selectFilter';
 import SelectFilter from '../SelectFilter/component';
 import SelectSearchFilter from '../SelectSearchFilter/component';
 import { Roles } from '../PrivateRoutes/roles';
@@ -26,11 +26,29 @@ const layout = (props) => {
                         value={props.filterValue}
                     ></SelectFilter>
                 ) : null}
-                <SelectSearchFilter searchTag={(value) => props.searchFilterChanged(value)}></SelectSearchFilter>
+                <SelectFilter
+                    options={DesignationFilter}
+                    selected={(value) => props.filterDesignationChanged(value)}
+                    value={props.designationValue}
+                ></SelectFilter>
+                <SelectSearchFilter
+                    searchTag={(value) => props.searchFilterChanged(value)}
+                    skillValue={props.skillValue}
+                ></SelectSearchFilter>
             </React.Fragment>
         );
     } else if (props.filterProjects) {
-        filterStatus = <SelectSearchFilter searchTag={(value) => props.filterChanged(value)}></SelectSearchFilter>;
+        filterStatus = (
+            <>
+                {' '}
+                <SelectFilter
+                    options={ProjectTypeFilter}
+                    selected={(value) => props.projectTypeChanged(value)}
+                    value={props.projectTypeValue}
+                ></SelectFilter>
+                <SelectSearchFilter searchTag={(value) => props.filterChanged(value)} skillValue={props.technologyFilterValue}></SelectSearchFilter>
+            </>
+        );
     }
     return (
         <Layout>
@@ -49,7 +67,7 @@ const layout = (props) => {
                         placeholder="Search.."
                         className={props.isUser ? 'user-filter-text' : 'user-filter-text'}
                         onChange={(e) => props.searchString(e)}
-                        value={props.searchStringValue ? props.searchStringValue: ''}
+                        value={props.searchStringValue ? props.searchStringValue : ''}
                     />
                 </div>
                 <div className="add-button-container">

@@ -12,7 +12,7 @@ import { UserListingHeader } from '../../core/utils/projectTable';
 import UserProject from '../User-Project/component';
 import UserDetail from '../User-Details/component';
 
-const Projects = () => {
+const Projects = (props) => {
     const [open, setOpen] = useState(false);
     const [page, setPage] = React.useState(0);
     const [submitted, setSubmitted] = useState(false);
@@ -29,12 +29,13 @@ const Projects = () => {
     const [filterValue, setFilterValue]: any = useState(null);
     const [searchFilterValue, setSearchFilterValue]: any = useState(null);
     const [searchUserValue, setSearchUserValue]: any = useState(null);
+    const [designationFilterValue, setDesignationFilterValue]: any = useState(null);
     const [btnText, setBtnText]: any = useState('Save');
     const searchRef: any = useRef();
 
 
     useEffect(() => {
-        if (!isCrud) {
+        if (!isCrud && !props.location.state) {
             dispatch(listUserfuntion('user/list?limit=10&skip=0'));
             setPage(0);
         }
@@ -47,10 +48,10 @@ const Projects = () => {
     }, []);
 
     useEffect(() => {
-        if (filterValue || searchFilterValue) {
+        if (filterValue || searchFilterValue || designationFilterValue) {
             allSearch();
         }
-    }, [filterValue, searchFilterValue]);
+    }, [filterValue, searchFilterValue, designationFilterValue]);
 
     useEffect(() => {
         if (searchUserValue) {
@@ -62,10 +63,15 @@ const Projects = () => {
             }, 1000);
             debouncedFunction();
         } else if (searchUserValue === '') {
-            dispatch(searchUserfuntion('user/list?limit=10&skip=0'));
-            setPage(0);
+            allSearch();
         }
     }, [searchUserValue]);
+
+    useEffect(() => {
+        if (props.location.state) {
+            setFilterValue(props.location.state.filterValue);
+        }
+    }, [props.location]);
 
     useEffect(() => {
         let edited = [];
@@ -182,14 +188,23 @@ const Projects = () => {
         }
     };
 
+    const filterDesignationChanged = (val) => {
+        if (val) {
+            setDesignationFilterValue(val);
+        }
+    }
+
     const allSearch = () => {
         let url = '';
 
         if (filterValue) {
             url += '&inBench=' + filterValue;
         }
-        if (searchUserValue && searchUserValue !== '') {
-            url += '&search=' + searchUserValue;
+        if (searchRef.current.value && searchRef.current.value !== '') {
+            url += '&search=' + searchRef.current.value;
+        }
+        if (designationFilterValue) {
+            url += '&designation=' + designationFilterValue;
         }
         if (searchFilterValue) {
             if (searchFilterValue.length == 0) {
@@ -239,6 +254,7 @@ const Projects = () => {
         setSearchFilterValue([])
         setFilterValue('')
         setSearchUserValue('')
+        setDesignationFilterValue('');
     }
 
     let popupContent: any = null;
@@ -289,8 +305,11 @@ const Projects = () => {
                 isUser
                 searchStringValue={searchUserValue}
                 filterValue={filterValue}
+                designationValue={designationFilterValue}
+                skillValue={searchFilterValue}
                 searchString={(e) => searchUser(e)}
                 filterChanged={(val) => filterChanged(val)}
+                filterDesignationChanged={(val) => filterDesignationChanged(val)}
                 searchFilterChanged={(val) => searchFilterChanged(val)}
             ></UILayout>
             <div className="table-container">
