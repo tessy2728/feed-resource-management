@@ -38,7 +38,7 @@ const LoginComponent = () => {
                 <img src={qbLogo} alt="QBurst Logo" />
             </div>
             <div className={classes.content}>
-                <div className={[classes.item, classes.titleContainer].join(' ')}>Feed Resource Portal</div>
+                <div className={[classes.item, classes.titleContainer].join(' ')}>FEED Resource Portal</div>
                 <div className={[classes.item, classes.loginContainer].join(' ')}>
                     <div className={[classes.login, classes.shadow].join(' ')}>
                         <div className={[classes.loginBt, classes.shadow].join(' ')} onClick={handleClick}>
