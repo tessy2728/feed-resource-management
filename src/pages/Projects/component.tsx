@@ -10,7 +10,7 @@ import * as _ from 'lodash';
 import { DefaultStore } from '../../core/model/store.model';
 import { ProjectListingHeader } from '../../core/utils/projectTable';
 
-const Projects = () => {
+const Projects = (props) => {
     const [open, setOpen] = useState(false);
     const [submitted, setSubmitted] = useState(false);
     const [edit, setEdit] = useState(false);
@@ -29,7 +29,7 @@ const Projects = () => {
     const searchRef: any = useRef();
 
     useEffect(() => {
-        if (!isCrud) {
+        if (!isCrud && !props.location.state) {
             dispatch(listProject('project?limit=50&skip=0'));
         }
     }, [isCrud]);
@@ -53,6 +53,17 @@ const Projects = () => {
             allSearch();
         }
     }, [searchFilterValue, projectTypeFilter]);
+
+    useEffect(() => {
+        if (props.location.state) {
+            if (props.location.state.filterProjectType) {
+                setProjectTypeFilter(props.location.state.filterProjectType);
+            }
+            if (props.location.state.filterProjectTechnology) {
+                setSearchFilterValue([props.location.state.filterProjectTechnology])
+            }
+        }
+    }, [props.location]);
 
     useEffect(() => {
         let edited = [];
