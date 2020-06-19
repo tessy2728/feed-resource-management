@@ -36,7 +36,7 @@ const barChartOptions = {
             {
                 ticks: {
                     beginAtZero: true,
-                    stepSize: 1,
+                    stepSize: 5,
                 },
             },
         ],
@@ -158,14 +158,14 @@ const Dashboard = () => {
 
     return (
         <DashboardWrapper>
-            <Grid container direction="row" spacing={6}>
-                <Grid item lg={6} xs={12}>
+            <Grid container direction="row" spacing={6} justify="space-evenly" alignItems="flex-start">
+                <Grid item lg={5} xs={12}>
                     <Typography variant="subtitle1" color="textPrimary" component="p" className={styles.sectionHeader}>
                         Users
                     </Typography>
                     <GridWrapper>
                         <Grid container spacing={4} justify="flex-start">
-                            <Grid item xs={12} lg={5}>
+                            <Grid item xs={12} lg={6}>
                                 <Link to="/home/user-page">
                                     <OverviewCard
                                         title="Employees"
@@ -189,7 +189,7 @@ const Dashboard = () => {
                                     />
                                 </Link>
                             </Grid>
-                            <Grid item xs={12} lg={5}>
+                            <Grid item xs={12} lg={6}>
                                 <Link to={{ pathname: '/home/user-page', state: { filterValue: 'billable' } }}>
                                     <OverviewCard
                                         title="Billable"
@@ -212,7 +212,7 @@ const Dashboard = () => {
                                     />
                                 </Link>
                             </Grid>
-                            <Grid item xs={12} lg={5}>
+                            <Grid item xs={12} lg={6}>
                                 <Link to={{ pathname: '/home/user-page', state: { filterValue: 'unallocated' } }}>
                                     <OverviewCard
                                         title="Benched"
@@ -235,7 +235,7 @@ const Dashboard = () => {
                                     />
                                 </Link>
                             </Grid>
-                            <Grid item xs={12} lg={5}>
+                            <Grid item xs={12} lg={6}>
                                 <Link to={{ pathname: '/home/user-page', state: { filterValue: 'nonBillable' } }}>
                                     <OverviewCard
                                         title="Shadow"
@@ -256,7 +256,8 @@ const Dashboard = () => {
                             </Grid>
                         </Grid>
                     </GridWrapper>
-                    <Divider light className={styles.separator} />
+                </Grid>
+                <Grid item lg={5} xs={12}>
                     <Typography variant="subtitle1" color="textPrimary" component="p" className={styles.sectionHeader}>
                         Projects
                     </Typography>
@@ -265,7 +266,7 @@ const Dashboard = () => {
                             <Grid item xs={12} lg={12}>
                                 <ProjectsOverviewCardWrapper>
                                     <Grid container spacing={4}>
-                                        <Grid item lg={4}>
+                                        <Grid item lg={4} style={{ borderRight: '1px solid rgb(217,217,222)' }}>
                                             <Grid container direction="column" spacing={2}>
                                                 <Grid item lg={12}>
                                                     <Link to="/home/projects">
@@ -315,7 +316,7 @@ const Dashboard = () => {
                                                                 color="textSecondary"
                                                                 component="p"
                                                             >
-                                                                Time and material
+                                                                {` Time & material`}
                                                             </Typography>
                                                         </ContentWrapper>
                                                     </Link>
@@ -363,11 +364,11 @@ const Dashboard = () => {
                                                         key={technology}
                                                     >
                                                         <Typography variant="subtitle1" component="p">
-                                                            {technology}
+                                                            {`${technology} (${count})`}
                                                         </Typography>
                                                         <ProgressBar
                                                             barColor={technologiesThemeColors[technology]}
-                                                            value={(count / projectCount) * 100}
+                                                            value={(count / projectCount) * 100 || 0}
                                                             tooltip={`${count} / ${projectCount} projects`}
                                                         />
                                                     </Link>
@@ -380,14 +381,13 @@ const Dashboard = () => {
                         </Grid>
                     </GridWrapper>
                 </Grid>
-                <Grid item lg={5} xs={12}>
-                    <Grid container justify="space-evenly" direction="column" spacing={5}>
-                        <Grid item xs={12} lg={12} className={styles.graphWrapper}>
-                            <Bar data={barChartData} width={40} height={300} options={barChartOptions} />
-                        </Grid>
-                        <Grid item xs={12} lg={12} className={styles.graphWrapper}>
-                            <Doughnut data={doughnutChartData} width={40} height={300} options={doughnutChartOptions} />
-                        </Grid>
+                <Divider light className={styles.separator} />
+                <Grid container justify="space-evenly" direction="row" spacing={5}>
+                    <Grid item xs={12} lg={5} className={styles.graphWrapper}>
+                        <Bar data={barChartData} width={40} height={300} options={barChartOptions} />
+                    </Grid>
+                    <Grid item xs={12} lg={5} className={styles.graphWrapper}>
+                        <Doughnut data={doughnutChartData} width={40} height={300} options={doughnutChartOptions} />
                     </Grid>
                 </Grid>
             </Grid>
