@@ -4,8 +4,6 @@ import Typography from '@material-ui/core/Typography';
 import Divider from '@material-ui/core/Divider';
 import { Bar, Doughnut } from 'react-chartjs-2';
 import PersonIcon from '@material-ui/icons/Person';
-import PieChartIcon from '@material-ui/icons/PieChart';
-import EventSeaticon from '@material-ui/icons/EventSeat';
 import AssignmentIcon from '@material-ui/icons/Assignment';
 import { useDispatch, useSelector } from 'react-redux';
 import { get, find } from 'lodash';
@@ -27,7 +25,7 @@ import { DefaultStore } from '../../core/model/store.model';
 import { ReactComponent as BillableIcon } from '../../assets/img/billable.svg';
 import { ReactComponent as BenchedIcon } from '../../assets/img/benched.svg';
 import { ReactComponent as ShadowIcon } from '../../assets/img/shadow.svg';
-import { type } from 'os';
+import { Roles } from '../../components/PrivateRoutes/roles';
 
 const barChartOptions = {
     maintainAspectRatio: false,
@@ -88,6 +86,9 @@ const Dashboard = () => {
     useEffect(() => {
         dispatch(getDashboardData());
     }, []);
+
+    // TODO: load profile data to redux on initial page load
+    const profileData = JSON.parse(localStorage.getItem('Feed_portal') || '{}');
 
     const totalUsers = useSelector((state: DefaultStore) => state.dashboard.totalUsers);
 
@@ -158,14 +159,14 @@ const Dashboard = () => {
 
     return (
         <DashboardWrapper>
-            <Grid container direction="row" spacing={6}>
-                <Grid item lg={6} xs={12}>
+            <Grid container direction="row" spacing={6} justify="space-evenly" alignItems="flex-start">
+                <Grid item lg={5} xs={12}>
                     <Typography variant="subtitle1" color="textPrimary" component="p" className={styles.sectionHeader}>
                         Users
                     </Typography>
                     <GridWrapper>
                         <Grid container spacing={4} justify="flex-start">
-                            <Grid item xs={12} lg={5}>
+                            <Grid item xs={12} lg={6}>
                                 <Link to="/home/user-page">
                                     <OverviewCard
                                         title="Employees"
@@ -189,7 +190,7 @@ const Dashboard = () => {
                                     />
                                 </Link>
                             </Grid>
-                            <Grid item xs={12} lg={5}>
+                            <Grid item xs={12} lg={6}>
                                 <Link to={{ pathname: '/home/user-page', state: { filterValue: 'billable' } }}>
                                     <OverviewCard
                                         title="Billable"
@@ -212,30 +213,34 @@ const Dashboard = () => {
                                     />
                                 </Link>
                             </Grid>
-                            <Grid item xs={12} lg={5}>
-                                <Link to={{ pathname: '/home/user-page', state: { filterValue: 'unallocated' } }}>
-                                    <OverviewCard
-                                        title="Benched"
-                                        content={unallocatedUserCount}
-                                        icon={
-                                            <BenchedIcon
-                                                width={60}
-                                                height={60}
-                                                fill={dashboardColours.benched.primary}
-                                            />
-                                        }
-                                        subInfo={
-                                            <ProgressBar
-                                                barColor={dashboardColours.benched.primary}
-                                                barBackgroungColor={dashboardColours.benched.light}
-                                                value={(unallocatedUserCount / totalUsers) * 100}
-                                                tooltip={`${unallocatedUserCount} / ${totalUsers} employees`}
-                                            />
-                                        }
-                                    />
-                                </Link>
-                            </Grid>
-                            <Grid item xs={12} lg={5}>
+
+                            {/* only show benched data to Admin and manager */}
+                            {[Roles.Admin, Roles.Manager].includes(profileData.role) && (
+                                <Grid item xs={12} lg={6}>
+                                    <Link to={{ pathname: '/home/user-page', state: { filterValue: 'unallocated' } }}>
+                                        <OverviewCard
+                                            title="Benched"
+                                            content={unallocatedUserCount}
+                                            icon={
+                                                <BenchedIcon
+                                                    width={60}
+                                                    height={60}
+                                                    fill={dashboardColours.benched.primary}
+                                                />
+                                            }
+                                            subInfo={
+                                                <ProgressBar
+                                                    barColor={dashboardColours.benched.primary}
+                                                    barBackgroungColor={dashboardColours.benched.light}
+                                                    value={(unallocatedUserCount / totalUsers) * 100}
+                                                    tooltip={`${unallocatedUserCount} / ${totalUsers} employees`}
+                                                />
+                                            }
+                                        />
+                                    </Link>
+                                </Grid>
+                            )}
+                            <Grid item xs={12} lg={6}>
                                 <Link to={{ pathname: '/home/user-page', state: { filterValue: 'nonBillable' } }}>
                                     <OverviewCard
                                         title="Shadow"
@@ -256,7 +261,8 @@ const Dashboard = () => {
                             </Grid>
                         </Grid>
                     </GridWrapper>
-                    <Divider light className={styles.separator} />
+                </Grid>
+                <Grid item lg={5} xs={12}>
                     <Typography variant="subtitle1" color="textPrimary" component="p" className={styles.sectionHeader}>
                         Projects
                     </Typography>
@@ -265,7 +271,7 @@ const Dashboard = () => {
                             <Grid item xs={12} lg={12}>
                                 <ProjectsOverviewCardWrapper>
                                     <Grid container spacing={4}>
-                                        <Grid item lg={4}>
+                                        <Grid item lg={4} style={{ borderRight: '1px solid rgb(217,217,222)' }}>
                                             <Grid container direction="column" spacing={2}>
                                                 <Grid item lg={12}>
                                                     <Link to="/home/projects">
@@ -315,7 +321,7 @@ const Dashboard = () => {
                                                                 color="textSecondary"
                                                                 component="p"
                                                             >
-                                                                Time and material
+                                                                {` Time & material`}
                                                             </Typography>
                                                         </ContentWrapper>
                                                     </Link>
@@ -363,11 +369,11 @@ const Dashboard = () => {
                                                         key={technology}
                                                     >
                                                         <Typography variant="subtitle1" component="p">
-                                                            {technology}
+                                                            {`${technology} (${count})`}
                                                         </Typography>
                                                         <ProgressBar
                                                             barColor={technologiesThemeColors[technology]}
-                                                            value={(count / projectCount) * 100}
+                                                            value={(count / projectCount) * 100 || 0}
                                                             tooltip={`${count} / ${projectCount} projects`}
                                                         />
                                                     </Link>
@@ -380,14 +386,13 @@ const Dashboard = () => {
                         </Grid>
                     </GridWrapper>
                 </Grid>
-                <Grid item lg={5} xs={12}>
-                    <Grid container justify="space-evenly" direction="column" spacing={5}>
-                        <Grid item xs={12} lg={12} className={styles.graphWrapper}>
-                            <Bar data={barChartData} width={40} height={300} options={barChartOptions} />
-                        </Grid>
-                        <Grid item xs={12} lg={12} className={styles.graphWrapper}>
-                            <Doughnut data={doughnutChartData} width={40} height={300} options={doughnutChartOptions} />
-                        </Grid>
+                <Divider light className={styles.separator} />
+                <Grid container justify="space-evenly" direction="row" spacing={5}>
+                    <Grid item xs={12} lg={5} className={styles.graphWrapper}>
+                        <Bar data={barChartData} width={40} height={300} options={barChartOptions} />
+                    </Grid>
+                    <Grid item xs={12} lg={5} className={styles.graphWrapper}>
+                        <Doughnut data={doughnutChartData} width={40} height={300} options={doughnutChartOptions} />
                     </Grid>
                 </Grid>
             </Grid>

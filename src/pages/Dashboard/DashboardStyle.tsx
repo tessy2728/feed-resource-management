@@ -50,7 +50,7 @@ export const useStyles = makeStyles({
     },
     separator: {
         width: '100%',
-        margin: '70px 0',
+        margin: '20px 0',
     },
     graphWrapper: {
         boxShadow: '0 1px 4px 0 rgba(0,0,0,.14)',
