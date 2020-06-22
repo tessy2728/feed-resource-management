@@ -33,7 +33,6 @@ const Projects = (props) => {
     const [btnText, setBtnText]: any = useState('Save');
     const searchRef: any = useRef();
 
-
     useEffect(() => {
         if (!isCrud && !props.location.state) {
             dispatch(listUserfuntion('user/list?limit=10&skip=0'));
@@ -117,8 +116,8 @@ const Projects = (props) => {
     };
 
     const togglePopup = (value) => {
-        setAddProject(false);
         setOpen(value);
+        setAddProject(false);
         setSubmitted(false);
         setEdit(false);
         setInitialState([]);
@@ -130,8 +129,8 @@ const Projects = (props) => {
 
     const submit = async (value) => {
         if (deleteConfirmationId) {
-        await dispatch(deleteUserfuntion('user/remove', deleteConfirmationId));
-        togglePopup(false);
+            await dispatch(deleteUserfuntion('user/remove', deleteConfirmationId));
+            togglePopup(false);
         }
         setSubmitted(true);
     };
@@ -192,9 +191,9 @@ const Projects = (props) => {
         if (val) {
             setDesignationFilterValue(val);
         }
-    }
+    };
 
-    const allSearch = () => {
+    const allSearch = (page: any = null) => {
         let url = '';
 
         if (filterValue) {
@@ -213,13 +212,18 @@ const Projects = (props) => {
                 url += '&skill=' + arrStr;
             }
         }
-        dispatch(searchUserfuntion('user/list?limit=10&skip=0' + url));
-        setPage(0);
+        if (page) {
+            dispatch(listUserfuntion('user/list?limit=10&skip=' + page * 10 + url));
+        } else {
+            dispatch(searchUserfuntion('user/list?limit=10&skip=0' + url));
+            setPage(0);
+        }
     };
 
     const changePage = (page) => {
         if (usersList.length < totalCount) {
-            dispatch(listUserfuntion('user/list?limit=10&skip=' + page * 10));
+            // dispatch(listUserfuntion('user/list?limit=10&skip=' + page * 10));
+            allSearch(page);
         }
     };
 
@@ -242,20 +246,19 @@ const Projects = (props) => {
             data.diffDays = diffDays;
         }
         // data.projects = data.projects.map((data) => data.project.projectName).join(', ');
-        data.projects = data.projects.map((item) => 
-            (item.project.projectName + ' (' + item.userType + ')  ,').split(',').join('')
-        )
-
+        data.projects = data.projects.map((item) =>
+            (item.project.projectName + ' (' + item.userType + ')  ,').split(',').join(''),
+        );
 
         return data;
     };
 
     const clearFilters = () => {
-        setSearchFilterValue([])
-        setFilterValue('')
-        setSearchUserValue('')
+        setSearchFilterValue([]);
+        setFilterValue('');
+        setSearchUserValue('');
         setDesignationFilterValue('');
-    }
+    };
 
     let popupContent: any = null;
     let heading: any = null;
@@ -277,8 +280,8 @@ const Projects = (props) => {
         popupContent = <UserDetail initialState={initialState} toggleDialogBox={togglePopup}></UserDetail>;
     } else if (deleteConfirmationId) {
         heading = 'Delete Confirmation';
-        popupContent = 'Are you sure you want to delete user ' + initialState.fullName + ' ?'
-    } else {
+        popupContent = 'Are you sure you want to delete user ' + initialState.fullName + ' ?';
+    } else if (open) {
         heading = 'Add User';
         if (edit) {
             heading = 'Edit User';
@@ -292,6 +295,8 @@ const Projects = (props) => {
                 toggleDialogBox={togglePopup}
             ></AddUser>
         );
+    } else if (!open) {
+        popupContent = null;
     }
 
     return (

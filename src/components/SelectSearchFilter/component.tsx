@@ -12,7 +12,7 @@ const selectSearchFilter = (props) => {
             <div className="searchable-select">
                 <AutoCompleteChip
                     onChange={(item) => {
-                        {props.searchTag(item.map(e => e.tag))}
+                        {props.searchTag(item.map(e => e.tag ? e.tag: e))}
                     }}
                     classTag='tags-filter'
                     tagPlaceHolder="Filter skills"

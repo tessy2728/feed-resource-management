@@ -284,3 +284,14 @@ circle {
     color: #fff;
     text-align: left !important;
 }
+
+.no-data-para {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+    padding: 20px !important;
+    text-align: center !important;
+}
+.form-disabled {
+    pointer-events: none;
+}
