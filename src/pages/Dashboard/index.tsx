@@ -1,10 +1,13 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState, useRef } from 'react';
 import Grid from '@material-ui/core/Grid';
 import Typography from '@material-ui/core/Typography';
 import Divider from '@material-ui/core/Divider';
 import { Bar, Doughnut } from 'react-chartjs-2';
 import PersonIcon from '@material-ui/icons/Person';
 import AssignmentIcon from '@material-ui/icons/Assignment';
+import Select from '@material-ui/core/Select';
+import MenuItem from '@material-ui/core/MenuItem';
+import CircularProgress from '@material-ui/core/CircularProgress';
 import { useDispatch, useSelector } from 'react-redux';
 import { get, find } from 'lodash';
 import { Link } from 'react-router-dom';
@@ -17,10 +20,10 @@ import {
     ContentWrapper,
     useStyles,
 } from './DashboardStyle';
-import { getDashboardData } from '../../slices/dashboardSlice';
+import { getDashboardData, getEmployeeSplitUp, getBenchedEmployeeSplitUp } from '../../slices/dashboardSlice';
 import OverviewCard from './OverviewCard';
 import ProgressBar from './ProgressBar';
-import { colours as technologiesThemeColors } from '../../core/utils/tagColors';
+import { colours as technologiesThemeColors, DESIGNATION_COLOR_MAP } from '../../core/utils/tagColors';
 import { DefaultStore } from '../../core/model/store.model';
 import { ReactComponent as BillableIcon } from '../../assets/img/billable.svg';
 import { ReactComponent as BenchedIcon } from '../../assets/img/benched.svg';
@@ -28,7 +31,7 @@ import { ReactComponent as ShadowIcon } from '../../assets/img/shadow.svg';
 import { Roles } from '../../components/PrivateRoutes/roles';
 
 const barChartOptions = {
-    maintainAspectRatio: false,
+    maintainAspectRatio: true,
     scales: {
         yAxes: [
             {
@@ -39,10 +42,6 @@ const barChartOptions = {
             },
         ],
     },
-    title: {
-        display: true,
-        text: 'Employees by skills',
-    },
     legend: {
         display: false,
     },
@@ -50,11 +49,7 @@ const barChartOptions = {
 
 const doughnutChartOptions = {
     cutoutPercentage: 70,
-    maintainAspectRatio: false,
-    title: {
-        display: true,
-        text: 'Benched employees by skills',
-    },
+    maintainAspectRatio: true,
 };
 
 const dashboardColours = {
@@ -78,8 +73,16 @@ const dashboardColours = {
 
 const technologies = Object.keys(technologiesThemeColors);
 
+const technologiesThemeArray = Object.values(technologiesThemeColors);
+
+const designations = Object.keys(DESIGNATION_COLOR_MAP);
+
+const designationsThemeArray = Object.values(DESIGNATION_COLOR_MAP);
+
 const Dashboard = () => {
     const styles = useStyles({});
+
+    const [chartFilters, setChartFilters] = useState({ employeesChart: 'skill', benchedEmployeesChart: 'skill' });
 
     const dispatch = useDispatch();
 
@@ -116,46 +119,125 @@ const Dashboard = () => {
 
     const projectTechnologyCount = useSelector((state: DefaultStore) => state.dashboard.projectTechnologyCount);
 
-    const technologiesThemeArray = useMemo(
-        () => technologies.map((technology) => technologiesThemeColors[technology]),
-        [technologies],
+    const splittedUserDesignationCount = useSelector(
+        (state: DefaultStore) => state.dashboard.splittedUserDesignationCount,
     );
 
-    const allocatedCount: Array<number> = [],
-        unallocatedCount: Array<number> = [];
+    const benchedEmployeeDesignationCount = useSelector(
+        (state: DefaultStore) => state.dashboard.benchedEmployeeDesignationCount,
+    );
 
-    //parse data from api for graphs
-    technologies.forEach((skill: string) => {
-        allocatedCount.push(parseInt(get(find(splittedUserSkillCount, { skill }), 'count', 0) || undefined));
-        unallocatedCount.push(
-            parseInt(get(find(splittedUnAllocatedUserSkillCount, { skill }), 'count', 0) || undefined),
-        );
-    });
+    const employeeSplitUpLoading = useSelector((state: DefaultStore) => state.dashboard.employeeSplitUpLoading);
 
-    const barChartData = {
-        labels: technologies,
-        datasets: [
-            {
-                backgroundColor: technologiesThemeArray,
-                barThickness: 20,
-                categoryPercentage: 0.4,
-                data: allocatedCount,
-            },
-        ],
+    const benchedEmployeeSplitUpLoading = useSelector(
+        (state: DefaultStore) => state.dashboard.benchedEmployeeSplitUpLoading,
+    );
+
+    const getProcessedData = (base: Array<string> = [], rawData, filter) =>
+        base.map((elem) => parseInt(get(find(rawData, { [filter]: elem }), 'count', 0) || undefined));
+
+    const getEmployeeChartData = () => {
+        let data: Array<number> = [],
+            labels,
+            backgroundColor;
+        switch (chartFilters.employeesChart) {
+            case 'skill': {
+                data = getProcessedData(technologies, splittedUserSkillCount, 'skill');
+                labels = technologies;
+                backgroundColor = technologiesThemeArray;
+                break;
+            }
+            case 'designation': {
+                data = getProcessedData(designations, splittedUserDesignationCount, 'designation');
+                labels = designations;
+                backgroundColor = designationsThemeArray;
+                break;
+            }
+        }
+        return {
+            labels,
+            datasets: [
+                {
+                    backgroundColor,
+                    barThickness: 20,
+                    categoryPercentage: 0.4,
+                    data,
+                },
+            ],
+        };
     };
 
-    const doughnutChartData = {
-        datasets: [
-            {
-                backgroundColor: technologiesThemeArray,
-                data: unallocatedCount,
-            },
-        ],
-        // These labels appear in the legend and in the tooltips when hovering different arcs
-        labels: technologies,
+    const getBenchedEmployeeChartData = () => {
+        let data: Array<number> = [],
+            labels,
+            backgroundColor;
+        switch (chartFilters.benchedEmployeesChart) {
+            case 'skill': {
+                data = getProcessedData(technologies, splittedUnAllocatedUserSkillCount, 'skill');
+                labels = technologies;
+                backgroundColor = technologiesThemeArray;
+                break;
+            }
+            case 'designation': {
+                data = getProcessedData(designations, benchedEmployeeDesignationCount, 'designation');
+                labels = designations;
+                backgroundColor = designationsThemeArray;
+                break;
+            }
+        }
+        return {
+            datasets: [
+                {
+                    backgroundColor,
+                    data,
+                },
+            ],
+            // These labels appear in the legend and in the tooltips when hovering different arcs
+            labels,
+        };
+    };
+
+    const handleChartFilterChange = (e) => {
+        setChartFilters({ ...chartFilters, [e.target.name]: e.target.value });
+        switch (e.target.name) {
+            case 'employeesChart':
+                dispatch(getEmployeeSplitUp(e.target.value));
+                break;
+            case 'benchedEmployeesChart':
+                dispatch(getBenchedEmployeeSplitUp(e.target.value));
+                break;
+        }
     };
 
     const getProjectTypeCount = (type: 'TM' | 'FC') => get(find(projectTypeCount, { projectType: type }), 'count', 0);
+
+    const renderChartFilterOptions = (chart: 'employeesChart' | 'benchedEmployeesChart') => {
+        const options = [
+            { slug: 'skill', label: 'Skill' },
+            { slug: 'designation', label: 'Designation' },
+        ];
+        return (
+            <div>
+                <Typography
+                    variant="subtitle1"
+                    component="span"
+                    color="textSecondary"
+                    className={styles.chartFilterText}
+                >
+                    By:
+                </Typography>
+                <span>
+                    <Select value={chartFilters[chart]} onChange={handleChartFilterChange} label="Filter" name={chart}>
+                        {options.map((option) => (
+                            <MenuItem key={option.slug} value={option.slug}>
+                                {option.label}
+                            </MenuItem>
+                        ))}
+                    </Select>
+                </span>
+            </div>
+        );
+    };
 
     return (
         <DashboardWrapper>
@@ -389,14 +471,48 @@ const Dashboard = () => {
                 <Divider light className={styles.separator} />
                 <Grid container justify="space-evenly" direction="row" spacing={5}>
                     <Grid item xs={12} lg={5} className={styles.graphWrapper}>
-                        <Bar data={barChartData} width={40} height={300} options={barChartOptions} />
+                        <Grid container justify="space-between" direction="row">
+                            <Grid item>
+                                <Typography variant="subtitle1" component="p" color="textSecondary">
+                                    Employees
+                                </Typography>
+                            </Grid>
+                            <Grid item>{renderChartFilterOptions('employeesChart')}</Grid>
+                        </Grid>
+                        {employeeSplitUpLoading ? (
+                            <div className={styles.chartLoaderWrapper}>
+                                <CircularProgress />
+                            </div>
+                        ) : (
+                            <Bar data={getEmployeeChartData()} width={40} height={20} options={barChartOptions} />
+                        )}
                     </Grid>
                     <Grid item xs={12} lg={5} className={styles.graphWrapper}>
-                        <Doughnut data={doughnutChartData} width={40} height={300} options={doughnutChartOptions} />
+                        <Grid container justify="space-between" direction="row" alignItems="center">
+                            <Grid item>
+                                <Typography variant="subtitle1" component="p" color="textSecondary">
+                                    Benched Employees
+                                </Typography>
+                            </Grid>
+                            <Grid item>{renderChartFilterOptions('benchedEmployeesChart')}</Grid>
+                        </Grid>
+                        {benchedEmployeeSplitUpLoading ? (
+                            <div className={styles.chartLoaderWrapper}>
+                                <CircularProgress />
+                            </div>
+                        ) : (
+                            <Doughnut
+                                data={getBenchedEmployeeChartData()}
+                                width={40}
+                                height={20}
+                                options={doughnutChartOptions}
+                            />
+                        )}
                     </Grid>
                 </Grid>
             </Grid>
         </DashboardWrapper>
     );
 };
+
 export default Dashboard;

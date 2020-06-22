@@ -79,6 +79,15 @@ export const useStyles = makeStyles({
             cursor: 'pointer',
         },
     },
+    chartFilterText: {
+        marginRight: '5px',
+    },
+    chartLoaderWrapper: {
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        height: '100%',
+    },
 });
 
 type SparkLineProps = {
