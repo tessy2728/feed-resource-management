@@ -71,6 +71,7 @@ interface PopupProps {
     heading: string;
     children: any;
     btnText?: string;
+    view?: boolean;
 }
 
 const CustomizedDialogs = (props: PopupProps) => {
@@ -120,9 +121,11 @@ const CustomizedDialogs = (props: PopupProps) => {
                             <Button type="button" onClick={handleClose}>
                                 Cancel
                             </Button>
-                            <Button type="button" onClick={handleSubmit} className="primaryButton">
-                                {props.btnText}
-                            </Button>
+                            {!props.view ? (
+                                <Button type="button" onClick={handleSubmit} className="primaryButton">
+                                    {props.btnText}
+                                </Button>
+                            ) : null}
                         </React.Fragment>
                     ) : null}
                 </DialogActions>

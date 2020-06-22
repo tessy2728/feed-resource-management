@@ -234,192 +234,203 @@ const FriendList = (props) => {
                     setFieldTouched,
                 }) => (
                     <Form>
-                        <FieldArray
-                            name="resources"
-                            render={(arrayHelpers) => {
-                                return (
-                                    <div className="modal-body-content">
-                                        <div className="row">
-                                            <div className="col-6 col-xs-12">
-                                                <label>Name</label>
-                                            </div>
-                                            <div className="col-3 col-xs-12">
-                                                <label>Type</label>
-                                            </div>
-                                        </div>
-                                        <div className="row">
-                                            <div className="col-6 col-xs-12">
-                                                <Field
-                                                    type="text"
-                                                    placeholder="Name"
-                                                    name="projectName"
-                                                    className={errors.projectName && submitted ? 'input-danger' : ''}
-                                                />
-                                            </div>
-                                            <div className="col-3 col-xs-12">
-                                                <Field
-                                                    disabled={props.edit}
-                                                    as="select"
-                                                    className={
-                                                        errors.projectType && submitted
-                                                            ? 'input-danger mySelect'
-                                                            : 'mySelect'
-                                                    }
-                                                    placeholder="Select Type"
-                                                    value={values.projectType}
-                                                    onChange={(e) => {
-                                                        handleChange(e);
-                                                        handleSelectChange(e);
-                                                    }}
-                                                    name="projectType"
-                                                >
-                                                    <option value="" disabled>
-                                                        Select type
-                                                    </option>
-                                                    <option value="TM">Time & Material</option>
-                                                    <option value="FC">Fixed Cost</option>
-                                                </Field>
-                                            </div>
-                                            <div className="col-3">
-                                                <div>
-                                                    <button
-                                                        type="button"
-                                                        disabled={values.projectType !== 'TM'}
-                                                        className={classes.btn_add + ' btn_add'}
-                                                        onClick={() => {
-                                                            arrayHelpers.push({
-                                                                userId: '',
-                                                                userType: 'billable',
-                                                            });
-                                                            setButtonClicked(true);
-                                                        }}
-                                                    >
-                                                        Add Employees
-                                                    </button>
+                        <fieldset className={props.view ? 'form-disabled' : ''}>
+                            <FieldArray
+                                name="resources"
+                                render={(arrayHelpers) => {
+                                    return (
+                                        <div className="modal-body-content">
+                                            <div className="row">
+                                                <div className="col-6 col-xs-12">
+                                                    <label>Name</label>
+                                                </div>
+                                                <div className="col-3 col-xs-12">
+                                                    <label>Type</label>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <div className="row">
-                                            <div className="col-12">
-                                                <label>Description</label>
+                                            <div className="row">
+                                                <div className="col-6 col-xs-12">
+                                                    <Field
+                                                        type="text"
+                                                        placeholder="Name"
+                                                        name="projectName"
+                                                        className={
+                                                            errors.projectName && submitted ? 'input-danger' : ''
+                                                        }
+                                                    />
+                                                </div>
+                                                <div className="col-3 col-xs-12">
+                                                    <Field
+                                                        disabled={props.edit}
+                                                        as="select"
+                                                        className={
+                                                            errors.projectType && submitted
+                                                                ? 'input-danger mySelect'
+                                                                : 'mySelect'
+                                                        }
+                                                        placeholder="Select Type"
+                                                        value={values.projectType}
+                                                        onChange={(e) => {
+                                                            handleChange(e);
+                                                            handleSelectChange(e);
+                                                        }}
+                                                        name="projectType"
+                                                    >
+                                                        <option value="" disabled>
+                                                            Select type
+                                                        </option>
+                                                        <option value="TM">Time & Material</option>
+                                                        <option value="FC">Fixed Cost</option>
+                                                    </Field>
+                                                </div>
+                                                <div className="col-3">
+                                                    <div>
+                                                        <button
+                                                            type="button"
+                                                            disabled={values.projectType !== 'TM'}
+                                                            className={classes.btn_add + ' btn_add'}
+                                                            onClick={() => {
+                                                                arrayHelpers.push({
+                                                                    userId: '',
+                                                                    userType: 'billable',
+                                                                });
+                                                                setButtonClicked(true);
+                                                            }}
+                                                        >
+                                                            Add Employees
+                                                        </button>
+                                                    </div>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div className="row">
-                                            <div className="col-12">
-                                                <Field
-                                                    component="textarea"
-                                                    placeholder="Enter Description"
-                                                    name="details"
-                                                    className={errors.details && submitted ? 'input-danger' : ''}
-                                                />
+                                            <div className="row">
+                                                <div className="col-12">
+                                                    <label>Description</label>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div className="row">
-                                            <div className="col-12">
-                                                <label>Technologies</label>
+                                            <div className="row">
+                                                <div className="col-12">
+                                                    <Field
+                                                        component="textarea"
+                                                        placeholder="Enter Description"
+                                                        name="details"
+                                                        className={errors.details && submitted ? 'input-danger' : ''}
+                                                    />
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div className="row">
-                                            <div className="col-12">
-                                                <AutoCompleteChip
-                                                    onChange={(e) => {
-                                                        setFieldTouched(`technology`, true);
-                                                        setFieldValue(`technology`, e);
-                                                    }}
-                                                    onDelete={(id) => setRemoveTag([...removeTag, id])}
-                                                    value={values.technology || []}
-                                                />
+                                            <div className="row">
+                                                <div className="col-12">
+                                                    <label>Technologies</label>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div>
-                                            {values.resources &&
-                                            values.resources.length > 0 &&
-                                            (buttonClicked || edit) &&
-                                            values.projectType === 'TM' ? (
-                                                values.resources.map((_emp: any, index) => {
-                                                    return (
-                                                        <div key={`${_emp.userId} ${String(index)}`}>
-                                                            <div className="row pt-3">
-                                                                <div className="col-6 col-xs-12">
-                                                                    <label>Employee Name </label>
+                                            <div className="row">
+                                                <div className="col-12">
+                                                    <AutoCompleteChip
+                                                        onChange={(e) => {
+                                                            setFieldTouched(`technology`, true);
+                                                            setFieldValue(`technology`, e);
+                                                        }}
+                                                        onDelete={(id) => setRemoveTag([...removeTag, id])}
+                                                        value={values.technology || []}
+                                                    />
+                                                </div>
+                                            </div>
+                                            <div>
+                                                {values.resources &&
+                                                values.resources.length > 0 &&
+                                                (buttonClicked || edit) && !props.view &&
+                                                values.projectType === 'TM' ? (
+                                                    values.resources.map((_emp: any, index) => {
+                                                        return (
+                                                            <div key={`${_emp.userId} ${String(index)}`}>
+                                                                <div className="row pt-3">
+                                                                    <div className="col-6 col-xs-12">
+                                                                        <label>Employee Name </label>
+                                                                    </div>
+                                                                    <div className="col-3 col-xs-12">
+                                                                        <label>Billable</label>
+                                                                    </div>
                                                                 </div>
-                                                                <div className="col-3 col-xs-12">
-                                                                    <label>Billable</label>
-                                                                </div>
-                                                            </div>
-                                                            <div className="row">
-                                                                <div className={props.edit && _emp.id ? 'pointer-disabled col-6': 'col-6'}>
-                                                                    <AutoComplete
-                                                                        errors={
-                                                                            `errors.resources[${index}].userId` &&
-                                                                            submitted
-                                                                        }
-                                                                        onChange={(e) => {
-                                                                            setFieldTouched(
-                                                                                `resources[${index}].userId`,
-                                                                                true,
-                                                                            );
-                                                                            setFieldValue(
-                                                                                `resources[${index}].userDetails`,
-                                                                                e,
-                                                                            );
-                                                                            setFieldValue(
-                                                                                `resources[${index}].userId`,
-                                                                                e.id,
-                                                                            );
-                                                                        }}
-                                                                        defaultValue={
-                                                                            values.resources[index].id
-                                                                                ? values.resources[index]
-                                                                                : values.resources[index].userDetails ||
-                                                                                  ''
-                                                                        }
-                                                                    ></AutoComplete>
-                                                                </div>
-                                                                <div className="col-3">
-                                                                    <Field
-                                                                        as="select"
+                                                                <div className="row">
+                                                                    <div
                                                                         className={
-                                                                            `errors.resources[${index}].userType` &&
-                                                                            submitted
-                                                                                ? 'input-danger mySelect'
-                                                                                : 'mySelect'
+                                                                            props.edit && _emp.id
+                                                                                ? 'pointer-disabled col-6'
+                                                                                : 'col-6'
                                                                         }
-                                                                        placeholder="Billable"
-                                                                        name={`resources[${index}].userType`}
                                                                     >
-                                                                        <option value="billable">Yes</option>
-                                                                        <option value="nonBillable">No</option>
-                                                                    </Field>
-                                                                </div>
-                                                                <div className="col-3">
-                                                                    <div className="">
-                                                                        <button
-                                                                            type="button"
-                                                                            className={classes.btn_remove + ' btn'}
-                                                                            onClick={() => {
-                                                                                addRemoved(values.resources[index]);
-                                                                                arrayHelpers.remove(index);
+                                                                        <AutoComplete
+                                                                            errors={
+                                                                                `errors.resources[${index}].userId` &&
+                                                                                submitted
+                                                                            }
+                                                                            onChange={(e) => {
+                                                                                setFieldTouched(
+                                                                                    `resources[${index}].userId`,
+                                                                                    true,
+                                                                                );
+                                                                                setFieldValue(
+                                                                                    `resources[${index}].userDetails`,
+                                                                                    e,
+                                                                                );
+                                                                                setFieldValue(
+                                                                                    `resources[${index}].userId`,
+                                                                                    e.id,
+                                                                                );
                                                                             }}
+                                                                            defaultValue={
+                                                                                values.resources[index].id
+                                                                                    ? values.resources[index]
+                                                                                    : values.resources[index]
+                                                                                          .userDetails || ''
+                                                                            }
+                                                                        ></AutoComplete>
+                                                                    </div>
+                                                                    <div className="col-3">
+                                                                        <Field
+                                                                            type="hidden"
+                                                                            as="select"
+                                                                            className={
+                                                                                `errors.resources[${index}].userType` &&
+                                                                                submitted
+                                                                                    ? 'input-danger mySelect'
+                                                                                    : 'mySelect'
+                                                                            }
+                                                                            placeholder="Billable"
+                                                                            name={`resources[${index}].userType`}
                                                                         >
-                                                                            <HighlightOffRoundedIcon
-                                                                                className={classes.removeIcon}
-                                                                            ></HighlightOffRoundedIcon>
-                                                                        </button>
+                                                                            <option value="billable">Yes</option>
+                                                                            <option value="nonBillable">No</option>
+                                                                        </Field>
+                                                                    </div>
+                                                                    <div className="col-3">
+                                                                        <div className="">
+                                                                            <button
+                                                                                type="button"
+                                                                                className={classes.btn_remove + ' btn'}
+                                                                                onClick={() => {
+                                                                                    addRemoved(values.resources[index]);
+                                                                                    arrayHelpers.remove(index);
+                                                                                }}
+                                                                            >
+                                                                                <HighlightOffRoundedIcon
+                                                                                    className={classes.removeIcon}
+                                                                                ></HighlightOffRoundedIcon>
+                                                                            </button>
+                                                                        </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                    );
-                                                })
-                                            ) : (
-                                                <div></div>
-                                            )}
+                                                        );
+                                                    })
+                                                ) : (
+                                                    <div></div>
+                                                )}
+                                            </div>
                                         </div>
-                                    </div>
-                                );
-                            }}
-                        />
+                                    );
+                                }}
+                            />
+                        </fieldset>
                     </Form>
                 )}
             </Formik>

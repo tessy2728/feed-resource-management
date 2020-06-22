@@ -14,6 +14,7 @@ const Projects = (props) => {
     const [open, setOpen] = useState(false);
     const [submitted, setSubmitted] = useState(false);
     const [edit, setEdit] = useState(false);
+    const [view, setView] = useState(false);
     const [initialState, setInitialState]: any = useState([]);
     const dispatch = useDispatch();
     const projectsList = useSelector((state: DefaultStore) => state.projectCrud.projects);
@@ -104,10 +105,11 @@ const Projects = (props) => {
         setSubmitted(true);
     };
 
-    const editData = async (data) => {
+    const editData = async (data, view=false) => {
         const response: any = await dispatch(getProjectDetails('project/' + data.id));
         setOpen(true);
         setEdit(true);
+        setView(view);
         setInitialState(response);
     };
 
@@ -193,6 +195,7 @@ const Projects = (props) => {
             <AddProject
                 submitted={submitted}
                 edit={edit}
+                view={view}
                 initialState={initialState}
                 submitError={errorSubmit}
                 toggleDialogBox={togglePopup}
@@ -221,9 +224,10 @@ const Projects = (props) => {
                     tableheader={ProjectListingHeader}
                     tableData={rows}
                     totalCount={totalCount}
+                    isProject
                     page={page}
                     setPage={setPage}
-                    editModal={(data) => editData(data)}
+                    editModal={(data, view=false) => editData(data, view)}
                     deleteModal={(data) => deleteData(data)}
                     changePage={(page) => changePage(page)}
                 ></ProjectTable>
@@ -233,6 +237,7 @@ const Projects = (props) => {
                 toggleDialogBox={togglePopup}
                 btnText={btnText}
                 showSave={true}
+                view={view}
                 handleSubmit={submit}
                 heading={heading}
                 width={width}
