@@ -295,3 +295,9 @@ circle {
 .form-disabled {
     pointer-events: none;
 }
+
+.table-content {
+    height: 70vh;
+    overflow: hidden;
+    overflow-y: scroll;
+}

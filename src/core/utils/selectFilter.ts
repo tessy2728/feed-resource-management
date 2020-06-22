@@ -21,6 +21,14 @@ export const BenchFilterSelect = [
     },
 ];
 
+
+export const BENCHSTATUS = {
+    billable: 'Billable',
+    nonBillable: 'Shadow',
+    unallocated: 'Bench',
+}
+
+
 export const DesignationFilter = [
     {
         value: '',

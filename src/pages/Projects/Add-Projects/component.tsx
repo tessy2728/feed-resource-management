@@ -61,7 +61,7 @@ const FriendList = (props) => {
     const [existingTag, setExistingTag]: any = useState([]);
     const [initialValues, setInitialValues] = useState({
         projectName: '',
-        projectType: '',
+        projectType: 'TM',
         details: '',
         technology: [],
         resources: [] as any,
@@ -174,12 +174,15 @@ const FriendList = (props) => {
             });
         }
         if (values.values.resources && values.values.resources.length) {
+            let newArray: any = [];
             values.values.resources.map((item, ind) => {
                 if (!item.id) {
-                    setnewResource([...newResource, values.values.resources[ind]]);
+                    newArray.push(values.values.resources[ind])
+                    // setnewResource([...newResource, values.values.resources[ind]]);
                     // setnewResource(newResource => [...newResource, values.values.resources[ind]]);
                 }
             });
+            setnewResource(newArray);
         }
     };
 
@@ -287,7 +290,6 @@ const FriendList = (props) => {
                                                     <div>
                                                         <button
                                                             type="button"
-                                                            disabled={values.projectType !== 'TM'}
                                                             className={classes.btn_add + ' btn_add'}
                                                             onClick={() => {
                                                                 arrayHelpers.push({
@@ -337,8 +339,7 @@ const FriendList = (props) => {
                                             <div>
                                                 {values.resources &&
                                                 values.resources.length > 0 &&
-                                                (buttonClicked || edit) && !props.view &&
-                                                values.projectType === 'TM' ? (
+                                                (buttonClicked || edit) && !props.view ? (
                                                     values.resources.map((_emp: any, index) => {
                                                         return (
                                                             <div key={`${_emp.userId} ${String(index)}`}>
