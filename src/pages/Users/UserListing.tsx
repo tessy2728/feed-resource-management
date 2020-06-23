@@ -11,6 +11,8 @@ import * as _ from 'lodash';
 import { UserListingHeader } from '../../core/utils/projectTable';
 import UserProject from '../User-Project/component';
 import UserDetail from '../User-Details/component';
+import { PaginationConstant } from '../../core/utils/paginationConstant';
+import { BENCHSTATUS } from '../../core/utils/selectFilter';
 
 const Projects = (props) => {
     const [open, setOpen] = useState(false);
@@ -32,11 +34,12 @@ const Projects = (props) => {
     const [designationFilterValue, setDesignationFilterValue]: any = useState(null);
     const [btnText, setBtnText]: any = useState('Save');
     const searchRef: any = useRef();
-
     useEffect(() => {
-        if (!isCrud && !props.location.state) {
-            dispatch(listUserfuntion('user/list?limit=10&skip=0'));
-            setPage(0);
+        if (!isCrud) {
+            // dispatch(listUserfuntion('user/list?limit=10&skip=0'));
+            // setPage(0);
+            // clearFilters();
+            allSearch(0, true);
         }
     }, [isCrud]);
 
@@ -70,7 +73,7 @@ const Projects = (props) => {
         if (props.location.state) {
             setFilterValue(props.location.state.filterValue);
         }
-    }, [props.location]);
+    }, []);
 
     useEffect(() => {
         let edited = [];
@@ -81,7 +84,14 @@ const Projects = (props) => {
                     item.qbId,
                     item.fullName,
                     item.email,
-                    item.projects.map((data) => data.project.projectName).join(', '),
+                    item.projects.length
+                        ? item.projects.map((data) =>
+                              (data.project.projectName + ' (' + BENCHSTATUS[data.userType] + ')  ,')
+                                  .split(',')
+                                  .join(''),
+                          )
+                        : '_',
+                        // item.projects.map((data) => data.project.projectName).join(', '),
                     item.userSkills.map((user) => {
                         const tagDetail = {
                             id: user.skill.id,
@@ -193,7 +203,7 @@ const Projects = (props) => {
         }
     };
 
-    const allSearch = (page: any = null) => {
+    const allSearch = (page: any = null, crud = false) => {
         let url = '';
 
         if (filterValue) {
@@ -213,15 +223,21 @@ const Projects = (props) => {
             }
         }
         if (page) {
-            dispatch(listUserfuntion('user/list?limit=10&skip=' + page * 10 + url));
+            dispatch(
+                listUserfuntion(
+                    'user/list?limit=' + PaginationConstant.user + '&skip=' + page * PaginationConstant.user + url,
+                ),
+            );
+        } else if (crud) {
+            dispatch(listUserfuntion('user/list?limit=' + PaginationConstant.user + '&skip=0' + url));
         } else {
-            dispatch(searchUserfuntion('user/list?limit=10&skip=0' + url));
+            dispatch(searchUserfuntion('user/list?limit=' + PaginationConstant.user + '&skip=0' + url));
             setPage(0);
         }
     };
 
     const changePage = (page) => {
-        if (usersList.length < totalCount) {
+        if (usersList.length <= page * PaginationConstant.user) {
             // dispatch(listUserfuntion('user/list?limit=10&skip=' + page * 10));
             allSearch(page);
         }

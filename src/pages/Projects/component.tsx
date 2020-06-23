@@ -30,8 +30,9 @@ const Projects = (props) => {
     const searchRef: any = useRef();
 
     useEffect(() => {
-        if (!isCrud && !props.location.state) {
-            dispatch(listProject('project?limit=50&skip=0'));
+        if (!isCrud) {
+            // dispatch(listProject('project?limit=50&skip=0'));
+            allSearch();
         }
     }, [isCrud]);
 
@@ -64,7 +65,7 @@ const Projects = (props) => {
                 setSearchFilterValue([props.location.state.filterProjectTechnology])
             }
         }
-    }, [props.location]);
+    }, []);
 
     useEffect(() => {
         let edited = [];

@@ -18,6 +18,7 @@ import AddIcon from '@material-ui/icons/Add';
 import InfoIcon from '@material-ui/icons/Info';
 import { Roles } from '../PrivateRoutes/roles';
 import { colours } from '../../core/utils/tagColors';
+import { PaginationConstant } from '../../core/utils/paginationConstant';
 
 const useStyles1 = makeStyles((theme: Theme) =>
     createStyles({
@@ -96,7 +97,7 @@ const CustomPaginationActionsTable = (props) => {
     const totalCount = props.totalCount;
     const classes = useStyles2();
     const { page, setPage, tableData } = props;
-    const [rowsPerPage, setRowsPerPage] = React.useState(10);
+    const [rowsPerPage, setRowsPerPage] = React.useState(PaginationConstant.user);
     const emptyRows = rowsPerPage - Math.min(rowsPerPage, tableData.length - page * rowsPerPage);
     const rows =
         rowsPerPage > 0 && tableData.length > 0
@@ -123,7 +124,7 @@ const CustomPaginationActionsTable = (props) => {
     };
 
     const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        setRowsPerPage(parseInt(event.target.value, 10));
+        setRowsPerPage(parseInt(event.target.value, PaginationConstant.user));
         setPage(0);
     };
 
@@ -148,8 +149,8 @@ const CustomPaginationActionsTable = (props) => {
 
     let table: any = null;
     table = (
-        <TableContainer component={Paper}>
-            <Table className={classes.table} aria-label="custom pagination table">
+        <TableContainer className="table-content" component={Paper}>
+            <Table stickyHeader className={classes.table} aria-label="custom pagination table">
                 <TableHead>
                     <TableRow>
                         {props.tableheader.map((item) => {
@@ -260,11 +261,11 @@ const CustomPaginationActionsTable = (props) => {
                             </TableCell>
                         </TableRow>
                     )}
-                    {emptyRows > 0 && (
+                    {/* {emptyRows > 0 && (
                         <TableRow style={{ height: 53 * emptyRows }}>
                             <TableCell colSpan={6} />
                         </TableRow>
-                    )}
+                    )} */}
                 </TableBody>
                 <TableFooter>
                     <TableRow>{pagination}</TableRow>
