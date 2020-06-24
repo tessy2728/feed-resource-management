@@ -30,8 +30,4 @@ export const UserListingHeader = [
         key: 'email',
         label: 'Email'
     },
-    {
-        key: 'projects',
-        label: 'Projects'
-    },
 ];

@@ -22,13 +22,16 @@ const Projects = (props) => {
     const totalCount = useSelector((state: DefaultStore) => state.projectCrud.count);
     const [rows, setRows]: any = useState([]);
     const [page, setPage] = React.useState(0);
-    const [searchFilterValue, setSearchFilterValue]: any = useState(null);
+    const [searchFilterValue, setSearchFilterValue]: any = useState(
+        props.location.state?.filterProjectTechnology ? [props.location.state?.filterProjectTechnology] : null,
+    );
     const [searchProjectValue, setSearchProjectValue]: any = useState(null);
-    const [projectTypeFilter, setProjectTypeFilter]: any = useState(null);
+    const [projectTypeFilter, setProjectTypeFilter]: any = useState(props.location.state?.filterProjectType);
     const [btnText, setBtnText]: any = useState('Save');
     const [deleteConfirmationId, setDeleteConfirmationId]: any = useState(null);
     const searchRef: any = useRef();
 
+    
     useEffect(() => {
         if (!isCrud) {
             // dispatch(listProject('project?limit=50&skip=0'));
@@ -56,16 +59,16 @@ const Projects = (props) => {
         }
     }, [searchFilterValue, projectTypeFilter]);
 
-    useEffect(() => {
-        if (props.location.state) {
-            if (props.location.state.filterProjectType) {
-                setProjectTypeFilter(props.location.state.filterProjectType);
-            }
-            if (props.location.state.filterProjectTechnology) {
-                setSearchFilterValue([props.location.state.filterProjectTechnology])
-            }
-        }
-    }, []);
+    // useEffect(() => {
+    //     if (props.location.state) {
+    //         if (props.location.state.filterProjectType) {
+    //             setProjectTypeFilter(props.location.state.filterProjectType);
+    //         }
+    //         if (props.location.state.filterProjectTechnology) {
+    //             setSearchFilterValue([props.location.state.filterProjectTechnology])
+    //         }
+    //     }
+    // }, []);
 
     useEffect(() => {
         let edited = [];
@@ -106,7 +109,7 @@ const Projects = (props) => {
         setSubmitted(true);
     };
 
-    const editData = async (data, view=false) => {
+    const editData = async (data, view = false) => {
         const response: any = await dispatch(getProjectDetails('project/' + data.id));
         setOpen(true);
         setEdit(true);
@@ -152,7 +155,7 @@ const Projects = (props) => {
         if (val) {
             setProjectTypeFilter(val);
         }
-    }
+    };
 
     const allSearch = () => {
         let url = '';
@@ -228,7 +231,7 @@ const Projects = (props) => {
                     isProject
                     page={page}
                     setPage={setPage}
-                    editModal={(data, view=false) => editData(data, view)}
+                    editModal={(data, view = false) => editData(data, view)}
                     deleteModal={(data) => deleteData(data)}
                     changePage={(page) => changePage(page)}
                 ></ProjectTable>

@@ -28,14 +28,21 @@ const Projects = (props) => {
     const [addProject, setAddProject] = useState(false);
     const [deleteConfirmationId, setDeleteConfirmationId]: any = useState(null);
     const [detail, setDetail] = useState(false);
-    const [filterValue, setFilterValue]: any = useState(null);
+    const [filterValue, setFilterValue]: any = useState(props.location.state?.filterValue);
     const [searchFilterValue, setSearchFilterValue]: any = useState(null);
     const [searchUserValue, setSearchUserValue]: any = useState(null);
     const [designationFilterValue, setDesignationFilterValue]: any = useState(null);
     const [btnText, setBtnText]: any = useState('Save');
     const searchRef: any = useRef();
+    const [headerValues, setHeaderValues] = useState(UserListingHeader);
+    const firstUpdate = useRef(true);
+
     useEffect(() => {
         if (!isCrud) {
+            if (firstUpdate.current && props.location.state) {
+                firstUpdate.current = false;
+                return;
+            }
             // dispatch(listUserfuntion('user/list?limit=10&skip=0'));
             // setPage(0);
             // clearFilters();
@@ -53,6 +60,20 @@ const Projects = (props) => {
         if (filterValue || searchFilterValue || designationFilterValue) {
             allSearch();
         }
+
+        let header = [...UserListingHeader];
+        if (filterValue !== 'unallocated') {
+            header[3] = {
+                key: 'projects',
+                label: 'Projects',
+            };
+        } else {
+            header[3] = {
+                key: 'benchDays',
+                label: 'Days in Bench',
+            };
+        }
+        setHeaderValues(header);
     }, [filterValue, searchFilterValue, designationFilterValue]);
 
     useEffect(() => {
@@ -70,12 +91,6 @@ const Projects = (props) => {
     }, [searchUserValue]);
 
     useEffect(() => {
-        if (props.location.state) {
-            setFilterValue(props.location.state.filterValue);
-        }
-    }, []);
-
-    useEffect(() => {
         let edited = [];
         if (usersList.length > 0) {
             edited = usersList.map((item) =>
@@ -91,7 +106,7 @@ const Projects = (props) => {
                                   .join(''),
                           )
                         : '_',
-                        // item.projects.map((data) => data.project.projectName).join(', '),
+                    // item.projects.map((data) => data.project.projectName).join(', '),
                     item.userSkills.map((user) => {
                         const tagDetail = {
                             id: user.skill.id,
@@ -100,6 +115,7 @@ const Projects = (props) => {
                         return tagDetail;
                     }),
                     item.designation,
+                    getBenchedDays(item),
                     item.roles.length > 0 ? item.roles[0].role.roleName : '',
                     item.roles.length > 0 ? item.roles[0].role.roleCode : '',
                 ),
@@ -119,10 +135,11 @@ const Projects = (props) => {
         projects: string,
         technology: string,
         designation: string,
+        benchDays: any,
         roleName: string,
         role: string,
     ) => {
-        return { id, qbId, fullName, email, projects, roleName, technology, designation, role };
+        return { id, qbId, fullName, email, projects, roleName, technology, designation, benchDays, role };
     };
 
     const togglePopup = (value) => {
@@ -254,10 +271,11 @@ const Projects = (props) => {
     };
 
     const parseUserData = (data) => {
-        const d = new Date(data.benchDate).valueOf();
-        const date2 = new Date().valueOf();
-        const diffTime = Math.abs(date2 - d);
-        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        // const d = new Date(data.benchDate).valueOf();
+        // const date2 = new Date().valueOf();
+        // const diffTime = Math.abs(date2 - d);
+        // const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        const diffDays = getBenchedDays(data);
         if (data.inBench) {
             data.diffDays = diffDays;
         }
@@ -267,6 +285,14 @@ const Projects = (props) => {
         );
 
         return data;
+    };
+
+    const getBenchedDays = (data) => {
+        const d = new Date(data.benchDate).valueOf();
+        const date2 = new Date().valueOf();
+        const diffTime = Math.abs(date2 - d);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        return diffDays;
     };
 
     const clearFilters = () => {
@@ -335,7 +361,7 @@ const Projects = (props) => {
             ></UILayout>
             <div className="table-container">
                 <UserTable
-                    tableheader={UserListingHeader}
+                    tableheader={headerValues}
                     tableData={rows}
                     isUser
                     page={page}
