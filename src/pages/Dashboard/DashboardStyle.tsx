@@ -57,7 +57,7 @@ export const useStyles = makeStyles({
         border: '1px solid rgb(0, 0, 0, 0.1)',
         borderRadius: '10px',
         backgroundColor: 'white',
-        marginTop: '50px',
+        padding: '15px',
     },
     sparkLine: {
         backgroundColor: (props: SparkLineProps) => `${props.barColor || 'rgb(25, 45, 62)'} !important`,
@@ -87,6 +87,10 @@ export const useStyles = makeStyles({
         justifyContent: 'center',
         alignItems: 'center',
         height: '100%',
+    },
+    chartHeader: {
+        marginTop: '20px',
+        marginBottom: '10px',
     },
 });
 
