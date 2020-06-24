@@ -164,9 +164,11 @@ label {
 .table-cell {
     padding: 8px 16px !important;
     font-weight: 500 !important;
+    // white-space: nowrap;
     font-family: 'Montserrat', 'Helvetica Neue', 'Arial', 'sans-serif' !important;
 }
 .table-header {
+    white-space: nowrap;
     font-weight: 600 !important;
     font-family: 'Montserrat', 'Helvetica Neue', 'Arial', 'sans-serif' !important;
 }
@@ -194,6 +196,14 @@ label {
 }
 .MuiInput-underline:after {
     display: none;
+}
+
+.MuiPopover-paper {
+    border: 1px solid !important;
+}
+
+.MuiPaper-elevation8 {
+    box-shadow: none !important;
 }
 
 .tags-filter {

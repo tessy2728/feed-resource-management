@@ -11,7 +11,7 @@ import Paper from '@material-ui/core/Paper';
 import IconButton from '@material-ui/core/IconButton';
 import KeyboardArrowLeft from '@material-ui/icons/KeyboardArrowLeft';
 import KeyboardArrowRight from '@material-ui/icons/KeyboardArrowRight';
-import { TableHead } from '@material-ui/core';
+import { TableHead, Menu, MenuItem } from '@material-ui/core';
 import EditIcon from '@material-ui/icons/Edit';
 import DeleteIcon from '@material-ui/icons/Delete';
 import AddIcon from '@material-ui/icons/Add';
@@ -19,6 +19,8 @@ import InfoIcon from '@material-ui/icons/Info';
 import { Roles } from '../PrivateRoutes/roles';
 import { colours } from '../../core/utils/tagColors';
 import { PaginationConstant } from '../../core/utils/paginationConstant';
+import MoreVertIcon from '@material-ui/icons/MoreVert';
+import { Layout } from './style';
 
 const useStyles1 = makeStyles((theme: Theme) =>
     createStyles({
@@ -103,6 +105,7 @@ const CustomPaginationActionsTable = (props) => {
         rowsPerPage > 0 && tableData.length > 0
             ? tableData.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
             : tableData;
+    const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 
     useEffect(() => {
         if (accesibleRoles.indexOf(currentUser) === -1) {
@@ -128,6 +131,14 @@ const CustomPaginationActionsTable = (props) => {
         setPage(0);
     };
 
+    const handleClick = (event) => {
+        setAnchorEl(event.currentTarget);
+    };
+
+    const handleClose = () => {
+        setAnchorEl(null);
+    };
+
     let pagination: any = null;
     if (rows.length > 0) {
         pagination = (
@@ -149,129 +160,219 @@ const CustomPaginationActionsTable = (props) => {
 
     let table: any = null;
     table = (
-        <TableContainer className="table-content" component={Paper}>
-            <Table stickyHeader className={classes.table} aria-label="custom pagination table">
-                <TableHead>
-                    <TableRow>
-                        {props.tableheader.map((item) => {
-                            return (
-                                <TableCell className="table-header" key={item.label}>
-                                    {item.label}
-                                </TableCell>
-                            );
-                        })}
-                        <TableCell className="table-header" align="left">
-                            Actions
-                        </TableCell>
-                    </TableRow>
-                </TableHead>
-                <TableBody>
-                    {rows.length > 0 ? (
-                        rows.map((row: any) => {
-                            let actions = (
-                                <div>
-                                    {props.isUser && showButtons ? (
-                                        <button
-                                            type="button"
-                                            title="Add to Project"
-                                            className={classes.btn_icon + ' btn-mini-primary'}
-                                            onClick={() => props.addProject(row)}
-                                        >
-                                            <AddIcon className="editIcon"></AddIcon>
-                                        </button>
-                                    ) : null}
-                                    {showButtons ? (
-                                        <button
-                                            type="button"
-                                            className={classes.btn_icon + ' btn-mini-primary'}
-                                            onClick={() => props.editModal(row)}
-                                        >
-                                            <EditIcon className="editIcon"></EditIcon>
-                                        </button>
-                                    ) : null}
-                                    {props.isUser ? (
-                                        <button
-                                            type="button"
-                                            title="User Detail"
-                                            className={classes.btn_icon + ' btn-mini-info'}
-                                            onClick={() => props.gotoDetails(row)}
-                                        >
-                                            <InfoIcon className="deleteIcon"></InfoIcon>
-                                        </button>
-                                    ) : null}
-                                    {showButtons ? (
-                                        <button
-                                            type="button"
-                                            className={classes.btn_icon + ' btn-mini-secondary'}
-                                            onClick={() => props.deleteModal(row)}
-                                        >
-                                            <DeleteIcon className="deleteIcon"></DeleteIcon>
-                                        </button>
-                                    ) : null}
-                                    {props.isProject && !showButtons ? (
-                                        <button
-                                            type="button"
-                                            className={classes.btn_icon + ' btn-mini-info'}
-                                            onClick={() => props.editModal(row, true)}
-                                        >
-                                            <InfoIcon className="deleteIcon"></InfoIcon>
-                                        </button>
-                                    ) : null}
-                                </div>
-                            );
-                            return (
-                                <TableRow key={row.id}>
-                                    {props.tableheader.map((itemHeader, index) => {
-                                        return (
-                                            <TableCell
-                                                className={
-                                                    'table-cell ' +
-                                                    (itemHeader.label === 'No of Employees' ? 'text-center' : '')
-                                                }
-                                                key={`${row.id} ${String(index)}`}
-                                            >
-                                                {' '}
-                                                {itemHeader.label === 'Technologies'
-                                                    ? row[itemHeader.key].split(',').map((item, index) => {
-                                                          return (
-                                                              <span
-                                                                  key={index}
-                                                                  className="skills"
-                                                                  style={{
-                                                                      marginLeft: '3px',
-                                                                      backgroundColor: colours[item],
-                                                                  }}
-                                                              >
-                                                                  {item}
-                                                              </span>
-                                                          );
-                                                      })
-                                                    : row[itemHeader.key]}
-                                            </TableCell>
-                                        );
-                                    })}
-                                    <TableCell className="table-cell">{actions}</TableCell>
-                                </TableRow>
-                            );
-                        })
-                    ) : (
+        <Layout>
+            <TableContainer className="table-content" component={Paper}>
+                <Table stickyHeader className={classes.table} aria-label="custom pagination table">
+                    <TableHead>
                         <TableRow>
-                            <TableCell colSpan={6} className="no-data-para">
-                                No data available
+                            {props.tableheader.map((item) => {
+                                return (
+                                    <TableCell className="table-header" key={item.label}>
+                                        {item.label}
+                                    </TableCell>
+                                );
+                            })}
+                            <TableCell className="table-header" align="left">
+                                Actions
                             </TableCell>
                         </TableRow>
-                    )}
-                    {/* {emptyRows > 0 && (
+                    </TableHead>
+                    <TableBody>
+                        {rows.length > 0 ? (
+                            rows.map((row: any) => {
+                                let actions = (
+                                    <div>
+                                        {props.isUser ? (
+                                            <>
+                                                <div className="large-devices">
+                                                    {showButtons ? (
+                                                        <button
+                                                            type="button"
+                                                            title="Add to Project"
+                                                            className={classes.btn_icon + ' btn-mini-primary'}
+                                                            onClick={() => props.addProject(row)}
+                                                        >
+                                                            <AddIcon className="editIcon"></AddIcon>
+                                                        </button>
+                                                    ) : null}
+                                                    <button
+                                                        type="button"
+                                                        title="User Detail"
+                                                        className={classes.btn_icon + ' btn-mini-info'}
+                                                        onClick={() => props.gotoDetails(row)}
+                                                    >
+                                                        <InfoIcon className="deleteIcon"></InfoIcon>
+                                                    </button>
+                                                    {showButtons ? (
+                                                        <button
+                                                            type="button"
+                                                            className={classes.btn_icon + ' btn-mini-primary'}
+                                                            onClick={() => props.editModal(row)}
+                                                        >
+                                                            <EditIcon className="editIcon"></EditIcon>
+                                                        </button>
+                                                    ) : null}
+                                                    {showButtons ? (
+                                                        <button
+                                                            type="button"
+                                                            className={classes.btn_icon + ' btn-mini-secondary'}
+                                                            onClick={() => props.deleteModal(row)}
+                                                        >
+                                                            <DeleteIcon className="deleteIcon"></DeleteIcon>
+                                                        </button>
+                                                    ) : null}
+                                                </div>
+
+                                                <div className="small-device">
+                                                    <MoreVertIcon
+                                                        onClick={handleClick}
+                                                        style={{ cursor: 'pointer' }}
+                                                    ></MoreVertIcon>
+                                                    <Menu
+                                                        id="simple-menu"
+                                                        anchorEl={anchorEl}
+                                                        keepMounted
+                                                        open={Boolean(anchorEl)}
+                                                        onClose={handleClose}
+                                                        className="menu"
+                                                    >
+                                                        {showButtons ? (
+                                                            <MenuItem
+                                                                onClick={() => {
+                                                                    handleClose();
+                                                                    props.addProject(row);
+                                                                }}
+                                                            >
+                                                                Assign to Project
+                                                            </MenuItem>
+                                                        ) : null}
+                                                        {showButtons ? (
+                                                            <MenuItem
+                                                                onClick={() => {
+                                                                    handleClose();
+                                                                    props.editModal(row);
+                                                                }}
+                                                            >
+                                                                Edit
+                                                            </MenuItem>
+                                                        ) : null}
+                                                        <MenuItem
+                                                            onClick={() => {
+                                                                handleClose();
+                                                                props.gotoDetails(row);
+                                                            }}
+                                                        >
+                                                            Details
+                                                        </MenuItem>
+                                                        {showButtons ? (
+                                                            <MenuItem
+                                                                onClick={() => {
+                                                                    handleClose();
+                                                                    props.deleteModal(row);
+                                                                }}
+                                                            >
+                                                                Delete
+                                                            </MenuItem>
+                                                        ) : null}
+                                                    </Menu>
+                                                </div>
+                                            </>
+                                        ) : null}
+                                        {/* {props.isUser ? (
+
+                                        ) : null} */}
+
+                                        {/* {props.isUser ? (
+                                    ) : null}
+                                    {showButtons ? (
+                                    ) : null} */}
+                                        {props.isProject ? (
+                                            <>
+                                                {showButtons ? (
+                                                    <button
+                                                        type="button"
+                                                        className={classes.btn_icon + ' btn-mini-primary'}
+                                                        onClick={() => props.editModal(row)}
+                                                    >
+                                                        <EditIcon className="editIcon"></EditIcon>
+                                                    </button>
+                                                ) : null}
+                                                {!showButtons ? (
+                                                    <button
+                                                        type="button"
+                                                        className={classes.btn_icon + ' btn-mini-info'}
+                                                        onClick={() => props.editModal(row, true)}
+                                                    >
+                                                        <InfoIcon className="deleteIcon"></InfoIcon>
+                                                    </button>
+                                                ) : null}
+                                                {showButtons ? (
+                                                    <button
+                                                        type="button"
+                                                        className={classes.btn_icon + ' btn-mini-secondary'}
+                                                        onClick={() => props.deleteModal(row)}
+                                                    >
+                                                        <DeleteIcon className="deleteIcon"></DeleteIcon>
+                                                    </button>
+                                                ) : null}
+                                            </>
+                                        ) : null}
+                                    </div>
+                                );
+                                return (
+                                    <TableRow key={row.id}>
+                                        {props.tableheader.map((itemHeader, index) => {
+                                            return (
+                                                <TableCell
+                                                    className={
+                                                        'table-cell ' +
+                                                        (itemHeader.label === 'No of Employees' ? 'text-center' : '')
+                                                    }
+                                                    key={`${row.id} ${String(index)}`}
+                                                >
+                                                    {' '}
+                                                    {itemHeader.label === 'Technologies'
+                                                        ? row[itemHeader.key].split(',').map((item, index) => {
+                                                              return (
+                                                                  <span
+                                                                      key={index}
+                                                                      className="skills"
+                                                                      style={{
+                                                                          marginLeft: '3px',
+                                                                          backgroundColor: colours[item],
+                                                                      }}
+                                                                  >
+                                                                      {item}
+                                                                  </span>
+                                                              );
+                                                          })
+                                                        : row[itemHeader.key]}
+                                                </TableCell>
+                                            );
+                                        })}
+                                        <TableCell className="table-cell actions">{actions}</TableCell>
+                                    </TableRow>
+                                );
+                            })
+                        ) : (
+                            <TableRow>
+                                <TableCell colSpan={6} className="no-data-para">
+                                    No data available
+                                </TableCell>
+                            </TableRow>
+                        )}
+                        {/* {emptyRows > 0 && (
                         <TableRow style={{ height: 53 * emptyRows }}>
                             <TableCell colSpan={6} />
                         </TableRow>
                     )} */}
-                </TableBody>
-                <TableFooter>
-                    <TableRow>{pagination}</TableRow>
-                </TableFooter>
-            </Table>
-        </TableContainer>
+                    </TableBody>
+                    <TableFooter>
+                        <TableRow>{pagination}</TableRow>
+                    </TableFooter>
+                </Table>
+            </TableContainer>
+        </Layout>
     );
 
     return table;

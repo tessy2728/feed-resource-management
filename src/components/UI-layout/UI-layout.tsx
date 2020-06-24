@@ -46,7 +46,10 @@ const layout = (props) => {
                     selected={(value) => props.projectTypeChanged(value)}
                     value={props.projectTypeValue}
                 ></SelectFilter>
-                <SelectSearchFilter searchTag={(value) => props.filterChanged(value)} skillValue={props.technologyFilterValue}></SelectSearchFilter>
+                <SelectSearchFilter
+                    searchTag={(value) => props.filterChanged(value)}
+                    skillValue={props.technologyFilterValue}
+                ></SelectSearchFilter>
             </>
         );
     }
@@ -59,28 +62,32 @@ const layout = (props) => {
                     </div>
                     <div className="heading-text">{props.heading}</div>
                 </div>
-                <div className="search-container">
-                    <SearchIcon className="search-icon"></SearchIcon>
-                    <input
-                        type="text"
-                        ref={props.parentRef}
-                        placeholder="Search.."
-                        className={props.isUser ? 'user-filter-text' : 'user-filter-text'}
-                        onChange={(e) => props.searchString(e)}
-                        value={props.searchStringValue ? props.searchStringValue : ''}
-                    />
-                </div>
-                <div className="add-button-container">
-                    {filterStatus}
-                    <button className="btn btn-cancel" onClick={() => props.clear(true)}>
-                        Clear
-                    </button>
-                    {showButton ? (
-                        <button className="btn btn-add" onClick={() => props.addNew(true)}>
-                            {props.btnText}
-                        </button>
-                    ) : null}
-                </div>
+                {filterStatus ? (
+                    <>
+                        <div className="search-container">
+                            <SearchIcon className="search-icon"></SearchIcon>
+                            <input
+                                type="text"
+                                ref={props.parentRef}
+                                placeholder="Search.."
+                                className={props.isUser ? 'user-filter-text' : 'user-filter-text'}
+                                onChange={(e) => props.searchString(e)}
+                                value={props.searchStringValue ? props.searchStringValue : ''}
+                            />
+                        </div>
+                        <div className="add-button-container">
+                            {filterStatus}
+                            <button className="btn btn-cancel" onClick={() => props.clear(true)}>
+                                Clear
+                            </button>
+                            {showButton ? (
+                                <button className="btn btn-add" onClick={() => props.addNew(true)}>
+                                    {props.btnText}
+                                </button>
+                            ) : null}
+                        </div>
+                    </>
+                ) : null}
             </div>
         </Layout>
     );
