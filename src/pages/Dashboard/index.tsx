@@ -29,31 +29,10 @@ import { ReactComponent as BillableIcon } from '../../assets/img/billable.svg';
 import { ReactComponent as BenchedIcon } from '../../assets/img/benched.svg';
 import { ReactComponent as ShadowIcon } from '../../assets/img/shadow.svg';
 import { Roles } from '../../components/PrivateRoutes/roles';
-
-const barChartOptions = {
-    maintainAspectRatio: true,
-    scales: {
-        yAxes: [
-            {
-                ticks: {
-                    beginAtZero: true,
-                    stepSize: 5,
-                },
-            },
-        ],
-    },
-    legend: {
-        display: false,
-    },
-};
-
-const doughnutChartOptions = {
-    cutoutPercentage: 70,
-    maintainAspectRatio: true,
-};
+import { history } from '../../core/helpers/history';
 
 const dashboardColours = {
-    users: {
+    shadow: {
         primary: 'rgb(255, 190, 11)',
         light: 'rgb(255, 190, 11, 0.3)',
     },
@@ -65,7 +44,7 @@ const dashboardColours = {
         primary: 'rgb(230, 57, 70)',
         light: 'rgb(230, 57, 70, 0.3)',
     },
-    shadow: {
+    users: {
         primary: 'rgb(69, 73, 74)',
         light: 'rgb(69, 73, 74, 0.3)',
     },
@@ -133,27 +112,96 @@ const Dashboard = () => {
         (state: DefaultStore) => state.dashboard.benchedEmployeeSplitUpLoading,
     );
 
-    const getProcessedData = (base: Array<string> = [], rawData, filter) =>
-        base.map((elem) => parseInt(get(find(rawData, { [filter]: elem }), 'count', 0) || undefined));
+    const employeesChartOptions = useMemo(
+        () => ({
+            maintainAspectRatio: true,
+            scales: {
+                yAxes: [
+                    {
+                        ticks: {
+                            beginAtZero: true,
+                            stepSize: 5,
+                        },
+                    },
+                ],
+            },
+            legend: {
+                display: false,
+            },
+            events: ['click', 'mousemove'],
+            onClick: (e, chart) => {
+                const label = get(chart, [0, '_model', 'label']);
+                if (label) {
+                    const filterKey = chartFilters.employeesChart === 'skill' ? 'technologies' : 'designation';
+                    history.push({ pathname: '/home/user-page', state: { [filterKey]: label } });
+                }
+            },
+        }),
+        [chartFilters.employeesChart],
+    );
+
+    const benchedEmployeesChartOptions = useMemo(
+        () => ({
+            cutoutPercentage: 70,
+            maintainAspectRatio: true,
+            legend: {
+                position: 'left',
+            },
+            events: ['click', 'mousemove'],
+            onClick: (e, chart) => {
+                const label = get(chart, [0, '_model', 'label']);
+                if (label) {
+                    const filterKey = chartFilters.benchedEmployeesChart === 'skill' ? 'technologies' : 'designation';
+                    history.push({
+                        pathname: '/home/user-page',
+                        state: { filterValue: 'unallocated', [filterKey]: label },
+                    });
+                }
+            },
+        }),
+        [chartFilters.benchedEmployeesChart],
+    );
+
+    const getProcessedDataset = (base: Array<string> = [], rawData, filter, colors) => {
+        const data: Array<number> = [],
+            labels: Array<string> = [],
+            backgroundColor: Array<string> = [];
+        base.forEach((elem, index) => {
+            const count = parseInt(get(find(rawData, { [filter]: elem }), 'count', 0));
+            if (count) {
+                data.push(count);
+                labels.push(elem);
+                backgroundColor.push(colors[index]);
+            }
+        });
+
+        return { data, labels, backgroundColor };
+    };
 
     const getEmployeeChartData = () => {
-        let data: Array<number> = [],
-            labels,
-            backgroundColor;
+        let base: Array<string> = [],
+            rawData = [],
+            colors: Array<string> = [];
         switch (chartFilters.employeesChart) {
             case 'skill': {
-                data = getProcessedData(technologies, splittedUserSkillCount, 'skill');
-                labels = technologies;
-                backgroundColor = technologiesThemeArray;
+                base = technologies;
+                rawData = splittedUserSkillCount;
+                colors = technologiesThemeArray;
                 break;
             }
             case 'designation': {
-                data = getProcessedData(designations, splittedUserDesignationCount, 'designation');
-                labels = designations;
-                backgroundColor = designationsThemeArray;
+                base = designations;
+                rawData = splittedUserDesignationCount;
+                colors = designationsThemeArray;
                 break;
             }
         }
+        const { data, labels, backgroundColor } = getProcessedDataset(
+            base,
+            rawData,
+            chartFilters.employeesChart,
+            colors,
+        );
         return {
             labels,
             datasets: [
@@ -168,23 +216,29 @@ const Dashboard = () => {
     };
 
     const getBenchedEmployeeChartData = () => {
-        let data: Array<number> = [],
-            labels,
-            backgroundColor;
+        let base: Array<string> = [],
+            rawData = [],
+            colors: Array<string> = [];
         switch (chartFilters.benchedEmployeesChart) {
             case 'skill': {
-                data = getProcessedData(technologies, splittedUnAllocatedUserSkillCount, 'skill');
-                labels = technologies;
-                backgroundColor = technologiesThemeArray;
+                base = technologies;
+                rawData = splittedUnAllocatedUserSkillCount;
+                colors = technologiesThemeArray;
                 break;
             }
             case 'designation': {
-                data = getProcessedData(designations, benchedEmployeeDesignationCount, 'designation');
-                labels = designations;
-                backgroundColor = designationsThemeArray;
+                base = designations;
+                rawData = benchedEmployeeDesignationCount;
+                colors = designationsThemeArray;
                 break;
             }
         }
+        const { data, labels, backgroundColor } = getProcessedDataset(
+            base,
+            rawData,
+            chartFilters.benchedEmployeesChart,
+            colors,
+        );
         return {
             datasets: [
                 {
@@ -239,6 +293,7 @@ const Dashboard = () => {
         );
     };
 
+    // console.log(getEmployeeChartData());
     return (
         <DashboardWrapper>
             <Grid container direction="row" spacing={6} justify="space-evenly" alignItems="flex-start">
@@ -470,44 +525,59 @@ const Dashboard = () => {
                 </Grid>
                 <Divider light className={styles.separator} />
                 <Grid container justify="space-evenly" direction="row" spacing={5}>
-                    <Grid item xs={12} lg={5} className={styles.graphWrapper}>
-                        <Grid container justify="space-between" direction="row">
-                            <Grid item>
-                                <Typography variant="subtitle1" component="p" color="textSecondary">
-                                    Employees
-                                </Typography>
+                    <Grid item xs={12} lg={5}>
+                        <Typography
+                            variant="subtitle1"
+                            color="textPrimary"
+                            component="p"
+                            className={`${styles.sectionHeader} ${styles.chartHeader}`}
+                        >
+                            Employees
+                        </Typography>
+                        <Grid item className={styles.graphWrapper}>
+                            <Grid container justify="flex-end" direction="row">
+                                <Grid item>{renderChartFilterOptions('employeesChart')}</Grid>
                             </Grid>
-                            <Grid item>{renderChartFilterOptions('employeesChart')}</Grid>
+                            {employeeSplitUpLoading ? (
+                                <div className={styles.chartLoaderWrapper}>
+                                    <CircularProgress />
+                                </div>
+                            ) : (
+                                <Bar
+                                    data={getEmployeeChartData()}
+                                    width={40}
+                                    height={20}
+                                    options={employeesChartOptions}
+                                />
+                            )}
                         </Grid>
-                        {employeeSplitUpLoading ? (
-                            <div className={styles.chartLoaderWrapper}>
-                                <CircularProgress />
-                            </div>
-                        ) : (
-                            <Bar data={getEmployeeChartData()} width={40} height={20} options={barChartOptions} />
-                        )}
                     </Grid>
-                    <Grid item xs={12} lg={5} className={styles.graphWrapper}>
-                        <Grid container justify="space-between" direction="row" alignItems="center">
-                            <Grid item>
-                                <Typography variant="subtitle1" component="p" color="textSecondary">
-                                    Benched Employees
-                                </Typography>
+                    <Grid item xs={12} lg={5}>
+                        <Typography
+                            variant="subtitle1"
+                            color="textPrimary"
+                            component="p"
+                            className={`${styles.sectionHeader} ${styles.chartHeader}`}
+                        >
+                            Benched Employees
+                        </Typography>
+                        <Grid item className={styles.graphWrapper}>
+                            <Grid container justify="flex-end" direction="row" alignItems="center">
+                                <Grid item>{renderChartFilterOptions('benchedEmployeesChart')}</Grid>
                             </Grid>
-                            <Grid item>{renderChartFilterOptions('benchedEmployeesChart')}</Grid>
+                            {benchedEmployeeSplitUpLoading ? (
+                                <div className={styles.chartLoaderWrapper}>
+                                    <CircularProgress />
+                                </div>
+                            ) : (
+                                <Doughnut
+                                    data={getBenchedEmployeeChartData()}
+                                    width={40}
+                                    height={20}
+                                    options={benchedEmployeesChartOptions}
+                                />
+                            )}
                         </Grid>
-                        {benchedEmployeeSplitUpLoading ? (
-                            <div className={styles.chartLoaderWrapper}>
-                                <CircularProgress />
-                            </div>
-                        ) : (
-                            <Doughnut
-                                data={getBenchedEmployeeChartData()}
-                                width={40}
-                                height={20}
-                                options={doughnutChartOptions}
-                            />
-                        )}
                     </Grid>
                 </Grid>
             </Grid>
