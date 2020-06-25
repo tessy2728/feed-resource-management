@@ -13,7 +13,7 @@ export const BenchFilterSelect = [
     },
     {
         value: 'unallocated',
-        label: 'Bench',
+        label: 'Benched',
     },
     {
         value: 'all',

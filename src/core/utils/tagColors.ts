@@ -15,3 +15,16 @@ export const DESIGNATION_COLOR_MAP = {
     'Senior Engineer': '#4B0082',
     'Software Engineer': 'red',
 };
+
+export const DASHBOARD_COLOURS = {
+    Shadow: 'rgb(255, 190, 11)',
+    Billable: 'rgb(6, 214, 160)',
+    benched: {
+        primary: 'rgb(230, 57, 70)',
+        light: 'rgb(230, 57, 70, 0.3)',
+    },
+    users: {
+        primary: 'rgb(69, 73, 74)',
+        light: 'rgb(69, 73, 74, 0.3)',
+    },
+};

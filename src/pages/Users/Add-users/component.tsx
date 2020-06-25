@@ -109,7 +109,7 @@ const UsersList = (props) => {
         if (removeTag.length) {
             values.removeSkill = removeTag;
         }
-        const { id, qbId, email, roleName, role, projects, technology,  ...data } = values;
+        const { id, qbId, email, roleName, role, projects, technology, benchDays,  ...data } = values;
         return data;
     };
 

@@ -13,6 +13,7 @@ import UserProject from '../User-Project/component';
 import UserDetail from '../User-Details/component';
 import { PaginationConstant } from '../../core/utils/paginationConstant';
 import { BENCHSTATUS } from '../../core/utils/selectFilter';
+import { DASHBOARD_COLOURS } from '../../core/utils/tagColors';
 
 const Projects = (props) => {
     const [open, setOpen] = useState(false);
@@ -29,9 +30,11 @@ const Projects = (props) => {
     const [deleteConfirmationId, setDeleteConfirmationId]: any = useState(null);
     const [detail, setDetail] = useState(false);
     const [filterValue, setFilterValue]: any = useState(props.location.state?.filterValue);
-    const [searchFilterValue, setSearchFilterValue]: any = useState(null);
+    const [searchFilterValue, setSearchFilterValue]: any = useState(
+        props.location.state?.technologies ? [props.location.state?.technologies] : null,
+    );
     const [searchUserValue, setSearchUserValue]: any = useState(null);
-    const [designationFilterValue, setDesignationFilterValue]: any = useState(null);
+    const [designationFilterValue, setDesignationFilterValue]: any = useState(props.location.state?.designation);
     const [btnText, setBtnText]: any = useState('Save');
     const searchRef: any = useRef();
     const [headerValues, setHeaderValues] = useState(UserListingHeader);
@@ -100,12 +103,25 @@ const Projects = (props) => {
                     item.fullName,
                     item.email,
                     item.projects.length
-                        ? item.projects.map((data) =>
-                              (data.project.projectName + ' (' + BENCHSTATUS[data.userType] + ')  ,')
-                                  .split(',')
-                                  .join(''),
-                          )
-                        : '_',
+                        ? item.projects.map((data, index) => {
+                              return (
+                                  <React.Fragment key={index}>
+                                      <span>{data.project.projectName}</span>
+                                      <span
+                                          className="skills mx-2"
+                                          style={{ backgroundColor: DASHBOARD_COLOURS[BENCHSTATUS[data.userType]] }}
+                                      >
+                                          {' '}
+                                          {BENCHSTATUS[data.userType]}
+                                      </span>
+                                  </React.Fragment>
+                              );
+                          })
+                        : //       (data.project.projectName + ' (' + BENCHSTATUS[data.userType] + ')  ,')
+                          //           .split(',')
+                          //           .join(''),
+                          //   )
+                          '_',
                     // item.projects.map((data) => data.project.projectName).join(', '),
                     item.userSkills.map((user) => {
                         const tagDetail = {
@@ -280,9 +296,20 @@ const Projects = (props) => {
             data.diffDays = diffDays;
         }
         // data.projects = data.projects.map((data) => data.project.projectName).join(', ');
-        data.projects = data.projects.map((item) =>
-            (item.project.projectName + ' (' + item.userType + ')  ,').split(',').join(''),
-        );
+        data.projects = data.projects.map((item, index) => {
+            return (
+                <React.Fragment key={index}>
+                    <span>{item.project.projectName}</span>
+                    <span
+                        className="skills mx-2"
+                        style={{ backgroundColor: DASHBOARD_COLOURS[BENCHSTATUS[item.userType]] }}
+                    >
+                        {' '}
+                        {BENCHSTATUS[item.userType]}
+                    </span>
+                </React.Fragment>
+            );
+        })
 
         return data;
     };

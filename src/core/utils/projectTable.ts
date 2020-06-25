@@ -13,14 +13,14 @@ export const ProjectListingHeader = [
     },
     {
         key: 'count',
-        label: 'No of Employees'
+        label: 'Team Size'
     },
 ];
 
 export const UserListingHeader = [
     {
         key: 'qbId',
-        label: 'Employee Id'
+        label: 'Id'
     },
     {
         key: 'fullName',
