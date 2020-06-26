@@ -130,7 +130,7 @@ const Projects = (props) => {
                                           <>
                                               <span>{data.project.projectName}</span>
                                               <span
-                                                  className="skills mx-2"
+                                                  className="skills mx-2 d-inline-block"
                                                   style={{
                                                       backgroundColor: DASHBOARD_COLOURS[BENCHSTATUS[data.userType]],
                                                   }}
