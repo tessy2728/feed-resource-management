@@ -327,29 +327,31 @@ const Dashboard = () => {
                                     />
                                 </Link>
                             </Grid>
-                            <Grid item xs={12} lg={6}>
-                                <Link to={{ pathname: '/home/user-page', state: { filterValue: 'billable' } }}>
-                                    <OverviewCard
-                                        title="Billable"
-                                        content={billableUserCount}
-                                        icon={
-                                            <BillableIcon
-                                                width={60}
-                                                height={60}
-                                                fill={dashboardColours.billable.primary}
-                                            />
-                                        }
-                                        subInfo={
-                                            <ProgressBar
-                                                barColor={dashboardColours.billable.primary}
-                                                barBackgroungColor={dashboardColours.billable.light}
-                                                value={(billableUserCount / totalUsers) * 100}
-                                                tooltip={`${billableUserCount} / ${totalUsers} employees`}
-                                            />
-                                        }
-                                    />
-                                </Link>
-                            </Grid>
+                            {[Roles.Admin, Roles.Manager].includes(profileData.role) && (
+                                <Grid item xs={12} lg={6}>
+                                    <Link to={{ pathname: '/home/user-page', state: { filterValue: 'billable' } }}>
+                                        <OverviewCard
+                                            title="Billable"
+                                            content={billableUserCount}
+                                            icon={
+                                                <BillableIcon
+                                                    width={60}
+                                                    height={60}
+                                                    fill={dashboardColours.billable.primary}
+                                                />
+                                            }
+                                            subInfo={
+                                                <ProgressBar
+                                                    barColor={dashboardColours.billable.primary}
+                                                    barBackgroungColor={dashboardColours.billable.light}
+                                                    value={(billableUserCount / totalUsers) * 100}
+                                                    tooltip={`${billableUserCount} / ${totalUsers} employees`}
+                                                />
+                                            }
+                                        />
+                                    </Link>
+                                </Grid>
+                            )}
 
                             {/* only show benched data to Admin and manager */}
                             {[Roles.Admin, Roles.Manager].includes(profileData.role) && (
@@ -377,25 +379,31 @@ const Dashboard = () => {
                                     </Link>
                                 </Grid>
                             )}
-                            <Grid item xs={12} lg={6}>
-                                <Link to={{ pathname: '/home/user-page', state: { filterValue: 'nonBillable' } }}>
-                                    <OverviewCard
-                                        title="Shadow"
-                                        content={shadowUserCount}
-                                        icon={
-                                            <ShadowIcon width={60} height={60} fill={dashboardColours.shadow.primary} />
-                                        }
-                                        subInfo={
-                                            <ProgressBar
-                                                barColor={dashboardColours.shadow.primary}
-                                                barBackgroungColor={dashboardColours.shadow.light}
-                                                value={(shadowUserCount / totalUsers) * 100}
-                                                tooltip={`${shadowUserCount} / ${totalUsers} employess`}
-                                            />
-                                        }
-                                    />
-                                </Link>
-                            </Grid>
+                            {[Roles.Admin, Roles.Manager].includes(profileData.role) && (
+                                <Grid item xs={12} lg={6}>
+                                    <Link to={{ pathname: '/home/user-page', state: { filterValue: 'nonBillable' } }}>
+                                        <OverviewCard
+                                            title="Shadow"
+                                            content={shadowUserCount}
+                                            icon={
+                                                <ShadowIcon
+                                                    width={60}
+                                                    height={60}
+                                                    fill={dashboardColours.shadow.primary}
+                                                />
+                                            }
+                                            subInfo={
+                                                <ProgressBar
+                                                    barColor={dashboardColours.shadow.primary}
+                                                    barBackgroungColor={dashboardColours.shadow.light}
+                                                    value={(shadowUserCount / totalUsers) * 100}
+                                                    tooltip={`${shadowUserCount} / ${totalUsers} employess`}
+                                                />
+                                            }
+                                        />
+                                    </Link>
+                                </Grid>
+                            )}
                         </Grid>
                     </GridWrapper>
                 </Grid>
@@ -552,33 +560,35 @@ const Dashboard = () => {
                             )}
                         </Grid>
                     </Grid>
-                    <Grid item xs={12} lg={5}>
-                        <Typography
-                            variant="subtitle1"
-                            color="textPrimary"
-                            component="p"
-                            className={`${styles.sectionHeader} ${styles.chartHeader}`}
-                        >
-                            Benched Employees
-                        </Typography>
-                        <Grid item className={styles.graphWrapper}>
-                            <Grid container justify="flex-end" direction="row" alignItems="center">
-                                <Grid item>{renderChartFilterOptions('benchedEmployeesChart')}</Grid>
+                    {[Roles.Admin, Roles.Manager].includes(profileData.role) && (
+                        <Grid item xs={12} lg={5}>
+                            <Typography
+                                variant="subtitle1"
+                                color="textPrimary"
+                                component="p"
+                                className={`${styles.sectionHeader} ${styles.chartHeader}`}
+                            >
+                                Benched Employees
+                            </Typography>
+                            <Grid item className={styles.graphWrapper}>
+                                <Grid container justify="flex-end" direction="row" alignItems="center">
+                                    <Grid item>{renderChartFilterOptions('benchedEmployeesChart')}</Grid>
+                                </Grid>
+                                {benchedEmployeeSplitUpLoading ? (
+                                    <div className={styles.chartLoaderWrapper}>
+                                        <CircularProgress />
+                                    </div>
+                                ) : (
+                                    <Doughnut
+                                        data={getBenchedEmployeeChartData()}
+                                        width={40}
+                                        height={20}
+                                        options={benchedEmployeesChartOptions}
+                                    />
+                                )}
                             </Grid>
-                            {benchedEmployeeSplitUpLoading ? (
-                                <div className={styles.chartLoaderWrapper}>
-                                    <CircularProgress />
-                                </div>
-                            ) : (
-                                <Doughnut
-                                    data={getBenchedEmployeeChartData()}
-                                    width={40}
-                                    height={20}
-                                    options={benchedEmployeesChartOptions}
-                                />
-                            )}
                         </Grid>
-                    </Grid>
+                    )}
                 </Grid>
             </Grid>
         </DashboardWrapper>

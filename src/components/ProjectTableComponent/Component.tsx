@@ -21,6 +21,7 @@ import { colours } from '../../core/utils/tagColors';
 import { PaginationConstant } from '../../core/utils/paginationConstant';
 import MoreVertIcon from '@material-ui/icons/MoreVert';
 import { Layout } from './style';
+import TableSortLabel from '@material-ui/core/TableSortLabel';
 
 const useStyles1 = makeStyles((theme: Theme) =>
     createStyles({
@@ -98,7 +99,7 @@ const CustomPaginationActionsTable = (props) => {
     const [showButtons, setShowButtons] = React.useState(true);
     const totalCount = props.totalCount;
     const classes = useStyles2();
-    const { page, setPage, tableData } = props;
+    const { page, setPage, tableData} = props;
     const [rowsPerPage, setRowsPerPage] = React.useState(PaginationConstant.user);
     const emptyRows = rowsPerPage - Math.min(rowsPerPage, tableData.length - page * rowsPerPage);
     const rows =
@@ -167,8 +168,23 @@ const CustomPaginationActionsTable = (props) => {
                         <TableRow>
                             {props.tableheader.map((item) => {
                                 return (
-                                    <TableCell className="table-header" key={item.label}>
+                                    <TableCell className="table-header" key={item.label} >
                                         {item.label}
+                                        {/* {item.label === 'Days in Bench' ? (
+                                            <TableSortLabel
+                                                direction={orderBy === item.key ? order : 'asc'}
+                                                onClick={props.sortClicked(item.label)}
+                                            >
+                                                {item.label}
+                                                {orderBy === item.label ? (
+                                                    <span>
+                                                        {order === 'desc' ? 'sorted descending' : 'sorted ascending'}
+                                                    </span>
+                                                ) : null}
+                                            </TableSortLabel>
+                                        ) : (
+                                            item.label
+                                        )} */}
                                     </TableCell>
                                 );
                             })}

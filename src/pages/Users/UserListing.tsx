@@ -14,8 +14,13 @@ import UserDetail from '../User-Details/component';
 import { PaginationConstant } from '../../core/utils/paginationConstant';
 import { BENCHSTATUS } from '../../core/utils/selectFilter';
 import { DASHBOARD_COLOURS } from '../../core/utils/tagColors';
+import { Roles } from '../../components/PrivateRoutes/roles';
 
 const Projects = (props) => {
+    const profileData = JSON.parse(localStorage.getItem('Feed_portal') || '{}');
+    const currentUser = profileData.role;
+    const accesibleRoles = [Roles.Admin, Roles.Manager];
+    const [showButtons, setShowButtons] = React.useState(true);
     const [open, setOpen] = useState(false);
     const [page, setPage] = React.useState(0);
     const [submitted, setSubmitted] = useState(false);
@@ -39,6 +44,15 @@ const Projects = (props) => {
     const searchRef: any = useRef();
     const [headerValues, setHeaderValues] = useState(UserListingHeader);
     const firstUpdate = useRef(true);
+    const [orderBy, setOrderBy]: any = React.useState('benchDays');
+    const [order, setOrder]: any = React.useState('desc');
+
+    useEffect(() => {
+        if (orderBy) {
+            const newRows = stableSort(rows, getComparator(order, orderBy));
+            setRows(newRows);
+        }
+    }, [order]);
 
     useEffect(() => {
         if (!isCrud) {
@@ -57,6 +71,12 @@ const Projects = (props) => {
         return () => {
             dispatch(clearState());
         };
+    }, []);
+
+    useEffect(() => {
+        if (accesibleRoles.indexOf(currentUser) === -1) {
+            setShowButtons(false);
+        }
     }, []);
 
     useEffect(() => {
@@ -94,7 +114,7 @@ const Projects = (props) => {
     }, [searchUserValue]);
 
     useEffect(() => {
-        let edited = [];
+        let edited: any = [];
         if (usersList.length > 0) {
             edited = usersList.map((item) =>
                 createData(
@@ -103,25 +123,27 @@ const Projects = (props) => {
                     item.fullName,
                     item.email,
                     item.projects.length
-                        ? item.projects.map((data, index) => {
-                              return (
-                                  <React.Fragment key={index}>
-                                      <span>{data.project.projectName}</span>
-                                      <span
-                                          className="skills mx-2"
-                                          style={{ backgroundColor: DASHBOARD_COLOURS[BENCHSTATUS[data.userType]] }}
-                                      >
-                                          {' '}
-                                          {BENCHSTATUS[data.userType]}
-                                      </span>
-                                  </React.Fragment>
-                              );
-                          })
-                        : //       (data.project.projectName + ' (' + BENCHSTATUS[data.userType] + ')  ,')
-                          //           .split(',')
-                          //           .join(''),
-                          //   )
-                          '_',
+                        ? showButtons
+                            ? item.projects.map((data, index) => {
+                                  return (
+                                      <React.Fragment key={index}>
+                                          <>
+                                              <span>{data.project.projectName}</span>
+                                              <span
+                                                  className="skills mx-2"
+                                                  style={{
+                                                      backgroundColor: DASHBOARD_COLOURS[BENCHSTATUS[data.userType]],
+                                                  }}
+                                              >
+                                                  {' '}
+                                                  {BENCHSTATUS[data.userType]}
+                                              </span>
+                                          </>
+                                      </React.Fragment>
+                                  );
+                              })
+                            : item.projects.map((data) => data.project.projectName).join(', ')
+                        : '_',
                     // item.projects.map((data) => data.project.projectName).join(', '),
                     item.userSkills.map((user) => {
                         const tagDetail = {
@@ -136,7 +158,12 @@ const Projects = (props) => {
                     item.roles.length > 0 ? item.roles[0].role.roleCode : '',
                 ),
             );
-            setRows(edited);
+            if (filterValue === 'unallocated') {
+                edited = stableSort(edited, getComparator(order, orderBy));
+                setRows(edited);
+            } else {
+                setRows(edited);
+            }
         }
         if (usersList && usersList.length === 0) {
             setRows([]);
@@ -298,18 +325,18 @@ const Projects = (props) => {
         // data.projects = data.projects.map((data) => data.project.projectName).join(', ');
         data.projects = data.projects.map((item, index) => {
             return (
-                <React.Fragment key={index}>
-                    <span>{item.project.projectName}</span>
-                    <span
+                <div key={index} className="mb-3 detail-project">
+                    <div>{item.project.projectName}</div>
+                    <div
                         className="skills mx-2"
                         style={{ backgroundColor: DASHBOARD_COLOURS[BENCHSTATUS[item.userType]] }}
                     >
                         {' '}
                         {BENCHSTATUS[item.userType]}
-                    </span>
-                </React.Fragment>
+                    </div>
+                </div>
             );
-        })
+        });
 
         return data;
     };
@@ -328,6 +355,42 @@ const Projects = (props) => {
         setSearchUserValue('');
         setDesignationFilterValue('');
     };
+
+    const handleRequestSort = (event: React.MouseEvent<unknown>, property) => {
+        const isAsc = orderBy === 'benchDays' && order === 'asc';
+        setOrder(isAsc ? 'desc' : 'asc');
+        setOrderBy('benchDays');
+    };
+
+    const createSortHandler = (property) => (event: React.MouseEvent<unknown>) => {
+        handleRequestSort(event, property);
+    };
+
+    const getComparator = (order, orderBy) => {
+        return order === 'desc'
+            ? (a, b) => descendingComparator(a, b, orderBy)
+            : (a, b) => -descendingComparator(a, b, orderBy);
+    };
+
+    const descendingComparator = (a, b, orderBy) => {
+        if (b[orderBy] < a[orderBy]) {
+            return -1;
+        }
+        if (b[orderBy] > a[orderBy]) {
+            return 1;
+        }
+        return 0;
+    };
+
+    function stableSort<T>(array: T[], comparator: (a: T, b: T) => number) {
+        const stabilizedThis = array.map((el, index) => [el, index] as [T, number]);
+        stabilizedThis.sort((a, b) => {
+            const order = comparator(a[0], b[0]);
+            if (order !== 0) return order;
+            return a[1] - b[1];
+        });
+        return stabilizedThis.map((el) => el[0]);
+    }
 
     let popupContent: any = null;
     let heading: any = null;
@@ -399,6 +462,9 @@ const Projects = (props) => {
                     addProject={(data) => maptoProject(data)}
                     changePage={(page) => changePage(page)}
                     gotoDetails={(data) => gotoDetails(data)}
+                    sortClicked={(property) => createSortHandler(property)}
+                    orderBy={orderBy}
+                    order={order}
                 ></UserTable>
             </div>
             <Dialog

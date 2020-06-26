@@ -177,7 +177,7 @@ const FriendList = (props) => {
             let newArray: any = [];
             values.values.resources.map((item, ind) => {
                 if (!item.id) {
-                    newArray.push(values.values.resources[ind])
+                    newArray.push(values.values.resources[ind]);
                     // setnewResource([...newResource, values.values.resources[ind]]);
                     // setnewResource(newResource => [...newResource, values.values.resources[ind]]);
                 }
@@ -339,7 +339,7 @@ const FriendList = (props) => {
                                             <div>
                                                 {values.resources &&
                                                 values.resources.length > 0 &&
-                                                (buttonClicked || edit) && !props.view ? (
+                                                (buttonClicked || edit) ? (
                                                     values.resources.map((_emp: any, index) => {
                                                         return (
                                                             <div key={`${_emp.userId} ${String(index)}`}>
@@ -347,9 +347,11 @@ const FriendList = (props) => {
                                                                     <div className="col-6 col-xs-12">
                                                                         <label>Employee Name </label>
                                                                     </div>
-                                                                    <div className="col-3 col-xs-12">
-                                                                        <label>Billable</label>
-                                                                    </div>
+                                                                    {!props.view ? (
+                                                                        <div className="col-3 col-xs-12">
+                                                                            <label>Billable</label>
+                                                                        </div>
+                                                                    ) : null}
                                                                 </div>
                                                                 <div className="row">
                                                                     <div
@@ -361,8 +363,12 @@ const FriendList = (props) => {
                                                                     >
                                                                         <AutoComplete
                                                                             errors={
-                                                                                `errors.resources[${index}].userId` &&
-                                                                                submitted
+                                                                                errors.resources && submitted
+                                                                                    ? errors.resources
+                                                                                    : false
+
+                                                                                // `errors.resources[${index}].userId` ?
+                                                                                // (errors as any).resources[index]['userId'] : null
                                                                             }
                                                                             onChange={(e) => {
                                                                                 setFieldTouched(
@@ -386,39 +392,47 @@ const FriendList = (props) => {
                                                                             }
                                                                         ></AutoComplete>
                                                                     </div>
-                                                                    <div className="col-3">
-                                                                        <Field
-                                                                            type="hidden"
-                                                                            as="select"
-                                                                            className={
-                                                                                `errors.resources[${index}].userType` &&
-                                                                                submitted
-                                                                                    ? 'input-danger mySelect'
-                                                                                    : 'mySelect'
-                                                                            }
-                                                                            placeholder="Billable"
-                                                                            name={`resources[${index}].userType`}
-                                                                        >
-                                                                            <option value="billable">Yes</option>
-                                                                            <option value="nonBillable">No</option>
-                                                                        </Field>
-                                                                    </div>
-                                                                    <div className="col-3">
-                                                                        <div className="">
-                                                                            <button
-                                                                                type="button"
-                                                                                className={classes.btn_remove + ' btn'}
-                                                                                onClick={() => {
-                                                                                    addRemoved(values.resources[index]);
-                                                                                    arrayHelpers.remove(index);
-                                                                                }}
+                                                                    {!props.view ? (
+                                                                        <div className="col-3">
+                                                                            <Field
+                                                                                type="hidden"
+                                                                                as="select"
+                                                                                className={
+                                                                                    `errors.resources[${index}].userType` &&
+                                                                                    submitted
+                                                                                        ? 'input-danger mySelect'
+                                                                                        : 'mySelect'
+                                                                                }
+                                                                                placeholder="Billable"
+                                                                                name={`resources[${index}].userType`}
                                                                             >
-                                                                                <HighlightOffRoundedIcon
-                                                                                    className={classes.removeIcon}
-                                                                                ></HighlightOffRoundedIcon>
-                                                                            </button>
+                                                                                <option value="billable">Yes</option>
+                                                                                <option value="nonBillable">No</option>
+                                                                            </Field>
                                                                         </div>
-                                                                    </div>
+                                                                    ) : null}
+                                                                    {!props.view ? (
+                                                                        <div className="col-3">
+                                                                            <div className="">
+                                                                                <button
+                                                                                    type="button"
+                                                                                    className={
+                                                                                        classes.btn_remove + ' btn'
+                                                                                    }
+                                                                                    onClick={() => {
+                                                                                        addRemoved(
+                                                                                            values.resources[index],
+                                                                                        );
+                                                                                        arrayHelpers.remove(index);
+                                                                                    }}
+                                                                                >
+                                                                                    <HighlightOffRoundedIcon
+                                                                                        className={classes.removeIcon}
+                                                                                    ></HighlightOffRoundedIcon>
+                                                                                </button>
+                                                                            </div>
+                                                                        </div>
+                                                                    ) : null}
                                                                 </div>
                                                             </div>
                                                         );

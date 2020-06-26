@@ -30,10 +30,15 @@ const Projects = (props) => {
     const [btnText, setBtnText]: any = useState('Save');
     const [deleteConfirmationId, setDeleteConfirmationId]: any = useState(null);
     const searchRef: any = useRef();
+    const firstUpdate = useRef(true);
 
     
     useEffect(() => {
         if (!isCrud) {
+            if (firstUpdate.current && props.location.state) {
+                firstUpdate.current = false;
+                return;
+            }
             // dispatch(listProject('project?limit=50&skip=0'));
             allSearch();
         }
