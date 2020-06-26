@@ -107,6 +107,7 @@ const CustomPaginationActionsTable = (props) => {
             ? tableData.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
             : tableData;
     const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+    const [id, setId] = React.useState('');
 
     useEffect(() => {
         if (accesibleRoles.indexOf(currentUser) === -1) {
@@ -132,11 +133,13 @@ const CustomPaginationActionsTable = (props) => {
         setPage(0);
     };
 
-    const handleClick = (event) => {
+    const handleClick = (event, id) => {
+        setId(id);
         setAnchorEl(event.currentTarget);
     };
 
     const handleClose = () => {
+        setId('');
         setAnchorEl(null);
     };
 
@@ -241,14 +244,14 @@ const CustomPaginationActionsTable = (props) => {
 
                                                 <div className="small-device">
                                                     <MoreVertIcon
-                                                        onClick={handleClick}
+                                                        onClick={(event) => handleClick(event, row.id)}
                                                         style={{ cursor: 'pointer' }}
                                                     ></MoreVertIcon>
                                                     <Menu
                                                         id="simple-menu"
                                                         anchorEl={anchorEl}
                                                         keepMounted
-                                                        open={Boolean(anchorEl)}
+                                                        open={id === row.id}
                                                         onClose={handleClose}
                                                         className="menu"
                                                     >

@@ -47,7 +47,7 @@ const UserDetailComponent = (props) => {
                             <span className="pl-2">{props.initialState.qbId}</span>
                         </div>
                     </div>
-                    {props.initialState.benchDate ? (
+                    {props.initialState.benchDate && showLabel ? (
                         <div className="mb-2">
                             Benched from:
                             <span className="pl-2">

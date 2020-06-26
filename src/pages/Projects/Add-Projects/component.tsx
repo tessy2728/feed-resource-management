@@ -7,6 +7,7 @@ import AutoComplete from '../../../components/AutoComplete/Component';
 import AutoCompleteChip from '../../../components/AutoCompleteTags/component';
 import { useDispatch } from 'react-redux';
 import { addProjectfuntion, editProject } from '../../../slices/addProjectSlice';
+import get from 'lodash/get';
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -363,9 +364,16 @@ const FriendList = (props) => {
                                                                     >
                                                                         <AutoComplete
                                                                             errors={
-                                                                                errors.resources && submitted
-                                                                                    ? errors.resources
-                                                                                    : false
+                                                                                get(
+                                                                                    errors,
+                                                                                    `resources.${index}.userId`,
+                                                                                    // ['resources', index, 'userId'],
+                                                                                    false,
+                                                                                ) && submitted
+
+                                                                                // errors.resources && submitted
+                                                                                //     ? errors.resources
+                                                                                //     : false
 
                                                                                 // `errors.resources[${index}].userId` ?
                                                                                 // (errors as any).resources[index]['userId'] : null
@@ -398,8 +406,12 @@ const FriendList = (props) => {
                                                                                 type="hidden"
                                                                                 as="select"
                                                                                 className={
-                                                                                    `errors.resources[${index}].userType` &&
-                                                                                    submitted
+                                                                                    get(
+                                                                                        errors,
+                                                                                        `resources.${index}.userType`,
+                                                                                        // ['resources', index, 'userId'],
+                                                                                        false,
+                                                                                    ) && submitted
                                                                                         ? 'input-danger mySelect'
                                                                                         : 'mySelect'
                                                                                 }

@@ -323,21 +323,22 @@ const Projects = (props) => {
             data.diffDays = diffDays;
         }
         // data.projects = data.projects.map((data) => data.project.projectName).join(', ');
-        data.projects = data.projects.map((item, index) => {
-            return (
-                <div key={index} className="mb-3 detail-project">
-                    <div>{item.project.projectName}</div>
-                    <div
-                        className="skills mx-2"
-                        style={{ backgroundColor: DASHBOARD_COLOURS[BENCHSTATUS[item.userType]] }}
-                    >
-                        {' '}
-                        {BENCHSTATUS[item.userType]}
-                    </div>
-                </div>
-            );
-        });
-
+        data.projects = showButtons
+            ? data.projects.map((item, index) => {
+                  return (
+                      <div key={index} className="mb-3 detail-project">
+                          <div>{item.project.projectName}</div>
+                          <div
+                              className="skills mx-2"
+                              style={{ backgroundColor: DASHBOARD_COLOURS[BENCHSTATUS[item.userType]] }}
+                          >
+                              {' '}
+                              {BENCHSTATUS[item.userType]}
+                          </div>
+                      </div>
+                  );
+              })
+            : data.projects.map((item) => item.project.projectName).join(', ');
         return data;
     };
 
