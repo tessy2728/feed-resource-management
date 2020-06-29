@@ -165,6 +165,7 @@ label {
     padding: 8px 16px !important;
     font-weight: 500 !important;
     // white-space: nowrap;
+    max-width: 25rem;
     font-family: 'Montserrat', 'Helvetica Neue', 'Arial', 'sans-serif' !important;
 }
 .table-header {
@@ -289,6 +290,15 @@ circle {
 
 .skills {
     padding: 7px 20px;
+    border-radius: 15px;
+    font-weight: 700;
+    color: #fff;
+    text-align: left !important;
+    margin-top: 5px;
+}
+
+.billable {
+    padding: 4px 11px;
     border-radius: 15px;
     font-weight: 700;
     color: #fff;

@@ -130,7 +130,7 @@ const Projects = (props) => {
                                           <>
                                               <span>{data.project.projectName}</span>
                                               <span
-                                                  className="skills mx-2 d-inline-block"
+                                                  className="billable mx-2 d-inline-block"
                                                   style={{
                                                       backgroundColor: DASHBOARD_COLOURS[BENCHSTATUS[data.userType]],
                                                   }}
@@ -329,7 +329,7 @@ const Projects = (props) => {
                       <div key={index} className="mb-3 detail-project">
                           <div>{item.project.projectName}</div>
                           <div
-                              className="skills mx-2"
+                              className="billable mx-2"
                               style={{ backgroundColor: DASHBOARD_COLOURS[BENCHSTATUS[item.userType]] }}
                           >
                               {' '}

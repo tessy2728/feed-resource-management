@@ -6,6 +6,10 @@ import { BenchFilterSelect, DesignationFilter, ProjectTypeFilter } from '../../c
 import SelectFilter from '../SelectFilter/component';
 import SelectSearchFilter from '../SelectSearchFilter/component';
 import { Roles } from '../PrivateRoutes/roles';
+import PersonAddIcon from '@material-ui/icons/PersonAdd';
+import CancelPresentationIcon from '@material-ui/icons/CancelPresentation';
+import ClearIcon from '@material-ui/icons/Clear';
+import PostAddIcon from '@material-ui/icons/PostAdd';
 
 const layout = (props) => {
     const accesibleRoles = [Roles.Admin, Roles.Manager];
@@ -77,12 +81,17 @@ const layout = (props) => {
                         </div>
                         <div className="add-button-container">
                             {filterStatus}
-                            <button className="btn btn-cancel" onClick={() => props.clear(true)}>
-                                Clear
+                            <button className="btn btn-cancel" onClick={() => props.clear(true)} title="clear">
+                                {/* Clear */}
+                                <ClearIcon />
                             </button>
                             {showButton ? (
-                                <button className="btn btn-add" onClick={() => props.addNew(true)}>
-                                    {props.btnText}
+                                <button
+                                    className="btn btn-add-icon"
+                                    onClick={() => props.addNew(true)}
+                                    title={props.isUser ? 'Add User' : 'Add Project'}
+                                >
+                                    {props.btnText === 'Add User' ? <PersonAddIcon /> : <PostAddIcon />}
                                 </button>
                             ) : null}
                         </div>

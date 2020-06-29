@@ -4,7 +4,7 @@ import Autocomplete from '@material-ui/lab/Autocomplete';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import axios from '../../core/axios/index';
 import Chip from '@material-ui/core/Chip';
-import {colours} from '../../core/utils/tagColors';
+import { colours } from '../../core/utils/tagColors';
 
 interface TechnologyType {
     tag: string;
@@ -16,7 +16,6 @@ function sleep(delay = 0) {
         setTimeout(resolve, delay);
     });
 }
-
 
 const Asynchronous = (props) => {
     const [open, setOpen] = React.useState(false);
@@ -43,7 +42,7 @@ const Asynchronous = (props) => {
     }, [open]);
 
     React.useEffect(() => {
-        onChangeHandle('')
+        onChangeHandle('');
     }, [open]);
 
     React.useEffect(() => {
@@ -68,7 +67,7 @@ const Asynchronous = (props) => {
     };
 
     const handleDelete = (chip) => {
-        let s = initailValue.filter(chipInit => chipInit.tag !== chip.tag);
+        let s = initailValue.filter((chipInit) => chipInit.tag !== chip.tag);
         setInitailValue(s);
         props.onChange(s);
         if (chip.id) {
@@ -84,24 +83,35 @@ const Asynchronous = (props) => {
         <Autocomplete
             multiple
             disableClearable={props.clear}
-            limitTags={props.clear ? 2 : 10}
+            limitTags={props.clear ? 1 : 10}
             onInputChange={onChangeHandle}
             getOptionLabel={(option: any) => (option.tag ? option.tag : option.skill ? option.skill : option)}
-            options={options}
+            options={[...initailValue, ...options]}
+            filterSelectedOptions
             value={initailValue}
             inputValue={inputValue}
+            // getOptionSelected={(option: any, values) => {
+            //     return option.tag === values.tag ? values.tag: values;
+            // }}
             // defaultValue={[{ tag: 'Angular', id: '' }]}
             onChange={(event, val) => {
                 if (val) {
-                    handleChange(val);
-                    props.onChange(val);
+                    const len = val.length;
+                    if (len) {
+                        const lastItem = val[len - 1].tag;
+                        const index = val.findIndex(item => item ===lastItem);
+                        if (index === -1) {
+                            handleChange(val);
+                            props.onChange(val);
+                        }
+                    }
                 }
             }}
             renderTags={(value: any, getTagProps) => {
                 return value.map((option: any, index: number) => (
                     <Chip
                         {...getTagProps({ index })}
-                        style={{backgroundColor:colours[option.tag ? option.tag: option], color:"#fff"}}
+                        style={{ backgroundColor: colours[option.tag ? option.tag : option], color: '#fff' }}
                         color="primary"
                         onDelete={(e) => {
                             handleDelete(option);

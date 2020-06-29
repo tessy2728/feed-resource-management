@@ -29,7 +29,7 @@ export const Layout = styled.div`
         padding: 8px;
         border-radius: 5px;
         width: 15rem;
-        margin:  0 8px;
+        margin: 0 8px;
         .search-icon {
             color: gray;
             margin-right: 5px;
@@ -69,15 +69,26 @@ export const Layout = styled.div`
             background-color: #33c2f8;
         }
     }
-    .btn-cancel {
-        padding: 10px 16px;
+    .btn-add-icon {
         background-color: #61dafb;
-        opacity: .85;
         border-radius: 5px;
         color: black;
         font-size: 1rem;
         font-weight: 500;
-        min-width: 5rem;
+        font-family: 'Muli', sans-serif;
+        padding: 8px 20px;
+        &:hover {
+            background-color: #33c2f8;
+        }
+    }
+    .btn-cancel {
+        padding: 8px 11px;
+        background-color: #61dafb;
+        opacity: 0.85;
+        border-radius: 5px;
+        color: black;
+        font-size: 1rem;
+        font-weight: 500;
         margin-right: 5px;
         font-family: 'Muli', sans-serif;
         &:hover {
@@ -87,5 +98,11 @@ export const Layout = styled.div`
     .add-button-container {
         display: flex;
         align-items: center;
+    }
+
+    @media (max-width: 1368px) {
+        .search-container {
+            width: 11rem;
+        }
     }
 `;
