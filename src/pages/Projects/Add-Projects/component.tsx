@@ -20,7 +20,7 @@ const useStyles = makeStyles((theme) => ({
         borderRadius: '5px',
         color: 'black',
         fontSize: '1rem',
-        minWidth: '10rem',
+        minWidth: '8rem',
         fontWeight: 500,
         margin: '0',
         padding: '10px 22px',
@@ -41,6 +41,7 @@ const useStyles = makeStyles((theme) => ({
 const ValidationSchema = Yup.object().shape({
     projectName: Yup.string().trim().min(2, 'Too Short!').max(50, 'Too Long!').required('Required'),
     projectType: Yup.string().required('Type Required'),
+    projectStatus: Yup.string().required('Type Required'),
     details: Yup.string().required('Details Required'),
     resources: Yup.array().of(
         Yup.object().shape({
@@ -55,6 +56,7 @@ const FriendList = (props) => {
     const dispatch = useDispatch();
     const formRef = useRef() as any;
     const [selectedType, setSelectedType] = useState('');
+    const [selectedStatus, setSelectedStatus] = useState('Active')
     const [buttonClicked, setButtonClicked] = useState(false);
     const [submitted, setSubmitted] = useState(false);
     const [edit, setEdit] = useState(false);
@@ -63,6 +65,7 @@ const FriendList = (props) => {
     const [initialValues, setInitialValues] = useState({
         projectName: '',
         projectType: 'TM',
+        projectStatus: 'Active',
         details: '',
         technology: [],
         resources: [] as any,
@@ -100,6 +103,16 @@ const FriendList = (props) => {
             setSelectedType('TM');
         } else if (e.target.value === 'FC') {
             setSelectedType('FC');
+        }
+    };
+
+    const handleSelectStatusChange = (e) => {
+        if (e.target.value === 'Active') {
+            setSelectedStatus('Active');
+            console.log(selectedStatus);
+        } else if (e.target.value === 'Upcoming') {
+            setSelectedStatus('Upcoming');
+            console.log(selectedStatus);
         }
     };
 
@@ -245,15 +258,18 @@ const FriendList = (props) => {
                                     return (
                                         <div className="modal-body-content">
                                             <div className="row">
-                                                <div className="col-6 col-xs-12">
+                                                <div className="col-5 col-xs-12">
                                                     <label>Name</label>
                                                 </div>
                                                 <div className="col-3 col-xs-12">
                                                     <label>Type</label>
                                                 </div>
+                                                <div className="col-2 col-xs-12">
+                                                    <label>Status</label>
+                                                </div>
                                             </div>
                                             <div className="row">
-                                                <div className="col-6 col-xs-12">
+                                                <div className="col-5 col-xs-12">
                                                     <Field
                                                         type="text"
                                                         placeholder="Name"
@@ -287,7 +303,30 @@ const FriendList = (props) => {
                                                         <option value="FC">Fixed Cost</option>
                                                     </Field>
                                                 </div>
-                                                <div className="col-3">
+                                                <div className="col-2 col-xs-12">
+                                                    <Field
+                                                        as="select"
+                                                        className={
+                                                            errors.projectStatus && submitted
+                                                                ? 'input-danger mySelect'
+                                                                : 'mySelect'
+                                                        }
+                                                        placeholder="Select Status"
+                                                        value={values.projectStatus}
+                                                        onChange={(e) => {
+                                                            handleChange(e);
+                                                            handleSelectStatusChange(e);
+                                                        }}
+                                                        name="projectStatus"
+                                                    >
+                                                        <option value="" disabled>
+                                                            Select Status
+                                                        </option>
+                                                        <option value="Active">Active</option>
+                                                        <option value="Upcoming">Upcoming</option>
+                                                    </Field>
+                                                </div>
+                                                <div className="col-2.5">
                                                     <div>
                                                         <button
                                                             type="button"
@@ -300,7 +339,7 @@ const FriendList = (props) => {
                                                                 setButtonClicked(true);
                                                             }}
                                                         >
-                                                            Add Employees
+                                                            Add Employee
                                                         </button>
                                                     </div>
                                                 </div>
@@ -400,7 +439,7 @@ const FriendList = (props) => {
                                                                             }
                                                                         ></AutoComplete>
                                                                     </div>
-                                                                    {!props.view ? (
+                                                                    {(selectedStatus === 'Active')? (
                                                                         <div className="col-3">
                                                                             <Field
                                                                                 type="hidden"
@@ -422,7 +461,26 @@ const FriendList = (props) => {
                                                                                 <option value="nonBillable">No</option>
                                                                             </Field>
                                                                         </div>
-                                                                    ) : null}
+                                                                    ) : <div className="col-3">
+                                                                    <Field
+                                                                        type="hidden"
+                                                                        as="select"
+                                                                        className={
+                                                                            get(
+                                                                                errors,
+                                                                                `resources.${index}.userType`,
+                                                                                // ['resources', index, 'userId'],
+                                                                                false,
+                                                                            ) && submitted
+                                                                                ? 'input-danger mySelect'
+                                                                                : 'mySelect'
+                                                                        }
+                                                                        placeholder="User Type"
+                                                                        name={`resources[${index}].userType`}
+                                                                    >
+                                                                        <option value="booking">Booking</option>
+                                                                    </Field>
+                                                                </div>}
                                                                     {!props.view ? (
                                                                         <div className="col-3">
                                                                             <div className="">
