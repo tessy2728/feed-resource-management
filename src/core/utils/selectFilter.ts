@@ -85,5 +85,8 @@ export const ProjectTypeFilter = [
         value: 'all',
         label: 'All',
     },
-
+    {
+        value: 'upcoming',
+        label: 'Upcoming'
+    }
 ];

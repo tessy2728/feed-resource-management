@@ -56,7 +56,7 @@ const FriendList = (props) => {
     const dispatch = useDispatch();
     const formRef = useRef() as any;
     const [selectedType, setSelectedType] = useState('');
-    const [selectedStatus, setSelectedStatus] = useState('Active')
+    const [selectedStatus, setSelectedStatus] = useState('active')
     const [buttonClicked, setButtonClicked] = useState(false);
     const [submitted, setSubmitted] = useState(false);
     const [edit, setEdit] = useState(false);
@@ -65,7 +65,7 @@ const FriendList = (props) => {
     const [initialValues, setInitialValues] = useState({
         projectName: '',
         projectType: 'TM',
-        projectStatus: 'Active',
+        projectStatus: 'active',
         details: '',
         technology: [],
         resources: [] as any,
@@ -89,6 +89,9 @@ const FriendList = (props) => {
         if (props.edit && props.initialState.id) {
             setEdit(true);
             setInitialValues(props.initialState);
+            if(props.initialState.projectStatus){
+                setSelectedStatus(props.initialState.projectStatus);
+            }
         }
     }, [props.initialState]);
 
@@ -107,12 +110,10 @@ const FriendList = (props) => {
     };
 
     const handleSelectStatusChange = (e) => {
-        if (e.target.value === 'Active') {
-            setSelectedStatus('Active');
-            console.log(selectedStatus);
-        } else if (e.target.value === 'Upcoming') {
-            setSelectedStatus('Upcoming');
-            console.log(selectedStatus);
+        if (e.target.value === 'active') {
+            setSelectedStatus('active');
+        } else if (e.target.value === 'upcoming') {
+            setSelectedStatus('upcoming');
         }
     };
 
@@ -172,7 +173,10 @@ const FriendList = (props) => {
         if (editResource.length) {
             values.editResource = editResource;
         }
-        const { resources, createdAt, createdBy, id, isActive, projectStatus, technology, ...data } = values;
+        if (selectedStatus) {
+            values.projectStatus = selectedStatus;
+        }
+        const { resources, createdAt, createdBy, id, isActive, technology, ...data } = values;
         return data;
     };
 
@@ -322,8 +326,8 @@ const FriendList = (props) => {
                                                         <option value="" disabled>
                                                             Select Status
                                                         </option>
-                                                        <option value="Active">Active</option>
-                                                        <option value="Upcoming">Upcoming</option>
+                                                        <option value="active">Active</option>
+                                                        <option value="upcoming">Upcoming</option>
                                                     </Field>
                                                 </div>
                                                 <div className="col-2.5">
@@ -334,7 +338,7 @@ const FriendList = (props) => {
                                                             onClick={() => {
                                                                 arrayHelpers.push({
                                                                     userId: '',
-                                                                    userType: 'billable',
+                                                                    userType: 'booked',
                                                                 });
                                                                 setButtonClicked(true);
                                                             }}
@@ -439,7 +443,7 @@ const FriendList = (props) => {
                                                                             }
                                                                         ></AutoComplete>
                                                                     </div>
-                                                                    {(selectedStatus === 'Active')? (
+                                                                    {(selectedStatus === 'active')? (
                                                                         <div className="col-3">
                                                                             <Field
                                                                                 type="hidden"
@@ -475,10 +479,10 @@ const FriendList = (props) => {
                                                                                 ? 'input-danger mySelect'
                                                                                 : 'mySelect'
                                                                         }
-                                                                        placeholder="User Type"
+                                                                        placeholder="Billable"
                                                                         name={`resources[${index}].userType`}
                                                                     >
-                                                                        <option value="booking">Booking</option>
+                                                                        <option value="booked">Booking</option>
                                                                     </Field>
                                                                 </div>}
                                                                     {!props.view ? (
