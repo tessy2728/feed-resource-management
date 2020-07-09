@@ -86,6 +86,8 @@ const Dashboard = () => {
 
     const projectCount = useSelector((state: DefaultStore) => state.dashboard.projectCount);
 
+    const upcomingProjectCount = useSelector((state: DefaultStore) => state.dashboard.upcomingProjectCount);
+
     const splittedAllocatedUserSkillCount = useSelector(
         (state: DefaultStore) => state.dashboard.splittedAllocatedUserSkillCount,
     );
@@ -492,6 +494,31 @@ const Dashboard = () => {
                                                                 component="p"
                                                             >
                                                                 Fixed cost
+                                                            </Typography>
+                                                        </ContentWrapper>
+                                                    </Link>
+                                                </Grid>
+                                                <Grid item lg={12}>
+                                                    <Link
+                                                        to={{
+                                                            pathname: '/home/projects',
+                                                            state: { filterProjectType: 'upcoming' },
+                                                        }}
+                                                    >
+                                                        <ContentWrapper>
+                                                            <Typography
+                                                                variant="h5"
+                                                                color="textSecondary"
+                                                                component="p"
+                                                            >
+                                                                {upcomingProjectCount}
+                                                            </Typography>
+                                                            <Typography
+                                                                variant="subtitle2"
+                                                                color="textSecondary"
+                                                                component="p"
+                                                            >
+                                                                Upcoming
                                                             </Typography>
                                                         </ContentWrapper>
                                                     </Link>

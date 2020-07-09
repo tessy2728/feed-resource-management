@@ -13,6 +13,7 @@ const initialState = {
     unallocatedUserCount: 0,
     shadowUserCount: 0,
     projectCount: 0,
+    upcomingProjectCount: 0,
     projectTypeCount: [],
     splittedUserSkillCount: [],
     splittedAllocatedUserSkillCount: [],
@@ -37,6 +38,7 @@ const dashboard = createSlice({
             state.unallocatedUserCount = parseInt(action.payload.unallocatedUserCount);
             state.projectCount = parseInt(action.payload.projectCount);
             state.projectTypeCount = action.payload.projectTypeCount;
+            state.upcomingProjectCount = parseInt(action.payload.upcomingProjectData);
             state.shadowUserCount = parseInt(action.payload.shadowUserCount);
             state.splittedAllocatedUserSkillCount = action.payload.splittedAllocatedUserSkillCount;
             state.splittedUnAllocatedUserSkillCount = action.payload.splittedUnAllocatedUserSkillCount;
