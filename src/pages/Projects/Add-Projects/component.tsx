@@ -336,10 +336,18 @@ const FriendList = (props) => {
                                                             type="button"
                                                             className={classes.btn_add + ' btn_add'}
                                                             onClick={() => {
-                                                                arrayHelpers.push({
-                                                                    userId: '',
-                                                                    userType: 'booked',
-                                                                });
+                                                                if(selectedStatus === 'active'){
+                                                                    arrayHelpers.push({
+                                                                        userId: '',
+                                                                        userType: 'billable',
+                                                                    });
+                                                                } else {
+                                                                    arrayHelpers.push({
+                                                                        userId: '',
+                                                                        userType: 'booked',
+                                                                    });
+                                                                }
+
                                                                 setButtonClicked(true);
                                                             }}
                                                         >

@@ -16,6 +16,10 @@ export const BenchFilterSelect = [
         label: 'Benched',
     },
     {
+        value: 'booked',
+        label: 'Booked',
+    },
+    {
         value: 'all',
         label: 'All',
     },
@@ -26,6 +30,7 @@ export const BENCHSTATUS = {
     billable: 'Billable',
     nonBillable: 'Shadow',
     unallocated: 'Bench',
+    booked: 'Booked'
 }
 
 
