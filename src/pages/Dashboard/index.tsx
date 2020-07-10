@@ -28,6 +28,7 @@ import { DefaultStore } from '../../core/model/store.model';
 import { ReactComponent as BillableIcon } from '../../assets/img/billable.svg';
 import { ReactComponent as BenchedIcon } from '../../assets/img/benched.svg';
 import { ReactComponent as ShadowIcon } from '../../assets/img/shadow.svg';
+import { ReactComponent as BookedIcon } from '../../assets/img/booked.svg';
 import { Roles } from '../../components/PrivateRoutes/roles';
 import { history } from '../../core/helpers/history';
 
@@ -48,7 +49,21 @@ const dashboardColours = {
         primary: 'rgb(69, 73, 74)',
         light: 'rgb(69, 73, 74, 0.3)',
     },
+    booked: {
+        primary: 'rgb(97, 72, 171)',
+        light: 'rgb(97, 72, 171, 0.3)',
+    }
 };
+
+const section = {
+    height: "100%",
+    marginTop: -10,
+  };
+
+const lowerSection = {
+    height: "100%",
+    marginTop: -5,
+}
 
 const technologies = Object.keys(technologiesThemeColors);
 
@@ -75,6 +90,8 @@ const Dashboard = () => {
     const totalUsers = useSelector((state: DefaultStore) => state.dashboard.totalUsers);
 
     const billableUserCount = useSelector((state: DefaultStore) => state.dashboard.billableUserCount);
+
+    const bookedUserCount = useSelector((state: DefaultStore) => state.dashboard.bookedUserCount);
 
     const allocatedUserCount = useSelector((state: DefaultStore) => state.dashboard.allocatedUserCount);
 
@@ -298,13 +315,13 @@ const Dashboard = () => {
     // console.log(getEmployeeChartData());
     return (
         <DashboardWrapper>
-            <Grid container direction="row" spacing={6} justify="space-evenly" alignItems="flex-start">
+            <Grid container direction="row" spacing={1} justify="space-evenly" alignItems="flex-start">
                 <Grid item lg={5} xs={12}>
                     <Typography variant="subtitle1" color="textPrimary" component="p" className={styles.sectionHeader}>
                         Users
                     </Typography>
                     <GridWrapper>
-                        <Grid container spacing={4} justify="flex-start">
+                        <Grid container spacing={2} justify="flex-start">
                             <Grid item xs={12} lg={6}>
                                 <Link to="/home/user-page">
                                     <OverviewCard
@@ -357,7 +374,7 @@ const Dashboard = () => {
 
                             {/* only show benched data to Admin and manager */}
                             {[Roles.Admin, Roles.Manager].includes(profileData.role) && (
-                                <Grid item xs={12} lg={6}>
+                                <Grid item xs={12} lg={6} style={section}>
                                     <Link to={{ pathname: '/home/user-page', state: { filterValue: 'unallocated' } }}>
                                         <OverviewCard
                                             title="Benched"
@@ -382,7 +399,7 @@ const Dashboard = () => {
                                 </Grid>
                             )}
                             {[Roles.Admin, Roles.Manager].includes(profileData.role) && (
-                                <Grid item xs={12} lg={6}>
+                                <Grid item xs={12} lg={6} style={section}>
                                     <Link to={{ pathname: '/home/user-page', state: { filterValue: 'nonBillable' } }}>
                                         <OverviewCard
                                             title="Shadow"
@@ -406,6 +423,33 @@ const Dashboard = () => {
                                     </Link>
                                 </Grid>
                             )}
+                            {[Roles.Admin, Roles.Manager].includes(profileData.role) && (
+                                <Grid container justify="center">
+                                <Grid item xs={12} lg={6}>
+                                    <Link to={{ pathname: '/home/user-page', state: { filterValue: 'booked' } }}>
+                                        <OverviewCard
+                                            title="Booked"
+                                            content={bookedUserCount}
+                                            icon={
+                                                <BookedIcon
+                                                    width={60}
+                                                    height={60}
+                                                    fill={dashboardColours.booked.primary}
+                                                />
+                                            }
+                                            subInfo={
+                                                <ProgressBar
+                                                    barColor={dashboardColours.booked.primary}
+                                                    barBackgroungColor={dashboardColours.booked.light}
+                                                    value={(bookedUserCount / totalUsers) * 100}
+                                                    tooltip={`${bookedUserCount} / ${totalUsers} employess`}
+                                                />
+                                            }
+                                        />
+                                    </Link>
+                                </Grid>
+                                </Grid>
+                            )}
                         </Grid>
                     </GridWrapper>
                 </Grid>
@@ -417,9 +461,9 @@ const Dashboard = () => {
                         <Grid container spacing={4} justify="flex-start">
                             <Grid item xs={12} lg={12}>
                                 <ProjectsOverviewCardWrapper>
-                                    <Grid container spacing={4}>
+                                    <Grid container spacing={5}>
                                         <Grid item lg={4} style={{ borderRight: '1px solid rgb(217,217,222)' }}>
-                                            <Grid container direction="column" spacing={2}>
+                                            <Grid container direction="column" spacing={3}>
                                                 <Grid item lg={12}>
                                                     <Link to="/home/projects">
                                                         <MainContentWrapper>

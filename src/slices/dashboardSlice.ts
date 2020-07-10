@@ -36,6 +36,7 @@ const dashboard = createSlice({
             state.allocatedUserCount = parseInt(action.payload.allocatedUserCount);
             state.billableUserCount = parseInt(action.payload.billableUserCount);
             state.unallocatedUserCount = parseInt(action.payload.unallocatedUserCount);
+            state.bookedUserCount = parseInt(action.payload.bookedUserCount);
             state.projectCount = parseInt(action.payload.projectCount);
             state.projectTypeCount = action.payload.projectTypeCount;
             state.upcomingProjectCount = parseInt(action.payload.upcomingProjectData) || 0;
