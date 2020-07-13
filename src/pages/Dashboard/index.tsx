@@ -62,7 +62,7 @@ const section = {
 
 const lowerSection = {
     height: "100%",
-    marginTop: -5,
+    marginTop: -3,
 }
 
 const technologies = Object.keys(technologiesThemeColors);
@@ -424,7 +424,7 @@ const Dashboard = () => {
                                 </Grid>
                             )}
                             {[Roles.Admin, Roles.Manager].includes(profileData.role) && (
-                                <Grid container justify="center">
+                                <Grid container justify="center" style={lowerSection}>
                                 <Grid item xs={12} lg={6}>
                                     <Link to={{ pathname: '/home/user-page', state: { filterValue: 'booked' } }}>
                                         <OverviewCard
