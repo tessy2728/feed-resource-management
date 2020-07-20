@@ -47,7 +47,7 @@ const dashRoutes = [
     {
         path: '/calendar',
         name: 'Calendar',
-        icon: 'ui-1_bell-53',
+        icon: 'ui-1_calendar-60',
         component: Calendar,
         layout: '/home',
         role: [Roles.Admin, Roles.Manager, Roles.User],
