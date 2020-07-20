@@ -5,4 +5,5 @@ export interface DefaultStore {
     userCrud: any;
     projectCrud: any;
     dashboard: any;
+    calendar: any;
 }

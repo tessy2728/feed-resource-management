@@ -28,3 +28,12 @@ export const DASHBOARD_COLOURS = {
         light: 'rgb(69, 73, 74, 0.3)',
     },
 };
+
+export const CALANDAR_COLOURS = {
+    veryLightGrey: '#ccc',
+    lightGrey: '#d4d4d4',
+    pureWhite: '#fff',
+    speechBlue: '#3f51b5',
+    black: '#333',
+    almond: '#172b3b',
+};

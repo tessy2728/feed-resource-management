@@ -72,6 +72,7 @@ interface PopupProps {
     children: any;
     btnText?: string;
     view?: boolean;
+    showHeading?: boolean;
 }
 
 const CustomizedDialogs = (props: PopupProps) => {
@@ -106,12 +107,12 @@ const CustomizedDialogs = (props: PopupProps) => {
                 onClose={handleClickOutside}
                 maxWidth={props.width ? props.width : 'md'}
             >
-                {props.showSave ? (
+                {props.showSave || props.showHeading ? (
                     <DialogTitle id="customized-dialog-title" onClose={() => props.toggleDialogBox(false)}>
                         {props.heading}
                     </DialogTitle>
                 ) : null}
-                <DialogContent dividers>
+                <DialogContent dividers={props.showSave ?? false}>
                     {/* {React.cloneElement(props.children, { submitted: submitted })} */}
                     {props.children}
                 </DialogContent>

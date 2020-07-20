@@ -13,10 +13,9 @@ const LoginComponent = () => {
     const location = useLocation();
     const dispatch = useDispatch();
 
-    const  {isSignedIn}  = useSelector((state: DefaultStore) => state.auth);
+    const { isSignedIn } = useSelector((state: DefaultStore) => state.auth);
 
     const onVerify = useCallback(() => dispatch(signIn('sso/auth/verify/' + location.search)), [dispatch]);
-
 
     useEffect(() => {
         if (location.search) {
@@ -24,11 +23,11 @@ const LoginComponent = () => {
         }
         if (isSignedIn) {
             history.push('/home');
-        };
+        }
     }, []);
 
     const handleClick = () => {
-        window.location.href = 'http://api.feed.qburst.build/api/v1/sso/auth/login?service=feedCentralApp';
+        window.location.href = 'http://api.feed.qburst.build/api/v1/sso/auth/login?service=feedCentralAppLocal';
     };
 
     return (

@@ -7,6 +7,7 @@ import authReducer from '../slices/authSlice';
 import userCrudReducer from '../slices/addUserSlice';
 import projectReducer from '../slices/addProjectSlice';
 import dashboardReducer from '../slices/dashboardSlice';
+import calendarReducer from '../slices/calendarSlice';
 
 const reducerList: DefaultStore = {
     user: userReducer,
@@ -15,6 +16,7 @@ const reducerList: DefaultStore = {
     userCrud: userCrudReducer,
     projectCrud: projectReducer,
     dashboard: dashboardReducer,
+    calendar: calendarReducer,
 };
 
 const rootReducer = combineReducers(reducerList);

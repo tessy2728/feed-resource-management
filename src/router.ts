@@ -3,6 +3,7 @@ import Dashboard from './pages/Dashboard';
 import Projects from './pages/Projects/component';
 import Users from './pages/Users/UserListing';
 import InvoiceGenerator from './pages/Invoice Trcker/component';
+import Calendar from './pages/Calendar';
 import { Roles } from './components/PrivateRoutes/roles';
 // import Icons from "./views/Icons";
 // import Typography from "./views/Typography";
@@ -42,6 +43,14 @@ const dashRoutes = [
         component: InvoiceGenerator,
         layout: '/home',
         role: [Roles.Admin, Roles.Manager],
+    },
+    {
+        path: '/calendar',
+        name: 'Calendar',
+        icon: 'ui-1_bell-53',
+        component: Calendar,
+        layout: '/home',
+        role: [Roles.Admin, Roles.Manager, Roles.User],
     },
     // {
     //   path: "/extended-tables",
