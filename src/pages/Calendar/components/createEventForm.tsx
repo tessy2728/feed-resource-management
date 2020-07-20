@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { Form, Formik } from 'formik';
+import * as Yup from 'yup';
 import { DateTimePicker } from 'formik-material-ui-pickers';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider } from '@material-ui/pickers';
@@ -28,8 +29,17 @@ export const CreateEventForm = (props) => {
         details: '',
     });
     const formRef = useRef() as any;
+    const ValidationSchema = Yup.object().shape({
+        title: Yup.string().required('Title Required'),
+    });
     return (
-        <Formik enableReinitialize={true} innerRef={formRef} initialValues={initialValues} onSubmit={handleSubmit}>
+        <Formik
+            enableReinitialize={true}
+            innerRef={formRef}
+            initialValues={initialValues}
+            validationSchema={ValidationSchema}
+            onSubmit={handleSubmit}
+        >
             {({ setFieldValue }) => (
                 <Form name="Add event" method="post">
                     <MuiPickersUtilsProvider utils={DateFnsUtils}>

@@ -76,6 +76,7 @@ const CalendarView = () => {
             startTime: moment(values.startTime).format('MM/DD/YYYY hh:mm:ss a'),
         };
         dispatch(setCalendarEvent(data));
+        togglePopup(false);
     };
     return (
         <div style={{ height: '500pt' }}>

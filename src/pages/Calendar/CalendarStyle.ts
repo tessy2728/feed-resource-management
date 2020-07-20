@@ -58,6 +58,9 @@ export const CreateEventFormLayout = styled.section`
             width: 16px;
         }
     }
+    .MuiFormHelperText-root {
+        color: ${CALANDAR_COLOURS.errorRed};
+    }
 `;
 
 export const ButtonWrapper = styled.div`

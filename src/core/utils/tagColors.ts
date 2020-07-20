@@ -36,4 +36,5 @@ export const CALANDAR_COLOURS = {
     speechBlue: '#3f51b5',
     black: '#333',
     almond: '#172b3b',
+    errorRed: 'rgb(191, 49, 12)',
 };
