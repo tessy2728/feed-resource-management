@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Form, Formik } from 'formik';
+import { Form, Formik, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import { DateTimePicker } from 'formik-material-ui-pickers';
 import DateFnsUtils from '@date-io/date-fns';
@@ -31,6 +31,8 @@ export const CreateEventForm = (props) => {
     const formRef = useRef() as any;
     const ValidationSchema = Yup.object().shape({
         title: Yup.string().required('Title Required'),
+        type: Yup.string().required('Type Required'),
+        invitees: Yup.string().required('Participants Required'),
     });
     return (
         <Formik
@@ -40,7 +42,7 @@ export const CreateEventForm = (props) => {
             validationSchema={ValidationSchema}
             onSubmit={handleSubmit}
         >
-            {({ setFieldValue }) => (
+            {({ setFieldValue, errors, touched }) => (
                 <Form name="Add event" method="post">
                     <MuiPickersUtilsProvider utils={DateFnsUtils}>
                         <CreateEventFormLayout>
@@ -52,7 +54,7 @@ export const CreateEventForm = (props) => {
                                 placeholder="Add Event Title"
                                 autoComplete="off"
                             />
-                            <FieldWrapper className="pills">
+                            <FlexColumn className="pills">
                                 <ChipsArray
                                     size="small"
                                     variant="outlined"
@@ -61,7 +63,8 @@ export const CreateEventForm = (props) => {
                                     dataList={EventTypeList}
                                     handleClick={(value) => setFieldValue('type', value.label)}
                                 />
-                            </FieldWrapper>
+                                {touched.type && errors.type ? <div className="error">{errors.type}</div> : null}
+                            </FlexColumn>
                             <FieldWrapper>
                                 <GroupWorkOutlinedIcon className="icon" />
                                 <AutoComplete
@@ -98,18 +101,23 @@ export const CreateEventForm = (props) => {
                                     autoComplete="off"
                                 />
                             </FieldWrapper>
-                            <FieldWrapper>
-                                <GroupAddOutlinedIcon className="icon" />
-                                <AutoComplete
-                                    onChange={(values) => {
-                                        const data = values.map((value) => value.id);
-                                        setFieldValue('invitees', data);
-                                    }}
-                                    multiple
-                                    name="invitees"
-                                    listType="participants"
-                                />
-                            </FieldWrapper>
+                            <FlexColumn>
+                                <FieldWrapper>
+                                    <GroupAddOutlinedIcon className="icon" />
+                                    <AutoComplete
+                                        onChange={(values) => {
+                                            const data = values.map((value) => value.id);
+                                            setFieldValue('invitees', data);
+                                        }}
+                                        multiple
+                                        name="invitees"
+                                        listType="participants"
+                                    />
+                                </FieldWrapper>
+                                {touched.invitees && errors.invitees ? (
+                                    <div className="error participant-error">{errors.invitees}</div>
+                                ) : null}
+                            </FlexColumn>
                             <FieldWrapper>
                                 <SubjectIcon className="icon" />
                                 <FlexColumn className="full-width">

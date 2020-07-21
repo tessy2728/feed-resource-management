@@ -61,6 +61,14 @@ export const CreateEventFormLayout = styled.section`
     .MuiFormHelperText-root {
         color: ${CALANDAR_COLOURS.errorRed};
     }
+    .error {
+        color: ${CALANDAR_COLOURS.errorRed};
+        font-size: 12px;
+        margin-left: 8px;
+    }
+    .participant-error {
+        margin-left: 34px;
+    }
 `;
 
 export const ButtonWrapper = styled.div`
