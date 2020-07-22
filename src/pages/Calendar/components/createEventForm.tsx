@@ -48,7 +48,6 @@ export const CreateEventForm = (props) => {
                         <CreateEventFormLayout>
                             <FormikField
                                 name="title"
-                                label="Title"
                                 fullWidth
                                 className="event-title"
                                 placeholder="Add Event Title"
@@ -58,7 +57,7 @@ export const CreateEventForm = (props) => {
                                 <ChipsArray
                                     size="small"
                                     variant="outlined"
-                                    color="primary"
+                                    color="#192D3E"
                                     name="type"
                                     dataList={EventTypeList}
                                     handleClick={(value) => setFieldValue('type', value.label)}
@@ -79,7 +78,7 @@ export const CreateEventForm = (props) => {
                                 />
                             </FieldWrapper>
                             <FieldWrapper>
-                                <AccessTimeIcon className="icon" />
+                                <AccessTimeIcon className="icon time-icon" />
                                 <FormikField
                                     name="startTime"
                                     label="Start"
@@ -121,9 +120,6 @@ export const CreateEventForm = (props) => {
                             <FieldWrapper>
                                 <SubjectIcon className="icon" />
                                 <FlexColumn className="full-width">
-                                    <InputLabel className="textarea-label" htmlFor="component-simple">
-                                        Description
-                                    </InputLabel>
                                     <TextArea
                                         name="details"
                                         label="Description"

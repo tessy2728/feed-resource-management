@@ -65,7 +65,6 @@ const Asynchronous = (props) => {
 
         const users = await response.data;
         if (users) {
-            console.log(users);
             setOptions(Object.keys(users).map((key) => users[key]) as UserType[] & SkillType[]);
         }
     };
@@ -86,6 +85,10 @@ const Asynchronous = (props) => {
         setInitailValue(value);
         setInputValue('');
     };
+
+    const handleLabel = (option) => {
+        return props.listType === 'participants' ? option.fullName ?? option : option.tag ?? option;
+    };
     return (
         <Autocomplete
             multiple
@@ -93,9 +96,7 @@ const Asynchronous = (props) => {
             limitTags={props.clear ? 1 : 10}
             onInputChange={onChangeHandle}
             fullWidth
-            getOptionLabel={(option: any) =>
-                props.listType === 'participants' ? option.fullName ?? option : option.tag ?? option
-            }
+            getOptionLabel={(option: any) => handleLabel(option)}
             options={[...initailValue, ...options]}
             filterSelectedOptions
             value={initailValue}
@@ -121,7 +122,7 @@ const Asynchronous = (props) => {
                         onDelete={(e) => {
                             handleDelete(option);
                         }}
-                        label={props.listType === 'participants' ? option.fullName ?? option : option.tag ?? option}
+                        label={handleLabel(option)}
                     />
                 ));
             }}

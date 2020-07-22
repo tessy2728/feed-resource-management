@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { CALANDAR_COLOURS } from '../../core/utils/tagColors';
+import { CALENDAR_COLOURS } from '../../core/utils/tagColors';
 
 export const FieldWrapper = styled.div`
     display: flex;
@@ -22,36 +22,43 @@ export const CreateEventFormLayout = styled.section`
     }
     .textarea-wrapper {
         border-radius: 0;
-        font-size: 16px;
+        font-size: 14.4px;
         font-weight: normal;
-        color: ${CALANDAR_COLOURS.black};
+        margin-top: 22px;
+        color: ${CALENDAR_COLOURS.black};
     }
     .icon {
         margin: 19px 10px 0 0;
         circle {
             animation: none;
-            fill: ${CALANDAR_COLOURS.black};
+            fill: ${CALENDAR_COLOURS.black};
         }
+    }
+    .time-icon {
+        margin-top: 28px;
     }
     .event-title {
         margin-left: 6%;
+        input {
+            font-size: 14.4px;
+        }
     }
     .pills {
         margin-left: 28px;
     }
     .select-group {
-        border-bottom: 1px solid ${CALANDAR_COLOURS.veryLightGrey};
+        border-bottom: 1px solid ${CALENDAR_COLOURS.veryLightGrey};
     }
     .TextField {
         padding: 6px !important;
         border-radius: 0 !important;
-        border-bottom: 1px solid ${CALANDAR_COLOURS.lightGrey} !important;
+        border-bottom: 1px solid ${CALENDAR_COLOURS.lightGrey} !important;
         border-left: 0 !important;
         border-top: 0 !important;
         border-right: 0 !important;
-        color: ${CALANDAR_COLOURS.black} !important;
+        color: ${CALENDAR_COLOURS.black} !important;
         input {
-            color: ${CALANDAR_COLOURS.black} !important;
+            color: ${CALENDAR_COLOURS.black} !important;
         }
         .MuiChip-deleteIcon {
             height: 16px;
@@ -59,10 +66,10 @@ export const CreateEventFormLayout = styled.section`
         }
     }
     .MuiFormHelperText-root {
-        color: ${CALANDAR_COLOURS.errorRed};
+        color: ${CALENDAR_COLOURS.errorRed};
     }
     .error {
-        color: ${CALANDAR_COLOURS.errorRed};
+        color: ${CALENDAR_COLOURS.errorRed};
         font-size: 12px;
         margin-left: 8px;
     }

@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import { Field } from 'formik';
-import { CALANDAR_COLOURS } from '../../core/utils/tagColors';
+import { CALENDAR_COLOURS } from '../../core/utils/tagColors';
 
 export const FormikFieldLayout = styled.div`
     margin: 5px;
@@ -9,14 +9,14 @@ export const FormikFieldLayout = styled.div`
         color: ${(props) => props.theme.errorRed};
     }
     .MuiInputBase-input {
-        border-bottom: 1px solid ${CALANDAR_COLOURS.veryLightGrey};
+        border-bottom: 1px solid ${CALENDAR_COLOURS.veryLightGrey};
         border-radius: 0;
         outline: none;
     }
     input {
         background-color: transparent !important;
         &:focus {
-            border-bottom: 1px solid ${CALANDAR_COLOURS.almond};
+            border-bottom: 1px solid ${CALENDAR_COLOURS.almond};
             border-top: 0;
             border-left: 0;
             border-right: 0;

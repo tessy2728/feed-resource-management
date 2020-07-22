@@ -7,12 +7,13 @@ import { Calendar, momentLocalizer } from 'react-big-calendar';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import moment from 'moment';
 
+import { DefaultStore } from '../../core/model/store.model';
 import Dialog from '../../components/Popup/Popup';
-import { events } from '../../core/config/constants';
+//import { events } from '../../core/config/constants';
 import FormikField from '../../components/FormikField/component';
 import { CreateEventForm } from './components/createEventForm';
 import component from '../../components/LoaderSpinner/component';
-import { setCalendarEvent } from '../../slices/calendarSlice';
+import { setCalendarEvent, getCalendarEventList } from '../../slices/calendarSlice';
 
 const localizer = momentLocalizer(moment);
 
@@ -52,6 +53,7 @@ const CalendarView = () => {
     let popoverClickRoot = useRef();
     const [open, setOpen] = useState(false);
     const [startDate, setStartDate] = useState('');
+    const events = useSelector((state: DefaultStore) => state.calendar.events);
     const togglePopup = (value) => {
         setOpen(value);
     };
@@ -63,12 +65,8 @@ const CalendarView = () => {
         setStartDate(startDate);
         togglePopup(true);
     };
-    const handleNavigate = (date, view) => {
-        console.log(date, view);
-    };
-    const handleRange = (date, view) => {
-        console.log(date, view);
-    };
+    const handleNavigate = (date, view) => {};
+    const handleRange = (date, view) => {};
     const handleSubmit = (values) => {
         const data = {
             ...values,
@@ -78,6 +76,15 @@ const CalendarView = () => {
         dispatch(setCalendarEvent(data));
         togglePopup(false);
     };
+    useEffect(() => {
+        dispatch(
+            getCalendarEventList({
+                type: 'month',
+                startTime: moment().startOf('month').format('YYYY-MM-DD'),
+                endTime: moment().endOf('month').format('YYYY-MM-DD'),
+            }),
+        );
+    }, []);
     return (
         <div style={{ height: '500pt' }}>
             <Calendar

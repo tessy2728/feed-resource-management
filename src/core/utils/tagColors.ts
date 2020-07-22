@@ -29,7 +29,7 @@ export const DASHBOARD_COLOURS = {
     },
 };
 
-export const CALANDAR_COLOURS = {
+export const CALENDAR_COLOURS = {
     veryLightGrey: '#ccc',
     lightGrey: '#d4d4d4',
     pureWhite: '#fff',
