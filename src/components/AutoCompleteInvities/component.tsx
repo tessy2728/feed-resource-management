@@ -41,10 +41,6 @@ const Asynchronous = (props) => {
     }, [open]);
 
     React.useEffect(() => {
-        onChangeHandle('');
-    }, [open]);
-
-    React.useEffect(() => {
         setInitailValue(props.value && props.value.length > 0 ? props.value : []);
     }, [props.value]);
 
@@ -52,20 +48,18 @@ const Asynchronous = (props) => {
         if (value) {
             setInputValue(value.target.value);
         }
-        let response: any = [];
-        if (value && value.target.value && value.target.value !== '') {
-            response = await axios.get(
-                (props.listType === 'participants' ? Api.participantList : Api.skillset) + value.target.value,
-            );
-        } else if (value === '') {
-            response = await axios.get(
-                props.listType === 'participants' ? Api.participantListWithoutSearch : Api.skillsetWithoutSearchParam,
-            );
-        }
+        if (props.listType === 'participants') {
+            let response: any = [];
+            if (value && value.target.value && value.target.value !== '') {
+                response = await axios.get(Api.participantList + value.target.value);
+            } else if (value === '') {
+                response = await axios.get(Api.participantListWithoutSearch);
+            }
 
-        const users = await response.data;
-        if (users) {
-            setOptions(Object.keys(users).map((key) => users[key]) as UserType[] & SkillType[]);
+            const users = await response.data;
+            if (users) {
+                setOptions(Object.keys(users).map((key) => users[key]) as UserType[] & SkillType[]);
+            }
         }
     };
 
@@ -97,7 +91,7 @@ const Asynchronous = (props) => {
             onInputChange={onChangeHandle}
             fullWidth
             getOptionLabel={(option: any) => handleLabel(option)}
-            options={[...initailValue, ...options]}
+            options={[...initailValue, ...(props.options ?? options)]}
             filterSelectedOptions
             value={initailValue}
             inputValue={inputValue}

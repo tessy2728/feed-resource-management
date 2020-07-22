@@ -1,16 +1,17 @@
 import { createSlice } from '@reduxjs/toolkit';
-import moment from 'moment';
 
 import { UserAuth } from '../core/model/user.model';
 import { getAccessToken, getUserName, setUserSession, removeUserSession } from '../core/utils/sessionHandler';
 import axios from '../core/axios/index';
 import { showToaster } from './toasterSlice';
+import Api from '../core/config/apiUrls';
+import { formatDate } from '../core/utils/calendarHelper';
 
 const accessToken = getAccessToken();
 const initialState = {
     loading: false,
-    eventGroups: '',
-    events: [],
+    skillset: [],
+    events: Array(),
 };
 
 const calendar = createSlice({
@@ -21,22 +22,31 @@ const calendar = createSlice({
             state.loading = true;
         },
         setCalendarEventSuccess(state, action) {
-            state.eventGroups = action.payload.data;
             state.loading = false;
+            state.events.push({
+                ...action.payload.data,
+                start: formatDate(action.payload.data.startTime),
+                end: formatDate(action.payload.data.endTime),
+            });
         },
         getCalendarEvents(state, action) {
             state.loading = false;
             const eventList = action.payload.data.events.map((event) => {
                 return {
                     ...event,
-                    start: new Date(moment(event.startTime).utc().format('MM/DD/YYYY HH:mm:ss')),
-                    end: new Date(moment(event.startTime).utc().format('MM/DD/YYYY HH:mm:ss')),
+                    start: formatDate(event.startTime),
+                    end: formatDate(event.endTime),
                 };
             });
             state.events = eventList;
         },
+        setSkillset(state, action) {
+            state.loading = false;
+            state.skillset = action.payload.data;
+        },
         getCalendarDataEnd(state: any, action) {
             state.loading = false;
+            state.eventGroups = action.payload.data;
         },
     },
 });
@@ -46,6 +56,7 @@ export const {
     setCalendarEventSuccess,
     getCalendarEvents,
     getCalendarDataEnd,
+    setSkillset,
 } = calendar.actions;
 export default calendar.reducer;
 
@@ -71,6 +82,19 @@ export const getCalendarEventList = (data) => async (dispatch) => {
         dispatch(
             showToaster({
                 message: 'Unable to get events',
+            }),
+        );
+    }
+};
+export const getSkillset = () => async (dispatch) => {
+    try {
+        dispatch(getCalendarDataStart());
+        const response = await axios.get(Api.skillsetWithoutSearchParam);
+        dispatch(setSkillset({ ...response }));
+    } catch (error) {
+        dispatch(
+            showToaster({
+                message: 'Unable to get skills',
             }),
         );
     }

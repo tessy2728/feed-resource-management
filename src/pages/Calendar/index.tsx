@@ -9,11 +9,10 @@ import moment from 'moment';
 
 import { DefaultStore } from '../../core/model/store.model';
 import Dialog from '../../components/Popup/Popup';
-//import { events } from '../../core/config/constants';
 import FormikField from '../../components/FormikField/component';
 import { CreateEventForm } from './components/createEventForm';
 import component from '../../components/LoaderSpinner/component';
-import { setCalendarEvent, getCalendarEventList } from '../../slices/calendarSlice';
+import { setCalendarEvent, getCalendarEventList, getSkillset } from '../../slices/calendarSlice';
 
 const localizer = momentLocalizer(moment);
 
@@ -60,8 +59,7 @@ const CalendarView = () => {
     const dispatch = useDispatch();
     const submit = () => {};
     const onSlotChange = (slotInfo) => {
-        var startDate = moment(slotInfo.start.toLocaleString()).format('YYYY-MM-DDm:ss');
-        var endDate = moment(slotInfo.end.toLocaleString()).format('YYYY-MM-DDm:ss');
+        var startDate = moment(slotInfo.start.toLocaleString()).format('MM/DD/YYYY hh:mm:ss a');
         setStartDate(startDate);
         togglePopup(true);
     };
@@ -84,6 +82,7 @@ const CalendarView = () => {
                 endTime: moment().endOf('month').format('YYYY-MM-DD'),
             }),
         );
+        dispatch(getSkillset());
     }, []);
     return (
         <div style={{ height: '500pt' }}>
@@ -110,7 +109,11 @@ const CalendarView = () => {
                 heading="Event"
                 width="sm"
             >
-                <CreateEventForm handleSubmit={handleSubmit} handleClose={() => togglePopup(false)} />
+                <CreateEventForm
+                    handleSubmit={handleSubmit}
+                    startDate={startDate}
+                    handleClose={() => togglePopup(false)}
+                />
             </Dialog>
         </div>
     );

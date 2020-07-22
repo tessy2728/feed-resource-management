@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Form, Formik, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import { DateTimePicker } from 'formik-material-ui-pickers';
@@ -10,6 +11,7 @@ import SubjectIcon from '@material-ui/icons/Subject';
 import GroupWorkOutlinedIcon from '@material-ui/icons/GroupWorkOutlined';
 import GroupAddOutlinedIcon from '@material-ui/icons/GroupAddOutlined';
 import Button from '@material-ui/core/Button';
+import { DefaultStore } from '../../../core/model/store.model';
 import { FieldWrapper, FlexColumn, CreateEventFormLayout, ButtonWrapper } from '../CalendarStyle';
 import FormikField from '../../../components/FormikField/component';
 import ChipsArray from '../../../components/Pills/component';
@@ -18,7 +20,7 @@ import { EventTypeList } from '../../../core/config/constants';
 import AutoComplete from '../../../components/AutoCompleteInvities/component';
 
 export const CreateEventForm = (props) => {
-    const { isSubmitting, handleClose, handleSubmit } = props;
+    const { isSubmitting, handleClose, handleSubmit, startDate } = props;
     const [initialValues, setInitialValues]: any = useState({
         title: '',
         type: '',
@@ -34,6 +36,7 @@ export const CreateEventForm = (props) => {
         type: Yup.string().required('Type Required'),
         invitees: Yup.string().required('Participants Required'),
     });
+    const skillset = useSelector((state: DefaultStore) => state.calendar.skillset);
     return (
         <Formik
             enableReinitialize={true}
@@ -74,7 +77,8 @@ export const CreateEventForm = (props) => {
                                     multiple
                                     name="groups"
                                     listType="group"
-                                    placeholder="Add Types"
+                                    options={skillset}
+                                    placeHolder="Add Types"
                                 />
                             </FieldWrapper>
                             <FieldWrapper>
@@ -86,6 +90,7 @@ export const CreateEventForm = (props) => {
                                     className="field-width"
                                     component={DateTimePicker}
                                     disablePast
+                                    value={startDate}
                                     format="dd/MM/yyyy hh: mm a"
                                     autoComplete="off"
                                 />
@@ -96,6 +101,7 @@ export const CreateEventForm = (props) => {
                                     className="field-width"
                                     component={DateTimePicker}
                                     disablePast
+                                    value={startDate}
                                     format="dd/MM/yyyy hh: mm a"
                                     autoComplete="off"
                                 />
