@@ -12,6 +12,7 @@ const initialState = {
     loading: false,
     skillset: [],
     events: Array(),
+    selectedEvent: [],
 };
 
 const calendar = createSlice({
@@ -25,8 +26,8 @@ const calendar = createSlice({
             state.loading = false;
             state.events.push({
                 ...action.payload.data,
-                start: formatDate(action.payload.data.startTime),
-                end: formatDate(action.payload.data.endTime),
+                startTime: formatDate(action.payload.data.startTime),
+                endTime: formatDate(action.payload.data.endTime),
             });
         },
         getCalendarEvents(state, action) {
@@ -34,8 +35,8 @@ const calendar = createSlice({
             const eventList = action.payload.data.events.map((event) => {
                 return {
                     ...event,
-                    start: formatDate(event.startTime),
-                    end: formatDate(event.endTime),
+                    startTime: formatDate(event.startTime),
+                    endTime: formatDate(event.endTime),
                 };
             });
             state.events = eventList;
@@ -43,6 +44,10 @@ const calendar = createSlice({
         setSkillset(state, action) {
             state.loading = false;
             state.skillset = action.payload.data;
+        },
+        setEventDetails(state, action) {
+            state.loading = false;
+            state.selectedEvent = action.payload.data;
         },
         getCalendarDataEnd(state: any, action) {
             state.loading = false;
@@ -57,6 +62,7 @@ export const {
     getCalendarEvents,
     getCalendarDataEnd,
     setSkillset,
+    setEventDetails,
 } = calendar.actions;
 export default calendar.reducer;
 
@@ -91,6 +97,20 @@ export const getSkillset = () => async (dispatch) => {
         dispatch(getCalendarDataStart());
         const response = await axios.get(Api.skillsetWithoutSearchParam);
         dispatch(setSkillset({ ...response }));
+    } catch (error) {
+        dispatch(
+            showToaster({
+                message: 'Unable to get skills',
+            }),
+        );
+    }
+};
+
+export const getEventDetails = (id) => async (dispatch) => {
+    try {
+        dispatch(getCalendarDataStart());
+        const response = await axios.get('event/' + id);
+        dispatch(setEventDetails({ ...response }));
     } catch (error) {
         dispatch(
             showToaster({

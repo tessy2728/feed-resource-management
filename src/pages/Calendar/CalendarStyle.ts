@@ -83,3 +83,33 @@ export const ButtonWrapper = styled.div`
     justify-content: flex-end;
     margin-top: 5px;
 `;
+export const ButtonToolbar = styled.section`
+    .rbc-btn-group {
+        margin-left: 8px;
+        margin-right: 8px;
+    }
+    .rbc-btn-group {
+        .MuiSvgIcon-root {
+            cursor: pointer;
+        }
+    }
+`;
+
+export const CalendarWrapper = styled.div`
+    height: 500pt;
+    background-color: #fff;
+    .rbc-toolbar {
+        margin-top: 10px;
+    }
+`;
+export const ViewEventWrapper = styled.section`
+    .title {
+        font-size: 18px;
+        max-width: 300px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .chip {
+        margin-left: 10px;
+    }
+`;
