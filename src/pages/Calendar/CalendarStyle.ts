@@ -112,4 +112,18 @@ export const ViewEventWrapper = styled.section`
     .chip {
         margin-left: 10px;
     }
+    .list {
+        margin: 0 auto;
+        width: 100%;
+        box-shadow: none;
+        :hover {
+            background-color: ${CALENDAR_COLOURS.lightGrey};
+        }
+        :before {
+            background-color: transparent;
+        }
+    }
+    .participant-icon {
+        margin: 10px 0 0 0;
+    }
 `;
