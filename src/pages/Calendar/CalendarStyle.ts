@@ -43,6 +43,11 @@ export const CreateEventFormLayout = styled.section`
             font-size: 14.4px;
         }
     }
+    .taken {
+        input {
+            font-size: 14.4px;
+        }
+    }
     .pills {
         margin-left: 28px;
     }
@@ -67,6 +72,14 @@ export const CreateEventFormLayout = styled.section`
     }
     .MuiFormHelperText-root {
         color: ${CALENDAR_COLOURS.errorRed};
+    }
+    .field-width {
+        margin-top: 6px;
+        margin-right: 20px;
+        input {
+            border-radius: 0 !important;
+            border-bottom: 1px solid ${CALENDAR_COLOURS.lightGrey} !important;
+        }
     }
     .error {
         color: ${CALENDAR_COLOURS.errorRed};

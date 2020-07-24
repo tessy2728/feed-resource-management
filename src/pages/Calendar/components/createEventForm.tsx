@@ -2,14 +2,16 @@ import React, { useState, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Form, Formik, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
-import { DateTimePicker } from 'formik-material-ui-pickers';
+import moment from 'moment';
+// import { DateTimePicker } from 'formik-material-ui-pickers';
 import DateFnsUtils from '@date-io/date-fns';
-import { MuiPickersUtilsProvider } from '@material-ui/pickers';
+import { MuiPickersUtilsProvider, DateTimePicker } from '@material-ui/pickers';
 import InputLabel from '@material-ui/core/InputLabel';
 import AccessTimeIcon from '@material-ui/icons/AccessTime';
 import SubjectIcon from '@material-ui/icons/Subject';
 import GroupWorkOutlinedIcon from '@material-ui/icons/GroupWorkOutlined';
 import GroupAddOutlinedIcon from '@material-ui/icons/GroupAddOutlined';
+import PermContactCalendarOutlinedIcon from '@material-ui/icons/PermContactCalendarOutlined';
 import Button from '@material-ui/core/Button';
 import { DefaultStore } from '../../../core/model/store.model';
 import { FieldWrapper, FlexColumn, CreateEventFormLayout, ButtonWrapper } from '../CalendarStyle';
@@ -18,23 +20,30 @@ import ChipsArray from '../../../components/Pills/component';
 import TextArea from '../../../components/TextArea/component';
 import { EventTypeList } from '../../../core/config/constants';
 import AutoComplete from '../../../components/AutoCompleteInvities/component';
+import SingleAutoComplete from '../../../components/AutoComplete/Component';
 
 export const CreateEventForm = (props) => {
     const { isSubmitting, handleClose, handleSubmit, startDate } = props;
+    const [startDatevalue, setStartDatevalue] = useState(startDate);
+    const endDateTemp = moment(startDate).add(1, 'h').format('MM/DD/YYYY hh:mm:ss a');
+    const [endDatevalue, setEndDatevalue] = useState(endDateTemp);
+    const [takenValue, setTakenValue] = useState({});
     const [initialValues, setInitialValues]: any = useState({
         title: '',
         type: '',
         groups: [],
-        startTime: new Date(),
-        endTime: new Date(),
+        startTime: startDatevalue,
+        endTime: endDatevalue,
         invitees: [],
         details: '',
+        takenBy: '',
     });
     const formRef = useRef() as any;
     const ValidationSchema = Yup.object().shape({
         title: Yup.string().required('Title Required'),
         type: Yup.string().required('Type Required'),
         invitees: Yup.string().required('Participants Required'),
+        endTime: Yup.date().when('startTime', (endTime, schema) => endTime && schema.min(endTime)),
     });
     const skillset = useSelector((state: DefaultStore) => state.calendar.skillset);
     return (
@@ -45,7 +54,7 @@ export const CreateEventForm = (props) => {
             validationSchema={ValidationSchema}
             onSubmit={handleSubmit}
         >
-            {({ setFieldValue, errors, touched }) => (
+            {({ setFieldValue, errors, touched, values }) => (
                 <Form name="Add event" method="post">
                     <MuiPickersUtilsProvider utils={DateFnsUtils}>
                         <CreateEventFormLayout>
@@ -83,28 +92,39 @@ export const CreateEventForm = (props) => {
                             </FieldWrapper>
                             <FieldWrapper>
                                 <AccessTimeIcon className="icon time-icon" />
-                                <FormikField
+                                <DateTimePicker
                                     name="startTime"
                                     label="Start"
-                                    inputclass="multi-field-width"
+                                    // inputclass="multi-field-width"
                                     className="field-width"
-                                    component={DateTimePicker}
+                                    // component={DateTimePicker}
                                     disablePast
-                                    value={startDate}
+                                    onChange={(values) => {
+                                        setStartDatevalue(values);
+                                        setFieldValue('startTime', values);
+                                    }}
+                                    value={startDatevalue}
                                     format="dd/MM/yyyy hh: mm a"
                                     autoComplete="off"
                                 />
-                                <FormikField
-                                    name="endTime"
-                                    label="End"
-                                    inputclass="multi-field-width"
-                                    className="field-width"
-                                    component={DateTimePicker}
-                                    disablePast
-                                    value={startDate}
-                                    format="dd/MM/yyyy hh: mm a"
-                                    autoComplete="off"
-                                />
+                                <FlexColumn>
+                                    <DateTimePicker
+                                        name="endTime"
+                                        label="End"
+                                        className="field-width"
+                                        disablePast
+                                        onChange={(values) => {
+                                            setEndDatevalue(values ? values.toString() : '');
+                                            setFieldValue('endTime', values);
+                                        }}
+                                        value={endDatevalue}
+                                        format="dd/MM/yyyy hh: mm a"
+                                        autoComplete="off"
+                                    />
+                                    {touched.endTime && errors.endTime ? (
+                                        <div className="error">{errors.endTime}</div>
+                                    ) : null}
+                                </FlexColumn>
                             </FieldWrapper>
                             <FlexColumn>
                                 <FieldWrapper>
@@ -138,6 +158,21 @@ export const CreateEventForm = (props) => {
                                     />
                                 </FlexColumn>
                             </FieldWrapper>
+                            {values.type === 'Training' && (
+                                <FieldWrapper>
+                                    <PermContactCalendarOutlinedIcon className="icon" />
+                                    <SingleAutoComplete
+                                        onChange={(values) => {
+                                            // const data = values.map((value) => value.id);
+                                            setTakenValue(values);
+                                            setFieldValue('takenBy', values.id);
+                                        }}
+                                        value={takenValue}
+                                        name="takenBy"
+                                        listType="participants"
+                                    />
+                                </FieldWrapper>
+                            )}
                             <ButtonWrapper>
                                 <Button type="button" onClick={handleClose}>
                                     Cancel

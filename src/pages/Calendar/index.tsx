@@ -60,9 +60,12 @@ const CalendarView = () => {
     const dispatch = useDispatch();
     const submit = () => {};
     const onSlotChange = (slotInfo) => {
-        var startDate = moment(slotInfo.start.toLocaleString()).format('MM/DD/YYYY hh:mm:ss a');
-        setStartDate(startDate);
-        togglePopup(true);
+        let startDate = moment(slotInfo.start.toLocaleString()).format('MM/DD/YYYY');
+        if (new Date(startDate) >= new Date()) {
+            startDate = moment(`${startDate} ${moment().format('hh:mm:ss a')}`).format('MM/DD/YYYY hh:mm:ss a');
+            setStartDate(startDate);
+            togglePopup(true);
+        }
     };
     console.log(events);
     const handleNavigate = (date, view) => {
