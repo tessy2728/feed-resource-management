@@ -1,3 +1,5 @@
 import moment from 'moment';
 
-export const formatDate = (data) => new Date(moment(data).utc().format('MM/DD/YYYY HH:mm:ss'));
+export const formatUtcDate = (data) => new Date(moment(data).utc().format('MM/DD/YYYY HH:mm:ss'));
+
+export const formatDate = (date) => moment(date).format('MM/DD/YYYY hh:mm:ss a');

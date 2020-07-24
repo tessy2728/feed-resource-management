@@ -8,7 +8,9 @@ import ExpansionPanelSummary from '@material-ui/core/ExpansionPanelSummary';
 import ExpansionPanelDetails from '@material-ui/core/ExpansionPanelDetails';
 import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
 import GroupAddOutlinedIcon from '@material-ui/icons/GroupAddOutlined';
+import PermContactCalendarOutlinedIcon from '@material-ui/icons/PermContactCalendarOutlined';
 import SubjectIcon from '@material-ui/icons/Subject';
+import TodayIcon from '@material-ui/icons/Today';
 import MUIListItem from '@material-ui/core/ListItem';
 
 import { getEventDetails } from '../../../slices/calendarSlice';
@@ -50,8 +52,20 @@ const EditViewEvent = (props) => {
                     </ExpansionPanelDetails>
                 </ExpansionPanel>
             </FieldWrapper>
+            {props.event?.details && (
+                <FieldWrapper>
+                    <SubjectIcon className="icon" />
+                    <div>{props.event.details}</div>
+                </FieldWrapper>
+            )}
+            {props.event.takenBy && (
+                <FieldWrapper>
+                    <PermContactCalendarOutlinedIcon className="icon" />
+                </FieldWrapper>
+            )}
             <FieldWrapper>
-                <SubjectIcon className="icon" />
+                <TodayIcon className="icon" />
+                <div>{props.event.createdBy}</div>
             </FieldWrapper>
         </ViewEventWrapper>
     );

@@ -126,4 +126,7 @@ export const ViewEventWrapper = styled.section`
     .participant-icon {
         margin: 10px 0 0 0;
     }
+    .icon {
+        margin-right: 14px;
+    }
 `;

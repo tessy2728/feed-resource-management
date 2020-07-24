@@ -5,7 +5,7 @@ import { getAccessToken, getUserName, setUserSession, removeUserSession } from '
 import axios from '../core/axios/index';
 import { showToaster } from './toasterSlice';
 import Api from '../core/config/apiUrls';
-import { formatDate } from '../core/utils/calendarHelper';
+import { formatUtcDate } from '../core/utils/calendarHelper';
 
 const accessToken = getAccessToken();
 const initialState = {
@@ -26,8 +26,8 @@ const calendar = createSlice({
             state.loading = false;
             state.events.push({
                 ...action.payload.data,
-                startTime: formatDate(action.payload.data.startTime),
-                endTime: formatDate(action.payload.data.endTime),
+                startTime: formatUtcDate(action.payload.data.startTime),
+                endTime: formatUtcDate(action.payload.data.endTime),
             });
         },
         getCalendarEvents(state, action) {
@@ -35,8 +35,8 @@ const calendar = createSlice({
             const eventList = action.payload.data.events.map((event) => {
                 return {
                     ...event,
-                    startTime: formatDate(event.startTime),
-                    endTime: formatDate(event.endTime),
+                    startTime: formatUtcDate(event.startTime),
+                    endTime: formatUtcDate(event.endTime),
                 };
             });
             state.events = eventList;
