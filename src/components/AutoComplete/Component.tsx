@@ -19,8 +19,9 @@ const Asynchronous = (props) => {
     const [options, setOptions] = React.useState<UserType[]>([]);
     const loading = open && options.length === 0;
     const [initailValue, setInitailValue] = React.useState(
-        props.defaultValue && props.defaultValue.fullName ? props.defaultValue.fullName
-            : props.defaultValue.userName
+        props.defaultValue && props.defaultValue.fullName
+            ? props.defaultValue.fullName
+            : props.defaultValue?.userName
             ? props.defaultValue.userName
             : null,
     );
@@ -47,7 +48,7 @@ const Asynchronous = (props) => {
         setInitailValue(
             props.defaultValue && props.defaultValue.fullName
                 ? props.defaultValue.fullName
-                : props.defaultValue.userName
+                : props.defaultValue?.userName
                 ? props.defaultValue.userName
                 : null,
         );
