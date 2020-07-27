@@ -34,7 +34,7 @@ class Dashboard extends React.Component<{}, DashboardState> {
         return (
             <div className="wrapper">
                 <Sidebar {...this.props} routes={routes} backgroundColor="blue" show={this.state.sidebar} />
-                <div className={this.state.sidebar ? 'main-panel': 'main-panel main-panel-full'} ref={this.mainPanel}>
+                <div className={this.state.sidebar ? 'main-panel' : 'main-panel main-panel-full'} ref={this.mainPanel}>
                     <Navbar handleClick={this.handleClick}></Navbar>
                     <Switch>
                         {routes.map((prop, key) => {

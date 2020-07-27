@@ -17,8 +17,8 @@ import { CustomToolbar } from './components/customToolbar';
 import { CalendarWrapper, ViewEventWrapper } from './CalendarStyle';
 import EditViewEvent from './components/editViewEvent';
 import { formatDate } from '../../core/utils/calendarHelper';
+import { colours } from '../../core/utils/tagColors';
 import { setCalendarEvent, getCalendarEventList, getSkillset } from '../../slices/calendarSlice';
-import { format } from 'util';
 
 const localizer = momentLocalizer(moment);
 
@@ -41,9 +41,9 @@ const Event = ({ event }) => {
                 showHeading={true}
                 handleSubmit={submit}
                 heading="Event"
-                width="sm"
+                width="xs"
             >
-                <EditViewEvent event={event} />
+                <EditViewEvent event={event} handleClose={() => togglePopup(false)} />
             </Dialog>
         </div>
     );
@@ -61,13 +61,12 @@ const CalendarView = () => {
     const submit = () => {};
     const onSlotChange = (slotInfo) => {
         let startDate = moment(slotInfo.start.toLocaleString()).format('MM/DD/YYYY');
-        if (new Date(startDate) >= new Date()) {
+        if (new Date(startDate).getDate() >= new Date().getDate()) {
             startDate = moment(`${startDate} ${moment().format('hh:mm:ss a')}`).format('MM/DD/YYYY hh:mm:ss a');
             setStartDate(startDate);
             togglePopup(true);
         }
     };
-    console.log(events);
     const handleNavigate = (date, view) => {
         console.log(date, view);
     };
@@ -90,7 +89,6 @@ const CalendarView = () => {
                     endTime: formatDate(date[date.length - 1]),
                 };
             case 'day':
-                console.log('end day', moment(date[0]).endOf('day'));
                 return {
                     startTime: formatDate(date[0]),
                     endTime: moment(date[0]).endOf('day').format('MM/DD/YYYY hh:mm:ss a'),
@@ -110,6 +108,22 @@ const CalendarView = () => {
         };
         dispatch(setCalendarEvent(data));
         togglePopup(false);
+    };
+    const eventStyleGetter = (event, start, end, isSelected) => {
+        var style = {
+            backgroundColor: colours[event.groups ?? '#3174ad'],
+            borderRadius: '0px',
+            opacity: 0.8,
+            color: 'white',
+            border: '0px',
+            display: 'block',
+        };
+        return {
+            style: style,
+        };
+    };
+    const handleSelectEvent = () => {
+        console.log('selected event');
     };
     useEffect(() => {
         dispatch(
@@ -135,6 +149,8 @@ const CalendarView = () => {
                 localizer={localizer}
                 onNavigate={(date, view) => handleNavigate(date, view)}
                 onRangeChange={(date, view) => handleRange(date, view)}
+                eventPropGetter={eventStyleGetter}
+                onSelectEvent={handleSelectEvent}
                 components={{
                     event: Event,
                     // toolbar: getCustomToolbar,

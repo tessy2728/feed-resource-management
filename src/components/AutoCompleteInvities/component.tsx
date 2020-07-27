@@ -22,7 +22,6 @@ const Asynchronous = (props) => {
     const [inputValue, setInputValue] = React.useState('');
     const [initailValue, setInitailValue] = React.useState(props.value && props.value.length > 0 ? props.value : []);
     const loading = open && options.length === 0;
-
     React.useEffect(() => {
         let active = true;
 
@@ -81,7 +80,7 @@ const Asynchronous = (props) => {
     };
 
     const handleLabel = (option) => {
-        return props.listType === 'participants' ? option.fullName ?? option : option.tag ?? option;
+        return option.fullName ? option.fullName : option.user.fullName ?? option;
     };
     return (
         <Autocomplete

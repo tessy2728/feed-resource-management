@@ -27,7 +27,11 @@ const ChipsArray = (props) => {
             {props.dataList.map((data, index) => {
                 return (
                     <li key={data.id}>
-                        <ChipWrapper select={selected.current === data.id}>
+                        <ChipWrapper
+                            select={
+                                props.selectedType ? props.selectedType === data.label : selected.current === data.id
+                            }
+                        >
                             <Chip
                                 icon={data.icon}
                                 size={props.size}

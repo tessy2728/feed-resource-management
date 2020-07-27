@@ -8,7 +8,6 @@ import { navigateLabels, viewLabels } from '../../../core/config/constants';
 export const CustomToolbar = (props) => {
     // const viewState = useRef('');
     const navigate = (action: string) => {
-        console.log(action);
         props.onNavigate(action);
     };
     const view = (action) => {

@@ -1,9 +1,8 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Form, Formik, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import moment from 'moment';
-// import { DateTimePicker } from 'formik-material-ui-pickers';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, DateTimePicker } from '@material-ui/pickers';
 import InputLabel from '@material-ui/core/InputLabel';
@@ -21,31 +20,40 @@ import TextArea from '../../../components/TextArea/component';
 import { EventTypeList } from '../../../core/config/constants';
 import AutoComplete from '../../../components/AutoCompleteInvities/component';
 import SingleAutoComplete from '../../../components/AutoComplete/Component';
+import AutoCompleteTags from '../../../components/AutoCompleteTags/component';
 
 export const CreateEventForm = (props) => {
-    const { isSubmitting, handleClose, handleSubmit, startDate } = props;
-    const [startDatevalue, setStartDatevalue] = useState(startDate);
+    const { isSubmitting, handleClose, handleSubmit, startDate, event } = props;
+    const [startDatevalue, setStartDatevalue] = useState(event?.startTime ?? startDate);
     const endDateTemp = moment(startDate).add(1, 'h').format('MM/DD/YYYY hh:mm:ss a');
-    const [endDatevalue, setEndDatevalue] = useState(endDateTemp);
+    const [endDatevalue, setEndDatevalue] = useState(event?.endTime ?? endDateTemp);
     const [takenValue, setTakenValue] = useState({});
+    const [groupValue, setGroupValue] = useState([]);
+    const [participantValue, setParticipantValue] = useState([]);
     const [initialValues, setInitialValues]: any = useState({
-        title: '',
-        type: '',
-        groups: [],
+        title: event?.title ?? '',
+        type: event?.type ?? '',
+        groups: event?.group ?? [],
         startTime: startDatevalue,
         endTime: endDatevalue,
-        invitees: [],
-        details: '',
-        takenBy: '',
+        invitees: event?.user ?? [],
+        details: event?.details ?? '',
+        takenBy: event?.takenBy ?? '',
     });
     const formRef = useRef() as any;
     const ValidationSchema = Yup.object().shape({
         title: Yup.string().required('Title Required'),
         type: Yup.string().required('Type Required'),
         invitees: Yup.string().required('Participants Required'),
-        endTime: Yup.date().when('startTime', (endTime, schema) => endTime && schema.min(endTime)),
+        endTime: Yup.date().when(
+            'startTime',
+            (endTime, schema) => endTime && schema.min(endTime, 'End date cannot be before Start date. '),
+        ),
     });
     const skillset = useSelector((state: DefaultStore) => state.calendar.skillset);
+    useEffect(() => {
+        setEndDatevalue(moment(startDatevalue).add(1, 'h').format('MM/DD/YYYY hh:mm:ss a'));
+    }, [startDatevalue]);
     return (
         <Formik
             enableReinitialize={true}
@@ -71,6 +79,7 @@ export const CreateEventForm = (props) => {
                                     variant="outlined"
                                     color="#192D3E"
                                     name="type"
+                                    selectedType={event?.type ?? ''}
                                     dataList={EventTypeList}
                                     handleClick={(value) => setFieldValue('type', value.label)}
                                 />
@@ -78,16 +87,19 @@ export const CreateEventForm = (props) => {
                             </FlexColumn>
                             <FieldWrapper>
                                 <GroupWorkOutlinedIcon className="icon" />
-                                <AutoComplete
+                                <AutoCompleteTags
                                     onChange={(values) => {
+                                        setGroupValue(values);
                                         const data = values.map((value) => value.id);
                                         setFieldValue('groups', data);
                                     }}
                                     multiple
+                                    value={event?.group ?? groupValue}
                                     name="groups"
                                     listType="group"
+                                    className="teams"
                                     options={skillset}
-                                    placeHolder="Add Types"
+                                    tagPlaceHolder="Add Teams"
                                 />
                             </FieldWrapper>
                             <FieldWrapper>
@@ -95,9 +107,7 @@ export const CreateEventForm = (props) => {
                                 <DateTimePicker
                                     name="startTime"
                                     label="Start"
-                                    // inputclass="multi-field-width"
                                     className="field-width"
-                                    // component={DateTimePicker}
                                     disablePast
                                     onChange={(values) => {
                                         setStartDatevalue(values);
@@ -131,10 +141,12 @@ export const CreateEventForm = (props) => {
                                     <GroupAddOutlinedIcon className="icon" />
                                     <AutoComplete
                                         onChange={(values) => {
+                                            setParticipantValue(values);
                                             const data = values.map((value) => value.id);
                                             setFieldValue('invitees', data);
                                         }}
                                         multiple
+                                        value={event?.user ?? participantValue}
                                         name="invitees"
                                         listType="participants"
                                     />
@@ -168,8 +180,10 @@ export const CreateEventForm = (props) => {
                                             setFieldValue('takenBy', values.id);
                                         }}
                                         value={takenValue}
+                                        defaultValue={props.event?.takenBy ?? ''}
                                         name="takenBy"
                                         listType="participants"
+                                        placeholder="Taken by"
                                     />
                                 </FieldWrapper>
                             )}
@@ -179,7 +193,13 @@ export const CreateEventForm = (props) => {
                                 </Button>
                                 {!props.view ? (
                                     <Button type="submit" className="primaryButton" disabled={isSubmitting}>
-                                        {isSubmitting ? `Creating...` : `Create`}
+                                        {isSubmitting
+                                            ? props.event?.title
+                                                ? `Editing`
+                                                : `Creating...`
+                                            : props.event?.title
+                                            ? `Edit`
+                                            : `Create`}
                                     </Button>
                                 ) : null}
                             </ButtonWrapper>

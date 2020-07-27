@@ -71,7 +71,6 @@ const Asynchronous = (props) => {
     const handleChange = (value) => {
         setInitailValue(value.fullName);
     };
-
     return (
         <Autocomplete
             fullWidth
@@ -82,6 +81,7 @@ const Asynchronous = (props) => {
             onClose={() => {
                 setOpen(false);
             }}
+            placeholder={props.placeholder ?? ''}
             onInputChange={onChangeHandle}
             getOptionLabel={(option: any) => (option.fullName ? option.fullName : option)}
             getOptionSelected={(option: any, value) => {
@@ -102,7 +102,7 @@ const Asynchronous = (props) => {
                     className={'TextField ' + (props.errors ? 'input-danger' : '')}
                     {...params}
                     fullWidth
-                    placeholder="Resource Name"
+                    placeholder={props.placeholder ?? 'Resource Name'}
                     InputProps={{
                         ...params.InputProps,
                         endAdornment: (

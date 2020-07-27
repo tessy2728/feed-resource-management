@@ -34,6 +34,9 @@ export const CreateEventFormLayout = styled.section`
             fill: ${CALENDAR_COLOURS.black};
         }
     }
+    .teams {
+        width: 100%;
+    }
     .time-icon {
         margin-top: 28px;
     }
@@ -141,5 +144,12 @@ export const ViewEventWrapper = styled.section`
     }
     .icon {
         margin-right: 14px;
+    }
+    .icon-panel {
+        display: flex;
+        justify-content: flex-end;
+    }
+    .action-icon {
+        cursor: pointer;
     }
 `;

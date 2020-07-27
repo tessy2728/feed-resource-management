@@ -30,6 +30,13 @@ const calendar = createSlice({
                 endTime: formatUtcDate(action.payload.data.endTime),
             });
         },
+        updateEventSuccess(state, action) {
+            state.loading = false;
+        },
+        deleteEventSuccess(state, action) {
+            state.loading = false;
+            state.events = state.events.filter((event) => event.id !== action.payload);
+        },
         getCalendarEvents(state, action) {
             state.loading = false;
             const eventList = action.payload.data.events.map((event) => {
@@ -63,6 +70,8 @@ export const {
     getCalendarDataEnd,
     setSkillset,
     setEventDetails,
+    deleteEventSuccess,
+    updateEventSuccess,
 } = calendar.actions;
 export default calendar.reducer;
 
@@ -75,6 +84,32 @@ export const setCalendarEvent = (data) => async (dispatch) => {
         dispatch(
             showToaster({
                 message: 'Unable to create event',
+            }),
+        );
+    }
+};
+export const editCalendarEvent = (data, id) => async (dispatch) => {
+    try {
+        dispatch(getCalendarDataStart());
+        const response = await axios.patch('event/' + id, data);
+        dispatch(updateEventSuccess({ ...response }));
+    } catch (error) {
+        dispatch(
+            showToaster({
+                message: 'Unable to update event',
+            }),
+        );
+    }
+};
+export const deleteCalendarEvent = (id) => async (dispatch) => {
+    try {
+        dispatch(getCalendarDataStart());
+        const response = await axios.delete('event/' + id);
+        dispatch(deleteEventSuccess(id));
+    } catch (error) {
+        dispatch(
+            showToaster({
+                message: 'Unable to delete event',
             }),
         );
     }

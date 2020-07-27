@@ -23,7 +23,6 @@ const Asynchronous = (props) => {
     const [inputValue, setInputValue] = React.useState('');
     const [initailValue, setInitailValue] = React.useState(props.value && props.value.length > 0 ? props.value : []);
     const loading = open && options.length === 0;
-
     React.useEffect(() => {
         let active = true;
 
@@ -90,6 +89,7 @@ const Asynchronous = (props) => {
             filterSelectedOptions
             value={initailValue}
             inputValue={inputValue}
+            className={props.className ?? ''}
             // getOptionSelected={(option: any, values) => {
             //     return option.tag === values.tag ? values.tag: values;
             // }}
@@ -99,7 +99,7 @@ const Asynchronous = (props) => {
                     const len = val.length;
                     if (len) {
                         const lastItem = val[len - 1].tag;
-                        const index = val.findIndex(item => item ===lastItem);
+                        const index = val.findIndex((item) => item === lastItem);
                         if (index === -1) {
                             handleChange(val);
                             props.onChange(val);
