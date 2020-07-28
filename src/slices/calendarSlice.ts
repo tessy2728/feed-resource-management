@@ -95,7 +95,6 @@ export const setCalendarEvent = (data) => async (dispatch) => {
     }
 };
 export const editCalendarEvent = (data, id) => async (dispatch) => {
-    console.log(data);
     try {
         dispatch(getCalendarDataStart());
         const response = await axios.patch('event/' + id, data);

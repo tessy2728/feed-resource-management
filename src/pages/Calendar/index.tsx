@@ -129,8 +129,8 @@ const CalendarView = () => {
         dispatch(
             getCalendarEventList({
                 type: 'month',
-                startTime: moment().startOf('month').format('YYYY-MM-DD'),
-                endTime: moment().endOf('month').format('YYYY-MM-DD'),
+                startTime: moment().startOf('month').format('MM/DD/YYYY hh:mm:ss a'),
+                endTime: moment().endOf('month').format('MM/DD/YYYY hh:mm:ss a'),
             }),
         );
         dispatch(getSkillset());

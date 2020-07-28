@@ -80,7 +80,7 @@ const Asynchronous = (props) => {
     };
 
     const handleLabel = (option) => {
-        return option.fullName ? option.fullName : option.user.fullName ?? option;
+        return option.fullName ? option.fullName : option.user?.fullName ?? option;
     };
     return (
         <Autocomplete
