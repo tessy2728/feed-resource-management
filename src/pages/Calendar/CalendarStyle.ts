@@ -153,3 +153,12 @@ export const ViewEventWrapper = styled.section`
         cursor: pointer;
     }
 `;
+export const AgendaLayout = styled.section`
+    padding: 8px;
+    .rbc-agenda-view {
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-item: center;
+    }
+`;

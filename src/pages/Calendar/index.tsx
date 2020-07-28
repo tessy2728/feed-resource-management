@@ -14,6 +14,7 @@ import FormikField from '../../components/FormikField/component';
 import { CreateEventForm } from './components/createEventForm';
 import component from '../../components/LoaderSpinner/component';
 import { CustomToolbar } from './components/customToolbar';
+import CustomAgenda from './components/customAgenda';
 import { CalendarWrapper, ViewEventWrapper } from './CalendarStyle';
 import EditViewEvent from './components/editViewEvent';
 import { formatDate } from '../../core/utils/calendarHelper';
@@ -53,7 +54,7 @@ const CalendarView = () => {
     const [open, setOpen] = useState(false);
     const [startDate, setStartDate] = useState('');
     const events = useSelector((state: DefaultStore) => state.calendar.events);
-    const [viewState, setViewState] = useState('');
+    const [viewState, setViewState] = useState('week');
     const togglePopup = (value) => {
         setOpen(value);
     };
@@ -73,7 +74,11 @@ const CalendarView = () => {
     const handleRange = (date, view) => {
         console.log(date, view);
         const selectedView = view ?? 'month';
-        const time = getStartAndEndTime(date, selectedView);
+        if (selectedView !== 'agenda') {
+            setViewState(selectedView);
+        }
+        // const time = getStartAndEndTime(date, selectedView !== 'agenda' ? selectedView : viewState);
+        const time = getStartAndEndTime(date, selectedView !== 'agenda' ? 'week' : viewState);
         dispatch(
             getCalendarEventList({
                 type: selectedView,
@@ -151,10 +156,16 @@ const CalendarView = () => {
                 onRangeChange={(date, view) => handleRange(date, view)}
                 eventPropGetter={eventStyleGetter}
                 onSelectEvent={handleSelectEvent}
+                views={{
+                    month: true,
+                    week: true,
+                    day: true,
+                    agenda: CustomAgenda,
+                }}
                 components={{
                     event: Event,
-                    // toolbar: getCustomToolbar,
                     toolbar: CustomToolbar,
+                    // agenda: CustomAgenda,
                 }}
             />
             <Dialog
