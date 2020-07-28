@@ -31,6 +31,7 @@ export const Content = styled.span`
     padding: 10px 25px;
     .list-title {
         font-size: 18px;
+        font-weight: 700;
         margin-bottom: 10px;
     }
     .chip {
