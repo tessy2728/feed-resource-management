@@ -32,6 +32,12 @@ const calendar = createSlice({
         },
         updateEventSuccess(state, action) {
             state.loading = false;
+            state.events = state.events.map((event) => {
+                if (event.id === action.payload.data.id) {
+                    return action.payload.data;
+                }
+                return event;
+            });
         },
         deleteEventSuccess(state, action) {
             state.loading = false;
@@ -89,6 +95,7 @@ export const setCalendarEvent = (data) => async (dispatch) => {
     }
 };
 export const editCalendarEvent = (data, id) => async (dispatch) => {
+    console.log(data);
     try {
         dispatch(getCalendarDataStart());
         const response = await axios.patch('event/' + id, data);

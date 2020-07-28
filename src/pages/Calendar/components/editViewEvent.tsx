@@ -35,8 +35,12 @@ const EditViewEvent = (props) => {
         setOpen(value);
     };
     const handleSubmit = (values) => {
+        console.log(values);
         const data = {
             ...values,
+            groups: values.groups.map((value) => value.id),
+            invitees: values.invitees.map((value) => value.id),
+            takenBy: values.takenBy.id,
             endTime: formatDate(values.endTime),
             startTime: formatDate(values.startTime),
         };
