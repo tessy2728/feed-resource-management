@@ -37,6 +37,9 @@ const EditViewEvent = (props) => {
     const handleSubmit = (values) => {
         const data = {
             ...values,
+            groups: values.groups.map((value) => value.id),
+            invitees: values.invitees.map((value) => value.id),
+            takenBy: values.takenBy.id,
             endTime: formatDate(values.endTime),
             startTime: formatDate(values.startTime),
         };
@@ -81,7 +84,7 @@ const EditViewEvent = (props) => {
                                             <Chip
                                                 size="small"
                                                 variant="outlined"
-                                                label={item.user.fullName}
+                                                label={item.user?.fullName}
                                                 className="chip"
                                             />
                                         </MUIListItem>
