@@ -62,7 +62,7 @@ const CalendarView = () => {
     const submit = () => {};
     const onSlotChange = (slotInfo) => {
         let startDate = moment(slotInfo.start.toLocaleString()).format('MM/DD/YYYY');
-        if (new Date(startDate).getDate() >= new Date().getDate()) {
+        if (new Date(moment(startDate).format('MM/DD/YYYY')) >= new Date()) {
             startDate = moment(`${startDate} ${moment().format('hh:mm:ss a')}`).format('MM/DD/YYYY hh:mm:ss a');
             setStartDate(startDate);
             togglePopup(true);
@@ -72,13 +72,11 @@ const CalendarView = () => {
         console.log(date, view);
     };
     const handleRange = (date, view) => {
-        console.log(date, view);
         const selectedView = view ?? 'month';
         if (selectedView !== 'agenda') {
             setViewState(selectedView);
         }
-        // const time = getStartAndEndTime(date, selectedView !== 'agenda' ? selectedView : viewState);
-        const time = getStartAndEndTime(date, selectedView !== 'agenda' ? 'week' : viewState);
+        const time = getStartAndEndTime(date, selectedView !== 'agenda' ? selectedView : viewState);
         dispatch(
             getCalendarEventList({
                 type: selectedView,
@@ -160,6 +158,7 @@ const CalendarView = () => {
                     month: true,
                     week: true,
                     day: true,
+                    // agenda: true,
                     agenda: CustomAgenda,
                 }}
                 components={{

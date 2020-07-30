@@ -4,8 +4,8 @@ import { CALENDAR_COLOURS } from '../../core/utils/tagColors';
 export const CardLayout = styled.section`
     display: flex;
     border: 1px solid ${CALENDAR_COLOURS.darkBlue};
-    width: 45%;
-    margin: 10px 20px 10px 0;
+    width: 32%;
+    margin: 5px 10px 5px 0;
 `;
 export const LeftContent = styled.span`
     display: flex;
@@ -15,10 +15,10 @@ export const LeftContent = styled.span`
     background-color: ${CALENDAR_COLOURS.darkBlue};
     box-shadow: inset 0px 0px 50px -5px ${CALENDAR_COLOURS.darkBlue};
     color: ${CALENDAR_COLOURS.pureWhite};
-    padding: 24px;
-    font-size: 36px;
+    padding: 10px;
+    font-size: 30px;
     font-weight: 700;
-    width: 140px;
+    width: 120px;
     .month {
         font-size: 16px;
     }
@@ -28,11 +28,15 @@ export const LeftContent = styled.span`
 `;
 export const Content = styled.span`
     color: ${CALENDAR_COLOURS.darkBlue};
-    padding: 10px 25px;
+    padding: 10px;
     .list-title {
+        display: flex;
         font-size: 18px;
         font-weight: 700;
         margin-bottom: 10px;
+        max-width: 170px;
+        text-overflow: ellipsis;
+        overflow: hidden;
     }
     .chip {
         border-radius: 0;
@@ -44,6 +48,10 @@ export const Content = styled.span`
     .time-icon {
         font-size: 15px;
         margin: 0 10px 4px 3px;
+    }
+    .time-span {
+        font-size: 15px;
+        width: 170px;
     }
 `;
 export const RightContent = styled.span``;

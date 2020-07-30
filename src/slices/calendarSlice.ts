@@ -13,6 +13,7 @@ const initialState = {
     skillset: [],
     events: Array(),
     selectedEvent: [],
+    selectedView: 'month',
 };
 
 const calendar = createSlice({
@@ -53,6 +54,7 @@ const calendar = createSlice({
                 };
             });
             state.events = eventList;
+            state.selectedView = action.payload.selectedView;
         },
         setSkillset(state, action) {
             state.loading = false;
@@ -124,7 +126,12 @@ export const getCalendarEventList = (data) => async (dispatch) => {
     try {
         dispatch(getCalendarDataStart());
         const response = await axios.get(`event?startTime=${data.startTime}&endTime=${data.endTime}&type=${data.type}`);
-        dispatch(getCalendarEvents({ ...response }));
+        dispatch(
+            getCalendarEvents({
+                ...response,
+                selectedView: data.type,
+            }),
+        );
     } catch (error) {
         dispatch(
             showToaster({

@@ -158,7 +158,7 @@ export const AgendaLayout = styled.section`
     .rbc-agenda-view {
         flex-direction: row !important;
         flex-wrap: wrap;
-        justify-content: space-between;
+        justify-content: start;
         align-item: center;
     }
 `;

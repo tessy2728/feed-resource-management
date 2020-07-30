@@ -5,6 +5,7 @@ import { useSelector } from 'react-redux';
 import { DefaultStore } from '../../../core/model/store.model';
 import Card from '../../../components/Card/component';
 import { AgendaLayout } from '../CalendarStyle';
+import store from '../../../store';
 
 const CustomAgenda = (props) => {
     const events = useSelector((state: DefaultStore) => state.calendar.events);
@@ -22,6 +23,8 @@ CustomAgenda.title = (date) => {
     return `My awesome week: ${date.toLocaleDateString()}`;
 };
 CustomAgenda.range = (date, view) => {
+    const state: any = store.getState();
+    //console.log(state?.calendar?.selectedView);
     let start = moment(date).format('MM/DD/YYYY');
     let end = moment(date).add(7, 'day').format('MM/DD/YYYY');
 

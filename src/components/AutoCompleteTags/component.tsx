@@ -69,7 +69,7 @@ const Asynchronous = (props) => {
         let s = initailValue.filter((chipInit) => chipInit.tag !== chip.tag);
         setInitailValue(s);
         props.onChange(s);
-        if (chip.id) {
+        if (chip.id && props.onDelete) {
             props.onDelete(chip.id);
         }
     };

@@ -22,12 +22,15 @@ import { DefaultStore } from '../../../core/model/store.model';
 import { formatDate } from '../../../core/utils/calendarHelper';
 import { editCalendarEvent, deleteCalendarEvent } from '../../../slices/calendarSlice';
 import { CreateEventForm } from './createEventForm';
+import { Roles } from '../../../components/PrivateRoutes/roles';
 
 const EditViewEvent = (props) => {
     const [isEdit, setIsEdit] = useState(false);
     const [open, setOpen] = useState(false);
     const dispatch = useDispatch();
     const eventDetails = useSelector((state: DefaultStore) => state.calendar.selectedEvent);
+    const loginUser = useSelector((state: DefaultStore) => state.user.name);
+    const profileData = JSON.parse(localStorage.getItem('Feed_portal') || '{}');
     useEffect(() => {
         dispatch(getEventDetails(props.event.id));
     }, []);
@@ -35,11 +38,13 @@ const EditViewEvent = (props) => {
         setOpen(value);
     };
     const handleSubmit = (values) => {
+        values.groups.map((value) => {});
+
         const data = {
             ...values,
-            groups: values.groups.map((value) => value.id),
-            invitees: values.invitees.map((value) => value.id),
-            takenBy: values.takenBy.id,
+            groups: values.groups.map((value) => (typeof value === 'string' ? value : value.id)),
+            invitees: values.invitees.map((value) => (typeof value === 'string' ? value : value.id)),
+            takenBy: typeof values.takenBy === 'object' ? values.takenBy.id : values.takenBy,
             endTime: formatDate(values.endTime),
             startTime: formatDate(values.startTime),
         };
@@ -57,10 +62,15 @@ const EditViewEvent = (props) => {
         <React.Fragment>
             {!isEdit && (
                 <ViewEventWrapper>
-                    <div className="icon-panel">
-                        <EditIcon className="action-icon" onClick={() => setIsEdit(true)} />
-                        <DeleteIcon className="action-icon" onClick={() => handleDelete()} />
-                    </div>
+                    {(eventDetails.createdBy?.fullName === loginUser || Roles.Admin === profileData.role) && (
+                        <div className="icon-panel">
+                            {(new Date(props.event.startTime) >= new Date() ||
+                                new Date(props.event.endTime) >= new Date()) && (
+                                <EditIcon className="action-icon" onClick={() => setIsEdit(true)} />
+                            )}
+                            <DeleteIcon className="action-icon" onClick={() => handleDelete()} />
+                        </div>
+                    )}
                     <div style={{ marginLeft: '36px' }}>
                         <span title={props.event.title} className="title">
                             {props.event.title}

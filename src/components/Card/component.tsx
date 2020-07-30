@@ -17,9 +17,9 @@ const Card = (props) => {
                 <Chip size="small" variant="outlined" label={props.eventDetails.type} className="chip" />
                 <div className="list-title">
                     <NotificationsIcon className="bell-icon" />
-                    <span>{props.eventDetails.title}</span>
+                    <span title={props.eventDetails.title}>{props.eventDetails.title}</span>
                 </div>
-                <div style={{ fontSize: '15px' }}>
+                <div className="time-span">
                     <AccessTimeIcon className="time-icon" />
                     <span>
                         {moment(props.eventDetails.startTime).format('hh:mm a')}&nbsp;-&nbsp;
