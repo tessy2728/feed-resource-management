@@ -22,6 +22,7 @@ const useStyles = makeStyles((theme) => ({
 const ChipsArray = (props) => {
     const classes = useStyles();
     const selected = useRef('');
+
     return (
         <Paper component="ul" className={classes.root}>
             {props.dataList.map((data, index) => {
@@ -29,7 +30,9 @@ const ChipsArray = (props) => {
                     <li key={data.id}>
                         <ChipWrapper
                             select={
-                                props.selectedType ? props.selectedType === data.label : selected.current === data.id
+                                props.selectedType && !selected.current
+                                    ? props.selectedType === data.label
+                                    : selected.current === data.id
                             }
                         >
                             <Chip

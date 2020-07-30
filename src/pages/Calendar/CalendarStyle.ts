@@ -152,6 +152,13 @@ export const ViewEventWrapper = styled.section`
     .action-icon {
         cursor: pointer;
     }
+    .participants-ul {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .participants-li {
+        width: auto !important;
+    }
 `;
 export const AgendaLayout = styled.section`
     padding: 8px;

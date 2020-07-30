@@ -35,7 +35,11 @@ const calendar = createSlice({
             state.loading = false;
             state.events = state.events.map((event) => {
                 if (event.id === action.payload.data.id) {
-                    return action.payload.data;
+                    return {
+                        ...action.payload.data,
+                        startTime: formatUtcDate(action.payload.data.startTime),
+                        endTime: formatUtcDate(action.payload.data.endTime),
+                    };
                 }
                 return event;
             });
@@ -62,7 +66,12 @@ const calendar = createSlice({
         },
         setEventDetails(state, action) {
             state.loading = false;
-            state.selectedEvent = action.payload.data;
+            state.selectedEvent = {
+                ...action.payload.data,
+                startTime: formatUtcDate(action.payload.data.startTime),
+                endTime: formatUtcDate(action.payload.data.endTime),
+            };
+            // state.selectedEvent = action.payload.data;
         },
         getCalendarDataEnd(state: any, action) {
             state.loading = false;

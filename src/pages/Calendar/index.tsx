@@ -35,7 +35,7 @@ const Event = ({ event }) => {
             <div>
                 <div onClick={() => togglePopup(true)}>{event.title}</div>
             </div>
-            <Dialog
+            {/* <Dialog
                 state={open}
                 toggleDialogBox={togglePopup}
                 btnText={btnText}
@@ -45,7 +45,7 @@ const Event = ({ event }) => {
                 width="xs"
             >
                 <EditViewEvent event={event} handleClose={() => togglePopup(false)} />
-            </Dialog>
+            </Dialog> */}
         </div>
     );
 };
@@ -55,6 +55,9 @@ const CalendarView = () => {
     const [startDate, setStartDate] = useState('');
     const events = useSelector((state: DefaultStore) => state.calendar.events);
     const [viewState, setViewState] = useState('week');
+    const [openCreateEvent, setOpenCreateEvent] = useState(false);
+    const [openEditViewEvent, setOpenEditViewEvent] = useState(false);
+    const eventSelected = useRef({});
     const togglePopup = (value) => {
         setOpen(value);
     };
@@ -65,6 +68,8 @@ const CalendarView = () => {
         if (new Date(moment(startDate).format('MM/DD/YYYY')) >= new Date()) {
             startDate = moment(`${startDate} ${moment().format('hh:mm:ss a')}`).format('MM/DD/YYYY hh:mm:ss a');
             setStartDate(startDate);
+            setOpenCreateEvent(true);
+            setOpenEditViewEvent(false);
             togglePopup(true);
         }
     };
@@ -110,7 +115,7 @@ const CalendarView = () => {
             startTime: formatDate(values.startTime),
         };
         dispatch(setCalendarEvent(data));
-        togglePopup(false);
+        handleClose();
     };
     const eventStyleGetter = (event, start, end, isSelected) => {
         var style = {
@@ -125,8 +130,16 @@ const CalendarView = () => {
             style: style,
         };
     };
-    const handleSelectEvent = () => {
-        console.log('selected event');
+    const handleSelectEvent = (event) => {
+        setOpenEditViewEvent(true);
+        setOpenCreateEvent(false);
+        eventSelected.current = event;
+        togglePopup(true);
+    };
+    const handleClose = () => {
+        togglePopup(false);
+        setOpenEditViewEvent(false);
+        setOpenCreateEvent(false);
     };
     useEffect(() => {
         dispatch(
@@ -138,12 +151,10 @@ const CalendarView = () => {
         );
         dispatch(getSkillset());
     }, []);
-
     return (
         <CalendarWrapper>
             <Calendar
                 selectable
-                // onSelectEvent={onEventClick}
                 onSelectSlot={onSlotChange}
                 events={events}
                 startAccessor="startTime"
@@ -175,11 +186,12 @@ const CalendarView = () => {
                 heading="Event"
                 width="sm"
             >
-                <CreateEventForm
-                    handleSubmit={handleSubmit}
-                    startDate={startDate}
-                    handleClose={() => togglePopup(false)}
-                />
+                {openCreateEvent && !openEditViewEvent && (
+                    <CreateEventForm handleSubmit={handleSubmit} startDate={startDate} handleClose={handleClose} />
+                )}
+                {!openCreateEvent && openEditViewEvent && (
+                    <EditViewEvent event={eventSelected.current} handleClose={handleClose} />
+                )}
             </Dialog>
         </CalendarWrapper>
     );

@@ -159,7 +159,7 @@ const FriendList = (props) => {
         if (editResource.length) {
             values.editResource = editResource;
         }
-        const { resources, createdAt, createdBy, id, isActive, projectStatus, technology, ...data } = values;
+        const { resources, createdAt, createdBy, updatedAt, id, isActive, projectStatus, technology, ...data } = values;
         return data;
     };
 

@@ -39,11 +39,10 @@ const EditViewEvent = (props) => {
     };
     const handleSubmit = (values) => {
         values.groups.map((value) => {});
-
         const data = {
             ...values,
             groups: values.groups.map((value) => (typeof value === 'string' ? value : value.id)),
-            invitees: values.invitees.map((value) => (typeof value === 'string' ? value : value.id)),
+            invitees: values.invitees.map((value) => (typeof value === 'string' ? value : value.user.id)),
             takenBy: typeof values.takenBy === 'object' ? values.takenBy.id : values.takenBy,
             endTime: formatDate(values.endTime),
             startTime: formatDate(values.startTime),
@@ -88,9 +87,9 @@ const EditViewEvent = (props) => {
                         <ExpansionPanel className="list">
                             <ExpansionPanelSummary expandIcon={<ExpandMoreIcon />}>Participants</ExpansionPanelSummary>
                             <ExpansionPanelDetails>
-                                <MUIList>
+                                <MUIList className="participants-ul">
                                     {eventDetails?.user?.map((item) => (
-                                        <MUIListItem>
+                                        <MUIListItem className="participants-li">
                                             <Chip
                                                 size="small"
                                                 variant="outlined"

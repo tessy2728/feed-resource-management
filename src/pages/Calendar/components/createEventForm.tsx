@@ -26,10 +26,10 @@ export const CreateEventForm = (props) => {
     const { isSubmitting, handleClose, handleSubmit, startDate, event } = props;
     const [startDatevalue, setStartDatevalue] = useState(event?.startTime ?? startDate);
     const endDateTemp = moment(startDate).add(1, 'h').format('MM/DD/YYYY hh:mm:ss a');
-    const [endDatevalue, setEndDatevalue] = useState(event?.endTime ?? endDateTemp);
     const [takenValue, setTakenValue] = useState({});
     const [groupValue, setGroupValue] = useState([]);
     const [participantValue, setParticipantValue] = useState([]);
+    const [endDatevalue, setEndDatevalue] = useState(event?.endTime ?? endDateTemp);
     const [initialValues, setInitialValues]: any = useState({
         title: event?.title ?? '',
         type: event?.type ?? '',
@@ -52,7 +52,9 @@ export const CreateEventForm = (props) => {
     });
     const skillset = useSelector((state: DefaultStore) => state.calendar.skillset);
     useEffect(() => {
-        setEndDatevalue(moment(startDatevalue).add(1, 'h').format('MM/DD/YYYY hh:mm:ss a'));
+        if (event?.startTime !== startDatevalue) {
+            setEndDatevalue(moment(startDatevalue).add(1, 'h').format('MM/DD/YYYY hh:mm:ss a'));
+        }
     }, [startDatevalue]);
     return (
         <Formik
@@ -142,7 +144,7 @@ export const CreateEventForm = (props) => {
                                     <AutoComplete
                                         onChange={(values) => {
                                             setParticipantValue(values);
-                                            const data = values.map((value) => value.id);
+                                            const data = values.map((value) => (value.user ? value.user.id : value.id));
                                             setFieldValue('invitees', data);
                                         }}
                                         multiple
