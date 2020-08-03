@@ -127,6 +127,7 @@ export const ViewEventWrapper = styled.section`
     }
     .chip {
         margin-left: 10px;
+        margin-bottom: 9px;
     }
     .list {
         margin: 0 auto;
@@ -138,12 +139,25 @@ export const ViewEventWrapper = styled.section`
         :before {
             background-color: transparent;
         }
+        .MuiExpansionPanelSummary-root {
+            min-height: 40px;
+        }
+        .MuiExpansionPanelSummary-content {
+            margin: 10px 0;
+        }
+        .MuiIconButton-root {
+            padding: 8px;
+        }
     }
     .participant-icon {
         margin: 10px 0 0 0;
     }
     .icon {
         margin-right: 14px;
+        circle {
+            animation: none;
+            fill: ${CALENDAR_COLOURS.black};
+        }
     }
     .icon-panel {
         display: flex;

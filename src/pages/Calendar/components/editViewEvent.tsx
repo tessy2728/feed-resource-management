@@ -8,6 +8,7 @@ import ExpansionPanelSummary from '@material-ui/core/ExpansionPanelSummary';
 import ExpansionPanelDetails from '@material-ui/core/ExpansionPanelDetails';
 import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
 import GroupAddOutlinedIcon from '@material-ui/icons/GroupAddOutlined';
+import GroupWorkOutlinedIcon from '@material-ui/icons/GroupWorkOutlined';
 import PermContactCalendarOutlinedIcon from '@material-ui/icons/PermContactCalendarOutlined';
 import DeleteIcon from '@material-ui/icons/Delete';
 import EditIcon from '@material-ui/icons/Edit';
@@ -82,6 +83,14 @@ const EditViewEvent = (props) => {
                         {moment(props.event.startTime).format('dddd, MMM DD . hh:mm a')}&nbsp;-&nbsp;
                         {moment(props.event.endTime).format('hh:mm a')}
                     </div>
+                    {props.event?.group && (
+                        <FieldWrapper>
+                            <GroupWorkOutlinedIcon className="icon" />
+                            {props.event.group.map((item) => (
+                                <div style={{ marginTop: '4px' }}>{item.tag}</div>
+                            ))}
+                        </FieldWrapper>
+                    )}
                     <FieldWrapper>
                         <GroupAddOutlinedIcon className="participant-icon" />
                         <ExpansionPanel className="list">
@@ -90,12 +99,7 @@ const EditViewEvent = (props) => {
                                 <MUIList className="participants-ul">
                                     {eventDetails?.user?.map((item) => (
                                         <MUIListItem className="participants-li">
-                                            <Chip
-                                                size="small"
-                                                variant="outlined"
-                                                label={item.user?.fullName}
-                                                className="chip"
-                                            />
+                                            <Chip size="small" variant="outlined" label={item.user?.fullName} />
                                         </MUIListItem>
                                     ))}
                                 </MUIList>
@@ -111,12 +115,12 @@ const EditViewEvent = (props) => {
                     {eventDetails.takenBy && (
                         <FieldWrapper>
                             <PermContactCalendarOutlinedIcon className="icon" />
-                            <div>{eventDetails.takenBy?.fullName}</div>
+                            <div style={{ marginTop: '2px' }}>{eventDetails.takenBy?.fullName}</div>
                         </FieldWrapper>
                     )}
                     <FieldWrapper>
                         <TodayIcon className="icon" />
-                        <div>{eventDetails.createdBy?.fullName}</div>
+                        <div style={{ marginTop: '3px' }}>{eventDetails.createdBy?.fullName}</div>
                     </FieldWrapper>
                 </ViewEventWrapper>
             )}

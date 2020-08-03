@@ -44,11 +44,15 @@ export const CreateEventForm = (props) => {
     const ValidationSchema = Yup.object().shape({
         title: Yup.string().required('Title Required'),
         type: Yup.string().required('Type Required'),
-        invitees: Yup.string().required('Participants Required'),
-        endTime: Yup.date().when(
-            'startTime',
-            (endTime, schema) => endTime && schema.min(endTime, 'End date cannot be before Start date. '),
-        ),
+        invitees: Yup.string().when('groups', (groups, schema) => {
+            return schema.test({
+                test: (value) => groups && groups.length !== 0,
+                message: 'Requires atleast one participant ',
+            });
+        }),
+        endTime: Yup.date().when('startTime', (endTime, schema) => {
+            return endTime && schema.min(endTime, 'End date cannot be before Start date. ');
+        }),
     });
     const skillset = useSelector((state: DefaultStore) => state.calendar.skillset);
     useEffect(() => {
@@ -64,151 +68,156 @@ export const CreateEventForm = (props) => {
             validationSchema={ValidationSchema}
             onSubmit={handleSubmit}
         >
-            {({ setFieldValue, errors, touched, values }) => (
-                <Form name="Add event" method="post">
-                    <MuiPickersUtilsProvider utils={DateFnsUtils}>
-                        <CreateEventFormLayout>
-                            <FormikField
-                                name="title"
-                                fullWidth
-                                className="event-title"
-                                placeholder="Add Event Title"
-                                autoComplete="off"
-                            />
-                            <FlexColumn className="pills">
-                                <ChipsArray
-                                    size="small"
-                                    variant="outlined"
-                                    color="#192D3E"
-                                    name="type"
-                                    selectedType={event?.type ?? ''}
-                                    dataList={EventTypeList}
-                                    handleClick={(value) => setFieldValue('type', value.label)}
-                                />
-                                {touched.type && errors.type ? <div className="error">{errors.type}</div> : null}
-                            </FlexColumn>
-                            <FieldWrapper>
-                                <GroupWorkOutlinedIcon className="icon" />
-                                <AutoCompleteTags
-                                    onChange={(values) => {
-                                        setGroupValue(values);
-                                        const data = values.map((value) => value.id);
-                                        setFieldValue('groups', data);
-                                    }}
-                                    multiple
-                                    value={event?.group ?? groupValue}
-                                    name="groups"
-                                    listType="group"
-                                    className="teams"
-                                    options={skillset}
-                                    tagPlaceHolder="Add Teams"
-                                />
-                            </FieldWrapper>
-                            <FieldWrapper>
-                                <AccessTimeIcon className="icon time-icon" />
-                                <DateTimePicker
-                                    name="startTime"
-                                    label="Start"
-                                    className="field-width"
-                                    disablePast
-                                    onChange={(values) => {
-                                        setStartDatevalue(values);
-                                        setFieldValue('startTime', values);
-                                    }}
-                                    value={startDatevalue}
-                                    format="dd/MM/yyyy hh: mm a"
+            {({ setFieldValue, errors, touched, values }) => {
+                values.endTime = endDatevalue;
+                return (
+                    <Form name="Add event" method="post">
+                        <MuiPickersUtilsProvider utils={DateFnsUtils}>
+                            <CreateEventFormLayout>
+                                <FormikField
+                                    name="title"
+                                    fullWidth
+                                    className="event-title"
+                                    placeholder="Add Event Title"
                                     autoComplete="off"
                                 />
-                                <FlexColumn>
+                                <FlexColumn className="pills">
+                                    <ChipsArray
+                                        size="small"
+                                        variant="outlined"
+                                        color="#192D3E"
+                                        name="type"
+                                        selectedType={event?.type ?? ''}
+                                        dataList={EventTypeList}
+                                        handleClick={(value) => setFieldValue('type', value.label)}
+                                    />
+                                    {touched.type && errors.type ? <div className="error">{errors.type}</div> : null}
+                                </FlexColumn>
+                                <FieldWrapper>
+                                    <GroupWorkOutlinedIcon className="icon" />
+                                    <AutoCompleteTags
+                                        onChange={(values) => {
+                                            setGroupValue(values);
+                                            const data = values.map((value) => value.id);
+                                            setFieldValue('groups', data);
+                                        }}
+                                        multiple
+                                        value={event?.group ?? groupValue}
+                                        name="groups"
+                                        listType="group"
+                                        className="teams"
+                                        options={skillset}
+                                        tagPlaceHolder="Add Teams"
+                                    />
+                                </FieldWrapper>
+                                <FieldWrapper>
+                                    <AccessTimeIcon className="icon time-icon" />
                                     <DateTimePicker
-                                        name="endTime"
-                                        label="End"
+                                        name="startTime"
+                                        label="Start"
                                         className="field-width"
                                         disablePast
                                         onChange={(values) => {
-                                            setEndDatevalue(values ? values.toString() : '');
-                                            setFieldValue('endTime', values);
+                                            setStartDatevalue(values);
+                                            setFieldValue('startTime', values);
                                         }}
-                                        value={endDatevalue}
+                                        value={startDatevalue}
                                         format="dd/MM/yyyy hh: mm a"
                                         autoComplete="off"
                                     />
-                                    {touched.endTime && errors.endTime ? (
-                                        <div className="error">{errors.endTime}</div>
+                                    <FlexColumn>
+                                        <DateTimePicker
+                                            name="endTime"
+                                            label="End"
+                                            className="field-width"
+                                            disablePast
+                                            onChange={(values) => {
+                                                setEndDatevalue(values ? values.toString() : '');
+                                                setFieldValue('endTime', values);
+                                            }}
+                                            value={endDatevalue}
+                                            format="dd/MM/yyyy hh: mm a"
+                                            autoComplete="off"
+                                        />
+                                        {touched.endTime && errors.endTime ? (
+                                            <div className="error">{errors.endTime}</div>
+                                        ) : null}
+                                    </FlexColumn>
+                                </FieldWrapper>
+                                <FlexColumn>
+                                    <FieldWrapper>
+                                        <GroupAddOutlinedIcon className="icon" />
+                                        <AutoComplete
+                                            onChange={(values) => {
+                                                setParticipantValue(values);
+                                                const data = values.map((value) =>
+                                                    value.user ? value.user.id : value.id,
+                                                );
+                                                setFieldValue('invitees', data);
+                                            }}
+                                            multiple
+                                            value={event?.user ?? participantValue}
+                                            name="invitees"
+                                            listType="participants"
+                                        />
+                                    </FieldWrapper>
+                                    {touched.invitees && errors.invitees ? (
+                                        <div className="error participant-error">{errors.invitees}</div>
                                     ) : null}
                                 </FlexColumn>
-                            </FieldWrapper>
-                            <FlexColumn>
                                 <FieldWrapper>
-                                    <GroupAddOutlinedIcon className="icon" />
-                                    <AutoComplete
-                                        onChange={(values) => {
-                                            setParticipantValue(values);
-                                            const data = values.map((value) => (value.user ? value.user.id : value.id));
-                                            setFieldValue('invitees', data);
-                                        }}
-                                        multiple
-                                        value={event?.user ?? participantValue}
-                                        name="invitees"
-                                        listType="participants"
-                                    />
+                                    <SubjectIcon className="icon" />
+                                    <FlexColumn className="full-width">
+                                        <TextArea
+                                            name="details"
+                                            label="Description"
+                                            type="text"
+                                            className="textarea-wrapper"
+                                            placeholder="Add event description"
+                                            multiline
+                                            fullWidth
+                                            autoComplete="off"
+                                        />
+                                    </FlexColumn>
                                 </FieldWrapper>
-                                {touched.invitees && errors.invitees ? (
-                                    <div className="error participant-error">{errors.invitees}</div>
-                                ) : null}
-                            </FlexColumn>
-                            <FieldWrapper>
-                                <SubjectIcon className="icon" />
-                                <FlexColumn className="full-width">
-                                    <TextArea
-                                        name="details"
-                                        label="Description"
-                                        type="text"
-                                        className="textarea-wrapper"
-                                        placeholder="Add event description"
-                                        multiline
-                                        fullWidth
-                                        autoComplete="off"
-                                    />
-                                </FlexColumn>
-                            </FieldWrapper>
-                            {values.type === 'Training' && (
-                                <FieldWrapper>
-                                    <PermContactCalendarOutlinedIcon className="icon" />
-                                    <SingleAutoComplete
-                                        onChange={(values) => {
-                                            // const data = values.map((value) => value.id);
-                                            setTakenValue(values);
-                                            setFieldValue('takenBy', values.id);
-                                        }}
-                                        value={takenValue}
-                                        defaultValue={props.event?.takenBy ?? ''}
-                                        name="takenBy"
-                                        listType="participants"
-                                        placeholder="Taken by"
-                                    />
-                                </FieldWrapper>
-                            )}
-                            <ButtonWrapper>
-                                <Button type="button" onClick={handleClose}>
-                                    Cancel
-                                </Button>
-                                {!props.view ? (
-                                    <Button type="submit" className="primaryButton" disabled={isSubmitting}>
-                                        {isSubmitting
-                                            ? props.event?.title
-                                                ? `Editing`
-                                                : `Creating...`
-                                            : props.event?.title
-                                            ? `Edit`
-                                            : `Create`}
+                                {values.type === 'Training' && (
+                                    <FieldWrapper>
+                                        <PermContactCalendarOutlinedIcon className="icon" />
+                                        <SingleAutoComplete
+                                            onChange={(values) => {
+                                                // const data = values.map((value) => value.id);
+                                                setTakenValue(values);
+                                                setFieldValue('takenBy', values.id);
+                                            }}
+                                            value={takenValue}
+                                            defaultValue={props.event?.takenBy ?? ''}
+                                            name="takenBy"
+                                            listType="participants"
+                                            placeholder="Taken by"
+                                        />
+                                    </FieldWrapper>
+                                )}
+                                <ButtonWrapper>
+                                    <Button type="button" onClick={handleClose}>
+                                        Cancel
                                     </Button>
-                                ) : null}
-                            </ButtonWrapper>
-                        </CreateEventFormLayout>
-                    </MuiPickersUtilsProvider>
-                </Form>
-            )}
+                                    {!props.view ? (
+                                        <Button type="submit" className="primaryButton" disabled={isSubmitting}>
+                                            {isSubmitting
+                                                ? props.event?.title
+                                                    ? `Editing`
+                                                    : `Creating...`
+                                                : props.event?.title
+                                                ? `Edit`
+                                                : `Create`}
+                                        </Button>
+                                    ) : null}
+                                </ButtonWrapper>
+                            </CreateEventFormLayout>
+                        </MuiPickersUtilsProvider>
+                    </Form>
+                );
+            }}
         </Formik>
     );
 };

@@ -24,28 +24,11 @@ import { setCalendarEvent, getCalendarEventList, getSkillset } from '../../slice
 const localizer = momentLocalizer(moment);
 
 const Event = ({ event }) => {
-    const [open, setOpen] = useState(false);
-    const [btnText, setBtnText]: any = useState('Save');
-    const togglePopup = (value) => {
-        setOpen(value);
-    };
-    const submit = () => {};
     return (
         <div>
             <div>
-                <div onClick={() => togglePopup(true)}>{event.title}</div>
+                <div>{event.title}</div>
             </div>
-            {/* <Dialog
-                state={open}
-                toggleDialogBox={togglePopup}
-                btnText={btnText}
-                showHeading={true}
-                handleSubmit={submit}
-                heading="Event"
-                width="xs"
-            >
-                <EditViewEvent event={event} handleClose={() => togglePopup(false)} />
-            </Dialog> */}
         </div>
     );
 };
@@ -65,7 +48,7 @@ const CalendarView = () => {
     const submit = () => {};
     const onSlotChange = (slotInfo) => {
         let startDate = moment(slotInfo.start.toLocaleString()).format('MM/DD/YYYY');
-        if (new Date(moment(startDate).format('MM/DD/YYYY')) >= new Date()) {
+        if (new Date(startDate).setHours(0, 0, 0, 0) >= new Date().setHours(0, 0, 0, 0)) {
             startDate = moment(`${startDate} ${moment().format('hh:mm:ss a')}`).format('MM/DD/YYYY hh:mm:ss a');
             setStartDate(startDate);
             setOpenCreateEvent(true);
@@ -77,7 +60,7 @@ const CalendarView = () => {
         console.log(date, view);
     };
     const handleRange = (date, view) => {
-        const selectedView = view ?? 'month';
+        const selectedView = view ?? getView(date);
         if (selectedView !== 'agenda') {
             setViewState(selectedView);
         }
@@ -89,12 +72,24 @@ const CalendarView = () => {
             }),
         );
     };
+    const getView = (date) => {
+        switch (date.length) {
+            case 7:
+                return 'week';
+            case 1:
+                return 'day';
+            default:
+                return 'month';
+        }
+    };
     const getStartAndEndTime = (date, view) => {
         switch (view) {
             case 'week':
                 return {
                     startTime: formatDate(date[0]),
-                    endTime: formatDate(date[date.length - 1]),
+                    endTime: moment(date[date.length - 1])
+                        .endOf('day')
+                        .format('MM/DD/YYYY hh:mm:ss a'),
                 };
             case 'day':
                 return {
@@ -111,6 +106,7 @@ const CalendarView = () => {
     const handleSubmit = (values) => {
         const data = {
             ...values,
+            takenBy: values.takenBy !== '' ? values.takenBy : null,
             endTime: formatDate(values.endTime),
             startTime: formatDate(values.startTime),
         };
