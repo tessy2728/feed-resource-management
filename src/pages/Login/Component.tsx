@@ -27,7 +27,7 @@ const LoginComponent = () => {
     }, []);
 
     const handleClick = () => {
-        window.location.href = 'http://api.feed.qburst.build/api/v1/sso/auth/login?service=feedCentralAppLocal';
+        window.location.href = 'http://api.feed.qburst.build/api/v1/sso/auth/login?service=feedCentralApp';
     };
 
     return (
