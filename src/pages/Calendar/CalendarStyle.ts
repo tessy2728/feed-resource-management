@@ -129,6 +129,9 @@ export const ViewEventWrapper = styled.section`
         margin-left: 10px;
         margin-bottom: 9px;
     }
+    .group-item {
+        margin: 4px 5px 0 0;
+    }
     .list {
         margin: 0 auto;
         width: 100%;
@@ -172,6 +175,8 @@ export const ViewEventWrapper = styled.section`
     }
     .participants-li {
         width: auto !important;
+        padding-left: 0;
+        padding-right: 5px;
     }
 `;
 export const AgendaLayout = styled.section`

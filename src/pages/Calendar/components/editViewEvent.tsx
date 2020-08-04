@@ -87,7 +87,9 @@ const EditViewEvent = (props) => {
                         <FieldWrapper>
                             <GroupWorkOutlinedIcon className="icon" />
                             {props.event.group.map((item) => (
-                                <div style={{ marginTop: '4px' }}>{item.tag}</div>
+                                <div className="group-item" style={{ marginTop: '4px' }}>
+                                    {item.tag}
+                                </div>
                             ))}
                         </FieldWrapper>
                     )}
