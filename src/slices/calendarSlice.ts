@@ -58,7 +58,9 @@ const calendar = createSlice({
                 };
             });
             state.events = eventList;
-            state.selectedView = action.payload.selectedView;
+            if (action.payload.selectedView !== 'agenda') {
+                state.selectedView = action.payload.selectedView;
+            }
         },
         setSkillset(state, action) {
             state.loading = false;

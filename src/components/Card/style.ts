@@ -4,7 +4,7 @@ import { CALENDAR_COLOURS } from '../../core/utils/tagColors';
 export const CardLayout = styled.section`
     display: flex;
     border: 1px solid ${CALENDAR_COLOURS.darkBlue};
-    width: 32%;
+    // width: 32%;
     margin: 5px 10px 5px 0;
 `;
 export const LeftContent = styled.span`
@@ -29,6 +29,10 @@ export const LeftContent = styled.span`
 export const Content = styled.span`
     color: ${CALENDAR_COLOURS.darkBlue};
     padding: 10px;
+    .list-type {
+        display: flex;
+        justify-content: flex-end;
+    }
     .list-title {
         display: flex;
         font-size: 18px;

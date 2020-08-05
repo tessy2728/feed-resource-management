@@ -14,7 +14,9 @@ const Card = (props) => {
                 <span className="year">{moment(props.eventDetails.startTime).format('YYYY')}</span>
             </LeftContent>
             <Content>
-                <Chip size="small" variant="outlined" label={props.eventDetails.type} className="chip" />
+                <div className="list-type">
+                    <Chip size="small" variant="outlined" label={props.eventDetails.type} className="chip" />
+                </div>
                 <div className="list-title">
                     <NotificationsIcon className="bell-icon" />
                     <span title={props.eventDetails.title}>{props.eventDetails.title}</span>

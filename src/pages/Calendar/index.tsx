@@ -37,9 +37,11 @@ const CalendarView = () => {
     const [open, setOpen] = useState(false);
     const [startDate, setStartDate] = useState('');
     const events = useSelector((state: DefaultStore) => state.calendar.events);
+    const previousView = useSelector((state: DefaultStore) => state.calendar.selectedView);
     const [viewState, setViewState] = useState('month');
     const [openCreateEvent, setOpenCreateEvent] = useState(false);
     const [openEditViewEvent, setOpenEditViewEvent] = useState(false);
+    const [isAgendaView, setIsAgendaView] = useState(false);
     const eventSelected = useRef({});
     const togglePopup = (value) => {
         setOpen(value);
@@ -57,20 +59,36 @@ const CalendarView = () => {
         }
     };
     const handleNavigate = (date, view) => {
-        console.log(date, view);
+        if (view === 'agenda') {
+            dispatch(
+                getCalendarEventList({
+                    type: previousView,
+                    startTime: formatDate(date.start),
+                    endTime: formatDate(date.end),
+                }),
+            );
+            setIsAgendaView(true);
+        }
     };
     const handleRange = (date, view) => {
         const selectedView = view ?? getView(date);
         if (selectedView !== 'agenda') {
             setViewState(selectedView);
+            setIsAgendaView(false);
         }
         const time = getStartAndEndTime(date, selectedView !== 'agenda' ? selectedView : viewState);
-        dispatch(
-            getCalendarEventList({
-                type: selectedView,
-                ...time,
-            }),
-        );
+        if (!isAgendaView) {
+            dispatch(
+                getCalendarEventList({
+                    type: selectedView,
+                    ...time,
+                }),
+            );
+        }
+
+        if (selectedView === 'agenda') {
+            setIsAgendaView(true);
+        }
     };
     const getView = (date) => {
         switch (date.length) {
