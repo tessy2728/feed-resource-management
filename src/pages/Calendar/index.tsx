@@ -37,7 +37,7 @@ const CalendarView = () => {
     const [open, setOpen] = useState(false);
     const [startDate, setStartDate] = useState('');
     const events = useSelector((state: DefaultStore) => state.calendar.events);
-    const [viewState, setViewState] = useState('week');
+    const [viewState, setViewState] = useState('month');
     const [openCreateEvent, setOpenCreateEvent] = useState(false);
     const [openEditViewEvent, setOpenEditViewEvent] = useState(false);
     const eventSelected = useRef({});
@@ -114,8 +114,8 @@ const CalendarView = () => {
         handleClose();
     };
     const eventStyleGetter = (event, start, end, isSelected) => {
-        var style = {
-            backgroundColor: colours[event.groups ?? '#3174ad'],
+        const style = {
+            backgroundColor: colours[event.group[0]?.tag ?? '#3174ad'],
             borderRadius: '0px',
             opacity: 0.8,
             color: 'white',
