@@ -2,7 +2,12 @@ import React from 'react';
 import { Layout } from './LayoutStyle';
 import MenuBookIcon from '@material-ui/icons/MenuBook';
 import SearchIcon from '@material-ui/icons/Search';
-import { BenchFilterSelect, DesignationFilter, ProjectTypeFilter } from '../../core/utils/selectFilter';
+import {
+    BenchFilterSelect,
+    DesignationFilter,
+    ProjectTypeFilter,
+    componentStatusFilter,
+} from '../../core/utils/selectFilter';
 import SelectFilter from '../SelectFilter/component';
 import SelectSearchFilter from '../SelectSearchFilter/component';
 import { Roles } from '../PrivateRoutes/roles';
@@ -12,7 +17,7 @@ import ClearIcon from '@material-ui/icons/Clear';
 import PostAddIcon from '@material-ui/icons/PostAdd';
 
 const layout = (props) => {
-    const accesibleRoles = [Roles.Admin, Roles.Manager];
+    const accesibleRoles = props.accesibleRoles || [Roles.Admin, Roles.Manager];
     let showButton = true;
     const profileData = JSON.parse(localStorage.getItem('Feed_portal') || '{}');
     const currentUser = profileData.role;
@@ -52,8 +57,25 @@ const layout = (props) => {
                 ></SelectFilter>
                 <SelectSearchFilter
                     searchTag={(value) => props.filterChanged(value)}
+                    placeholder={'Filter technology'}
                     skillValue={props.technologyFilterValue}
                 ></SelectSearchFilter>
+            </>
+        );
+    } else {
+        filterStatus = (
+            <>
+                {' '}
+                <SelectFilter
+                    options={componentStatusFilter}
+                    selected={(value) => props.filterStatusChanged(value)}
+                    value={props.statusValue}
+                ></SelectFilter>
+                <SelectSearchFilter
+                    searchTag={(value) => props.searchFilterChanged(value)}
+                    skillValue={props.technologyFilterValue}
+                    placeholder={'Filter technology'}
+                />
             </>
         );
     }

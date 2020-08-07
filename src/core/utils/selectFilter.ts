@@ -95,3 +95,46 @@ export const ProjectTypeFilter = [
         label: 'Upcoming'
     }
 ];
+
+export const componentStatusFilter = [
+    {
+        value: '',
+        label: 'Status',
+    },
+    {
+        value: 'To Do',
+        label: 'To Do',
+    },
+    {
+        value: 'Documentation',
+        label: 'Documentation',
+    },
+    {
+        value: 'Dev complete',
+        label: 'Dev complete',
+    },
+    {
+        value: 'Dev testing',
+        label: 'Dev testing',
+    },
+    {
+        value: 'Code review',
+        label: 'Code review',
+    },
+    {
+        value: 'QAT',
+        label: 'QAT',
+    },
+    {
+        value: 'Dev rework',
+        label: 'Dev rework',
+    },
+    {
+        value: 'Ready to release',
+        label: 'Ready to release',
+    },
+    {
+        value: 'Released',
+        label: 'Released',
+    },
+];
