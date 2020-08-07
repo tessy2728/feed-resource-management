@@ -20,3 +20,10 @@ export const EventTypeList = [
     { id: 3, label: 'Technical discussion' },
     { id: 4, label: 'Training' },
 ];
+
+export const validationText = {
+    requireTitle: 'Title Required',
+    requireType: 'Type Required',
+    requireParticipant: 'Requires atleast one participant ',
+    endDateText: 'End date cannot be before Start date. ',
+};

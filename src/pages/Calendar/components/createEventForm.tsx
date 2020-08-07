@@ -17,7 +17,7 @@ import { FieldWrapper, FlexColumn, CreateEventFormLayout, ButtonWrapper } from '
 import FormikField from '../../../components/FormikField/component';
 import ChipsArray from '../../../components/Pills/component';
 import TextArea from '../../../components/TextArea/component';
-import { EventTypeList } from '../../../core/config/constants';
+import { EventTypeList, validationText } from '../../../core/config/constants';
 import AutoComplete from '../../../components/AutoCompleteInvities/component';
 import SingleAutoComplete from '../../../components/AutoComplete/Component';
 import AutoCompleteTags from '../../../components/AutoCompleteTags/component';
@@ -40,21 +40,24 @@ export const CreateEventForm = (props) => {
         details: event?.details ?? '',
         takenBy: event?.takenBy ?? '',
     });
-    const formRef = useRef() as any;
     const ValidationSchema = Yup.object().shape({
-        title: Yup.string().required('Title Required'),
-        type: Yup.string().required('Type Required'),
+        title: Yup.string().required(validationText.requireTitle),
+        type: Yup.string().required(validationText.requireType),
         invitees: Yup.string().when('groups', (groups, schema) => {
             return schema.test({
                 test: (value) => groups && groups.length !== 0,
-                message: 'Requires atleast one participant ',
+                message: validationText.requireParticipant,
             });
         }),
         endTime: Yup.date().when('startTime', (endTime, schema) => {
-            return endTime && schema.min(endTime, 'End date cannot be before Start date. ');
+            return endTime && schema.min(endTime, validationText.endDateText);
         }),
     });
     const skillset = useSelector((state: DefaultStore) => state.calendar.skillset);
+    useEffect(() => {
+        setStartDatevalue(event?.startTime ?? startDate);
+        setEndDatevalue(event?.endTime ?? endDateTemp);
+    }, [JSON.stringify(event)]);
     useEffect(() => {
         if (event?.startTime !== startDatevalue) {
             setEndDatevalue(moment(startDatevalue).add(1, 'h').format('MM/DD/YYYY hh:mm:ss a'));
@@ -63,7 +66,6 @@ export const CreateEventForm = (props) => {
     return (
         <Formik
             enableReinitialize={true}
-            innerRef={formRef}
             initialValues={initialValues}
             validationSchema={ValidationSchema}
             onSubmit={handleSubmit}
@@ -79,7 +81,9 @@ export const CreateEventForm = (props) => {
                                     fullWidth
                                     className="event-title"
                                     placeholder="Add Event Title"
+                                    value={event?.title}
                                     autoComplete="off"
+                                    disabled={props.isViewEvent}
                                 />
                                 <FlexColumn className="pills">
                                     <ChipsArray
@@ -87,6 +91,7 @@ export const CreateEventForm = (props) => {
                                         variant="outlined"
                                         color="#192D3E"
                                         name="type"
+                                        disabled={props.isViewEvent}
                                         selectedType={event?.type ?? ''}
                                         dataList={EventTypeList}
                                         handleClick={(value) => setFieldValue('type', value.label)}
@@ -102,6 +107,7 @@ export const CreateEventForm = (props) => {
                                             setFieldValue('groups', data);
                                         }}
                                         multiple
+                                        disabled={props.isViewEvent}
                                         value={event?.group ?? groupValue}
                                         name="groups"
                                         listType="group"
@@ -121,6 +127,7 @@ export const CreateEventForm = (props) => {
                                             setStartDatevalue(values);
                                             setFieldValue('startTime', values);
                                         }}
+                                        disabled={props.isViewEvent}
                                         value={startDatevalue}
                                         format="dd/MM/yyyy hh: mm a"
                                         autoComplete="off"
@@ -135,6 +142,7 @@ export const CreateEventForm = (props) => {
                                                 setEndDatevalue(values ? values.toString() : '');
                                                 setFieldValue('endTime', values);
                                             }}
+                                            disabled={props.isViewEvent}
                                             value={endDatevalue}
                                             format="dd/MM/yyyy hh: mm a"
                                             autoComplete="off"
@@ -158,6 +166,7 @@ export const CreateEventForm = (props) => {
                                             multiple
                                             value={event?.user ?? participantValue}
                                             name="invitees"
+                                            disabled={props.isViewEvent}
                                             listType="participants"
                                         />
                                     </FieldWrapper>
@@ -175,12 +184,14 @@ export const CreateEventForm = (props) => {
                                             className="textarea-wrapper"
                                             placeholder="Add event description"
                                             multiline
+                                            value={event?.details}
                                             fullWidth
                                             autoComplete="off"
+                                            disabled={props.isViewEvent}
                                         />
                                     </FlexColumn>
                                 </FieldWrapper>
-                                {values.type === 'Training' && (
+                                {(values.type === 'Training' || (values.type === '' && event?.type === 'Training')) && (
                                     <FieldWrapper>
                                         <PermContactCalendarOutlinedIcon className="icon" />
                                         <SingleAutoComplete
@@ -197,22 +208,24 @@ export const CreateEventForm = (props) => {
                                         />
                                     </FieldWrapper>
                                 )}
-                                <ButtonWrapper>
-                                    <Button type="button" onClick={handleClose}>
-                                        Cancel
-                                    </Button>
-                                    {!props.view ? (
-                                        <Button type="submit" className="primaryButton" disabled={isSubmitting}>
-                                            {isSubmitting
-                                                ? props.event?.title
-                                                    ? `Editing`
-                                                    : `Creating...`
-                                                : props.event?.title
-                                                ? `Edit`
-                                                : `Create`}
+                                {!props.isViewEvent && (
+                                    <ButtonWrapper>
+                                        <Button type="button" onClick={handleClose}>
+                                            Cancel
                                         </Button>
-                                    ) : null}
-                                </ButtonWrapper>
+                                        {!props.view ? (
+                                            <Button type="submit" className="primaryButton" disabled={isSubmitting}>
+                                                {isSubmitting
+                                                    ? props.event?.title
+                                                        ? `Editing`
+                                                        : `Creating...`
+                                                    : props.event?.title
+                                                    ? `Edit`
+                                                    : `Create`}
+                                            </Button>
+                                        ) : null}
+                                    </ButtonWrapper>
+                                )}
                             </CreateEventFormLayout>
                         </MuiPickersUtilsProvider>
                     </Form>

@@ -1,16 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { render } from 'react-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { withFormik, FormikProps } from 'formik';
-import * as Yup from 'yup';
 import { Calendar, momentLocalizer } from 'react-big-calendar';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
-import Chip from '@material-ui/core/Chip';
 import moment from 'moment';
 
 import { DefaultStore } from '../../core/model/store.model';
 import Dialog from '../../components/Popup/Popup';
-import FormikField from '../../components/FormikField/component';
 import { CreateEventForm } from './components/createEventForm';
 import component from '../../components/LoaderSpinner/component';
 import { CustomToolbar } from './components/customToolbar';
@@ -189,7 +184,6 @@ const CalendarView = () => {
                 components={{
                     event: Event,
                     toolbar: CustomToolbar,
-                    // agenda: CustomAgenda,
                 }}
             />
             <Dialog

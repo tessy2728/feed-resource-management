@@ -47,6 +47,7 @@ const ChipsArray = (props) => {
                                     selected.current = data.id;
                                     props.handleClick(data);
                                 }}
+                                disabled={props.disabled}
                                 className={classes.chip}
                             />
                         </ChipWrapper>

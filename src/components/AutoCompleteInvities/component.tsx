@@ -96,6 +96,7 @@ const Asynchronous = (props) => {
             filterSelectedOptions
             value={initailValue}
             inputValue={inputValue}
+            disabled={props.disabled}
             onChange={(event, val) => {
                 if (val) {
                     const len = val.length;

@@ -89,6 +89,7 @@ const Asynchronous = (props) => {
             filterSelectedOptions
             value={initailValue}
             inputValue={inputValue}
+            disabled={props.disabled}
             className={props.className ?? ''}
             // getOptionSelected={(option: any, values) => {
             //     return option.tag === values.tag ? values.tag: values;
@@ -116,6 +117,7 @@ const Asynchronous = (props) => {
                         onDelete={(e) => {
                             handleDelete(option);
                         }}
+                        disabled={props.disabled}
                         label={option.tag ? option.tag : option}
                     />
                 ));
@@ -125,6 +127,7 @@ const Asynchronous = (props) => {
                     className={'TextField ' + props.classTag}
                     fullWidth
                     {...params}
+                    disabled={props.disabled}
                     // placeholder="Add Technologies"
                     placeholder={props.tagPlaceHolder ? props.tagPlaceHolder : 'Add Technologies'}
                 />
