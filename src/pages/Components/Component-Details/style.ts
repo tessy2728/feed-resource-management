@@ -25,7 +25,6 @@ export const MainContainer = styled.div`
         .notes-container {
             flex: 1;
             align-self: flex-start;
-            overflow: hidden;
             overflow-y: scroll;
             background-color: #f4faff;
             width: 38%;
@@ -47,14 +46,14 @@ export const MainContainer = styled.div`
             .notes-wrapper {
                 border-style: solid;
                 border-width: 0px 0px 1px 0px;
-                border-color: #f1f1f1;
+                border-color: #e0e0e0;
                 line-height: 1.3;
                 font-weight: 500;
-                .date {
-                    font-style: italic;
-                    // font-size: 12px;
-                    font-weight: 200;
-                }
+            }
+            .date {
+                font-style: italic;
+                font-size: 12px;
+                font-weight: 200;
             }
         }
     }
@@ -86,8 +85,11 @@ export const MainContainer = styled.div`
         font-size: 14px;
         font-weight: 500;
     }
-    .owner-name {
+    .icon-detail {
         display: inline-block;
         align-items: center;
+    }
+    .table {
+        minw-idth: 500;
     }
 `;

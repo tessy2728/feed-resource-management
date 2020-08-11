@@ -15,6 +15,7 @@ import PersonAddIcon from '@material-ui/icons/PersonAdd';
 import CancelPresentationIcon from '@material-ui/icons/CancelPresentation';
 import ClearIcon from '@material-ui/icons/Clear';
 import PostAddIcon from '@material-ui/icons/PostAdd';
+import AutoComplete from '../../components/AutoComplete/Component';
 
 const layout = (props) => {
     const accesibleRoles = props.accesibleRoles || [Roles.Admin, Roles.Manager];
@@ -65,16 +66,22 @@ const layout = (props) => {
     } else {
         filterStatus = (
             <>
-                {' '}
-                <SelectFilter
-                    options={componentStatusFilter}
-                    selected={(value) => props.filterStatusChanged(value)}
-                    value={props.statusValue}
-                ></SelectFilter>
                 <SelectSearchFilter
                     searchTag={(value) => props.searchFilterChanged(value)}
                     skillValue={props.technologyFilterValue}
                     placeholder={'Filter technology'}
+                />
+                <AutoComplete
+                    onChange={(value) => props.ownerFilterChanged(value)}
+                    defaultValue={props.ownerFilterValue}
+                    styleClass={'mySelect autocomplete-search'}
+                    placeholder={'Filter owner'}
+                    resetOnClear={true}
+                />
+                <SelectFilter
+                    options={componentStatusFilter}
+                    selected={(value) => props.filterStatusChanged(value)}
+                    value={props.statusValue}
                 />
             </>
         );

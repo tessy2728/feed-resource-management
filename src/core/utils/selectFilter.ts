@@ -110,6 +110,10 @@ export const componentStatusFilter = [
         label: 'Documentation',
     },
     {
+        value: 'Developement',
+        label: 'Developement',
+    },
+    {
         value: 'Dev complete',
         label: 'Dev complete',
     },

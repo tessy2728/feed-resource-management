@@ -51,6 +51,7 @@ const Components = (props) => {
     const [searchComponentValue, setSearchComponentValue]: any = useState(null);
     const [statusFilterValue, setStatusFilterValue]: any = useState('');
     const [technologyFilterValue, setTechnologyFilterValue]: any = useState([]);
+    const [ownerFilterValue, setOwnerFilterValue]: any = useState({});
 
     const [headerValues, setHeaderValues] = useState(ComponentsListingHeader);
 
@@ -67,6 +68,10 @@ const Components = (props) => {
                 const arrStr = encodeURIComponent(JSON.stringify(technologyFilterValue));
                 url += '&technology=' + arrStr;
             }
+        }
+        if (ownerFilterValue.id) {
+            const arrStr = encodeURIComponent(JSON.stringify([ownerFilterValue.id]));
+            url += '&owner=' + arrStr;
         }
         if (page) {
             dispatch(
@@ -99,13 +104,13 @@ const Components = (props) => {
     }, []);
 
     useEffect(() => {
-        if (technologyFilterValue || statusFilterValue) {
+        if (technologyFilterValue || statusFilterValue || ownerFilterValue) {
             allSearch();
         }
 
         const header = [...ComponentsListingHeader];
         setHeaderValues(header);
-    }, [technologyFilterValue, statusFilterValue]);
+    }, [technologyFilterValue, statusFilterValue, ownerFilterValue]);
 
     useEffect(() => {
         if (searchComponentValue) {
@@ -243,10 +248,13 @@ const Components = (props) => {
         }
     };
 
+    const ownerFilterChanged = (val) => {
+        const value = val ? val : {};
+        setOwnerFilterValue(value);
+    };
+
     const filterStatusChanged = (val) => {
-        if (val) {
-            setStatusFilterValue(val);
-        }
+        setStatusFilterValue(val);
     };
 
     const changePage = (page) => {
@@ -257,11 +265,13 @@ const Components = (props) => {
 
     const clearFilters = () => {
         setTechnologyFilterValue([]);
+        setOwnerFilterValue({});
         setSearchComponentValue('');
         setStatusFilterValue('');
     };
 
     let popupContent: any = null;
+    let popupWidth: any = null;
     let heading: any = null;
     let showSave = true;
 
@@ -275,13 +285,16 @@ const Components = (props) => {
                 toggleDialogBox={togglePopup}
             />
         );
+        popupWidth = 'sm';
     } else if (detail) {
         heading = initialState.fullName;
         showSave = false;
         popupContent = <ComponentDetail initialState={initialState} toggleDialogBox={togglePopup} />;
+        popupWidth = 'md';
     } else if (deleteConfirmationId) {
         heading = 'Delete Confirmation';
         popupContent = 'Are you sure you want to delete the component ' + initialState.name + ' ?';
+        popupWidth = 'sm';
     } else if (open) {
         heading = 'Add Component';
         if (edit) {
@@ -296,8 +309,10 @@ const Components = (props) => {
                 toggleDialogBox={togglePopup}
             />
         );
+        popupWidth = 'sm';
     } else if (!open) {
         popupContent = null;
+        popupWidth = 'sm';
     }
 
     const parseComponentData = (data) => {
@@ -329,6 +344,8 @@ const Components = (props) => {
                 filterStatusChanged={(val) => filterStatusChanged(val)}
                 technologyFilterValue={technologyFilterValue}
                 searchFilterChanged={(val) => technologyFilterChanged(val)}
+                ownerFilterValue={ownerFilterValue}
+                ownerFilterChanged={(val) => ownerFilterChanged(val)}
             />
             <div className="table-container">
                 <ComponentsTable
@@ -351,7 +368,7 @@ const Components = (props) => {
                 toggleDialogBox={togglePopup}
                 showSave={showSave}
                 handleSubmit={submit}
-                width="sm"
+                width={popupWidth}
                 btnText={btnText}
                 heading={heading}
             >

@@ -42,12 +42,12 @@ export const ComponentsListingHeader = [
         label: 'Technology',
     },
     {
-        key: 'status',
-        label: 'Status',
-    },
-    {
         key: 'owner',
         label: 'Owner',
+    },
+    {
+        key: 'status',
+        label: 'Status',
     },
     {
         key: 'updatedDate',
