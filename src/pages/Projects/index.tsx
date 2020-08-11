@@ -1,0 +1,3 @@
+import Next from './component'
+
+export default Next;
