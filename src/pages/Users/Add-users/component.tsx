@@ -87,7 +87,7 @@ const UsersList = (props) => {
             values.existingSkill = existingSkill;
         }
         values.role = [availableSelection[values.role - 1]];
-        const { technology,  ...data } = values;
+        const { technology, ...data } = values;
         return data;
     };
 
@@ -109,7 +109,7 @@ const UsersList = (props) => {
         if (removeTag.length) {
             values.removeSkill = removeTag;
         }
-        const { id, qbId, email, roleName, role, projects, technology, benchDays,  ...data } = values;
+        const { id, qbId, email, roleName, role, projects, technology, benchDays, ...data } = values;
         return data;
     };
 
@@ -124,7 +124,7 @@ const UsersList = (props) => {
                             tagItem.skill = tagItem.tag;
                             const { createdAt, isActive, tag, ...data } = tagItem;
                             tagValues.push(data.skill);
-                            existingTagValues.push(data);
+                            existingTagValues.push({ id: data.id, skill: data.skill });
                         } else {
                             tagValues.push(tagItem);
                         }
@@ -134,7 +134,7 @@ const UsersList = (props) => {
                         tagItem.skill = tagItem.tag;
                         const { createdAt, isActive, tag, ...data } = tagItem;
                         tagValues.push(data.skill);
-                        existingTagValues.push(data);
+                        existingTagValues.push({ id: data.id, skill: data.skill });
                     } else {
                         tagValues.push(tagItem);
                     }
@@ -208,8 +208,8 @@ const UsersList = (props) => {
                                             setFieldValue(`technology`, e);
                                         }}
                                         onDelete={(id) => {
-                                            setRemoveTag([...removeTag, id])}
-                                        }
+                                            setRemoveTag([...removeTag, id]);
+                                        }}
                                         value={values.technology || []}
                                     />
                                 </div>
@@ -223,7 +223,9 @@ const UsersList = (props) => {
                                     <Field
                                         as="select"
                                         name="designation"
-                                        className={errors.designation && submitted ? 'mySelect input-danger' : 'mySelect'}
+                                        className={
+                                            errors.designation && submitted ? 'mySelect input-danger' : 'mySelect'
+                                        }
                                         placeholder="Designation"
                                     >
                                         {DesignationFilter.map((option, index) => {
