@@ -12,7 +12,7 @@ const initialState = {
     loading: false,
     skillset: [],
     events: Array(),
-    selectedEvent: [],
+    selectedEvent: {},
     selectedView: 'month',
 };
 
@@ -73,7 +73,9 @@ const calendar = createSlice({
                 startTime: formatUtcDate(action.payload.data.startTime),
                 endTime: formatUtcDate(action.payload.data.endTime),
             };
-            // state.selectedEvent = action.payload.data;
+        },
+        clearSelectedEvent(state) {
+            state.selectedEvent = {};
         },
         getCalendarDataEnd(state: any, action) {
             state.loading = false;
@@ -91,6 +93,7 @@ export const {
     setEventDetails,
     deleteEventSuccess,
     updateEventSuccess,
+    clearSelectedEvent,
 } = calendar.actions;
 export default calendar.reducer;
 
@@ -177,4 +180,8 @@ export const getEventDetails = (id) => async (dispatch) => {
             }),
         );
     }
+};
+
+export const resetSelectedEvent = () => async (dispatch) => {
+    dispatch(clearSelectedEvent());
 };

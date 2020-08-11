@@ -26,4 +26,5 @@ export const validationText = {
     requireType: 'Type Required',
     requireParticipant: 'Requires atleast one participant ',
     endDateText: 'End date cannot be before Start date. ',
+    startDateText: 'Cannot select past date time',
 };

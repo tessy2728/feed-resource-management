@@ -14,18 +14,12 @@ import { CalendarWrapper, ViewEventWrapper } from './CalendarStyle';
 import EditViewEvent from './components/editViewEvent';
 import { formatDate } from '../../core/utils/calendarHelper';
 import { colours } from '../../core/utils/tagColors';
-import { setCalendarEvent, getCalendarEventList, getSkillset } from '../../slices/calendarSlice';
+import { setCalendarEvent, getCalendarEventList, getSkillset, resetSelectedEvent } from '../../slices/calendarSlice';
 
 const localizer = momentLocalizer(moment);
 
 const Event = ({ event }) => {
-    return (
-        <div>
-            <div>
-                <div>{event.title}</div>
-            </div>
-        </div>
-    );
+    return <div>{event?.title}</div>;
 };
 const CalendarView = () => {
     let popoverClickRoot = useRef();
@@ -36,10 +30,13 @@ const CalendarView = () => {
     const [viewState, setViewState] = useState('month');
     const [openCreateEvent, setOpenCreateEvent] = useState(false);
     const [openEditViewEvent, setOpenEditViewEvent] = useState(false);
-    const [isAgendaView, setIsAgendaView] = useState(false);
+    const isAgendaView = useRef(false);
     const eventSelected = useRef({});
     const togglePopup = (value) => {
         setOpen(value);
+        if (!value) {
+            dispatch(resetSelectedEvent());
+        }
     };
     const dispatch = useDispatch();
     const submit = () => {};
@@ -62,17 +59,17 @@ const CalendarView = () => {
                     endTime: formatDate(date.end),
                 }),
             );
-            setIsAgendaView(true);
+            isAgendaView.current = true;
         }
     };
     const handleRange = (date, view) => {
         const selectedView = view ?? getView(date);
         if (selectedView !== 'agenda') {
             setViewState(selectedView);
-            setIsAgendaView(false);
+            isAgendaView.current = false;
         }
         const time = getStartAndEndTime(date, selectedView !== 'agenda' ? selectedView : viewState);
-        if (!isAgendaView) {
+        if (!isAgendaView.current) {
             dispatch(
                 getCalendarEventList({
                     type: selectedView,
@@ -82,7 +79,7 @@ const CalendarView = () => {
         }
 
         if (selectedView === 'agenda') {
-            setIsAgendaView(true);
+            isAgendaView.current = true;
         }
     };
     const getView = (date) => {
@@ -151,13 +148,10 @@ const CalendarView = () => {
         setOpenCreateEvent(false);
     };
     useEffect(() => {
-        dispatch(
-            getCalendarEventList({
-                type: 'month',
-                startTime: moment().startOf('month').format('MM/DD/YYYY hh:mm:ss a'),
-                endTime: moment().endOf('month').format('MM/DD/YYYY hh:mm:ss a'),
-            }),
-        );
+        const temp = document.getElementById('month-btn');
+        if (temp) {
+            temp.click();
+        }
         dispatch(getSkillset());
     }, []);
     return (

@@ -24,7 +24,7 @@ import AutoCompleteTags from '../../../components/AutoCompleteTags/component';
 
 export const CreateEventForm = (props) => {
     const { isSubmitting, handleClose, handleSubmit, startDate, event } = props;
-    const [startDatevalue, setStartDatevalue] = useState(event?.startTime ?? startDate);
+    const [startDatevalue, setStartDatevalue] = useState(event?.startTime ? new Date(event.startTime) : startDate);
     const endDateTemp = moment(startDate).add(1, 'h').format('MM/DD/YYYY hh:mm:ss a');
     const [takenValue, setTakenValue] = useState({});
     const [groupValue, setGroupValue] = useState([]);
@@ -49,14 +49,29 @@ export const CreateEventForm = (props) => {
                 message: validationText.requireParticipant,
             });
         }),
-        endTime: Yup.date().when('startTime', (endTime, schema) => {
-            return endTime && schema.min(endTime, validationText.endDateText);
+        startTime: Yup.date().min(new Date(), validationText.startDateText),
+        endTime: Yup.date().when('startTime', (startTime, schema) => {
+            return (
+                (startTime && schema.min(startTime, validationText.endDateText)) ||
+                schema.min(new Date(), validationText.endDateText)
+            );
         }),
     });
+
     const skillset = useSelector((state: DefaultStore) => state.calendar.skillset);
     useEffect(() => {
         setStartDatevalue(event?.startTime ?? startDate);
         setEndDatevalue(event?.endTime ?? endDateTemp);
+        setInitialValues({
+            title: event?.title ?? '',
+            type: event?.type ?? '',
+            groups: event?.group ?? [],
+            startTime: event?.startTime ? new Date(event.startTime) : startDate,
+            endTime: event?.endTime ? new Date(event?.endTime) : new Date(endDateTemp),
+            invitees: event?.user ?? [],
+            details: event?.details ?? '',
+            takenBy: event?.takenBy ?? '',
+        });
     }, [JSON.stringify(event)]);
     useEffect(() => {
         if (event?.startTime !== startDatevalue) {
@@ -81,9 +96,11 @@ export const CreateEventForm = (props) => {
                                     fullWidth
                                     className="event-title"
                                     placeholder="Add Event Title"
-                                    value={event?.title}
                                     autoComplete="off"
                                     disabled={props.isViewEvent}
+                                    onChange={(e) => {
+                                        setFieldValue('title', e.target.value);
+                                    }}
                                 />
                                 <FlexColumn className="pills">
                                     <ChipsArray
@@ -118,26 +135,31 @@ export const CreateEventForm = (props) => {
                                 </FieldWrapper>
                                 <FieldWrapper>
                                     <AccessTimeIcon className="icon time-icon" />
-                                    <DateTimePicker
-                                        name="startTime"
-                                        label="Start"
-                                        className="field-width"
-                                        disablePast
-                                        onChange={(values) => {
-                                            setStartDatevalue(values);
-                                            setFieldValue('startTime', values);
-                                        }}
-                                        disabled={props.isViewEvent}
-                                        value={startDatevalue}
-                                        format="dd/MM/yyyy hh: mm a"
-                                        autoComplete="off"
-                                    />
+                                    <FlexColumn>
+                                        <DateTimePicker
+                                            name="startTime"
+                                            label="Start"
+                                            className="field-width"
+                                            disablePast={!props.isViewEvent}
+                                            onChange={(values) => {
+                                                setStartDatevalue(values);
+                                                setFieldValue('startTime', values);
+                                            }}
+                                            disabled={props.isViewEvent}
+                                            value={startDatevalue}
+                                            format="dd/MM/yyyy hh: mm a"
+                                            autoComplete="off"
+                                        />
+                                        {touched.startTime && errors.startTime ? (
+                                            <div className="error">{errors.startTime}</div>
+                                        ) : null}
+                                    </FlexColumn>
                                     <FlexColumn>
                                         <DateTimePicker
                                             name="endTime"
                                             label="End"
                                             className="field-width"
-                                            disablePast
+                                            disablePast={!props.isViewEvent}
                                             onChange={(values) => {
                                                 setEndDatevalue(values ? values.toString() : '');
                                                 setFieldValue('endTime', values);
@@ -184,7 +206,6 @@ export const CreateEventForm = (props) => {
                                             className="textarea-wrapper"
                                             placeholder="Add event description"
                                             multiline
-                                            value={event?.details}
                                             fullWidth
                                             autoComplete="off"
                                             disabled={props.isViewEvent}
@@ -196,7 +217,6 @@ export const CreateEventForm = (props) => {
                                         <PermContactCalendarOutlinedIcon className="icon" />
                                         <SingleAutoComplete
                                             onChange={(values) => {
-                                                // const data = values.map((value) => value.id);
                                                 setTakenValue(values);
                                                 setFieldValue('takenBy', values.id);
                                             }}

@@ -18,14 +18,16 @@ export const CustomToolbar = (props) => {
     return (
         <ButtonToolbar>
             <div className="rbc-toolbar">
-                <span className="rbc-btn-group">
-                    <Button onClick={() => navigate(navigateLabels.TODAY)}>Today</Button>
-                    <ChevronLeftIcon onClick={() => navigate(navigateLabels.PREVIOUS)} />
-                    <ChevronRightIcon onClick={() => navigate(navigateLabels.NEXT)} />
-                </span>
+                {props.view !== 'agenda' && (
+                    <span className="rbc-btn-group">
+                        <Button onClick={() => navigate(navigateLabels.TODAY)}>Today</Button>
+                        <ChevronLeftIcon onClick={() => navigate(navigateLabels.PREVIOUS)} />
+                        <ChevronRightIcon onClick={() => navigate(navigateLabels.NEXT)} />
+                    </span>
+                )}
                 <span className="rbc-toolbar-label">{props.label}</span>
                 <span className="rbc-btn-group">
-                    <button type="button" onClick={goToMonthView}>
+                    <button type="button" id="month-btn" onClick={goToMonthView}>
                         Month
                     </button>
                     <button type="button" onClick={() => view(viewLabels.WEEK)}>

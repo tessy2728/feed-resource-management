@@ -23,14 +23,27 @@ const CustomAgenda = (props) => {
 };
 CustomAgenda.title = (date) => {
     const state: any = store.getState();
-    return `My awesome ${state?.calendar?.selectedView}`;
+    switch (state?.calendar?.selectedView) {
+        case 'week':
+            return `${moment(date).startOf('week').format('MMMM DD')} - ${moment(date).endOf('week').format('DD')}`;
+        case 'day':
+            return `${moment(date).format('dddd MMM DD')}`;
+        default:
+            return `${moment(date).format('MMMM YYYY')}`;
+    }
 };
 CustomAgenda.range = (date) => {
     const state: any = store.getState();
     const previousView = state?.calendar?.selectedView;
-    if (previousView === 'week' || previousView === 'day') {
-        let start = moment(date).format('MM/DD/YYYY');
-        let end = moment(date).add(7, 'day').format('MM/DD/YYYY');
+    if (previousView !== 'month') {
+        let start =
+            previousView === 'week'
+                ? moment(date).startOf('week').format('MM/DD/YYYY')
+                : moment(date).format('MM/DD/YYYY');
+        let end =
+            previousView === 'week'
+                ? moment(date).endOf('week').format('MM/DD/YYYY')
+                : moment(date).add(7, 'day').format('MM/DD/YYYY');
 
         let current = start;
         let range: any = [];
@@ -51,23 +64,25 @@ CustomAgenda.navigate = (date, action) => {
     const state: any = store.getState();
     const previousView = state?.calendar?.selectedView;
     const length = previousView === 'month' ? 1 : 7;
-    switch (action) {
-        case navigateLabels.PREVIOUS:
-            const startDateTime = moment(date).subtract(length, previousView).format('MM/DD/YYYY hh:mm:ss a');
-            return {
-                start: moment(date).subtract(length, previousView).format('MM/DD/YYYY hh:mm:ss a'),
-                end: moment(startDateTime).endOf('month').format('MM/DD/YYYY hh:mm:ss a'),
-            };
+    return date;
+    //TODO : enabling previous and next button for agenda view
+    // switch (action) {
+    //     case navigateLabels.PREVIOUS:
+    //         const startDateTime = moment(date).subtract(length, previousView).format('MM/DD/YYYY hh:mm:ss a');
+    //         return {
+    //             start: moment(date).subtract(length, previousView).format('MM/DD/YYYY hh:mm:ss a'),
+    //             end: moment(startDateTime).endOf('month').format('MM/DD/YYYY hh:mm:ss a'),
+    //         };
 
-        case navigateLabels.NEXT:
-            const startDate = moment(date).add(length, previousView).format('MM/DD/YYYY hh:mm:ss a');
-            return {
-                start: moment(date).add(length, previousView).format('MM/DD/YYYY hh:mm:ss a'),
-                end: moment(startDate).endOf('month').format('MM/DD/YYYY hh:mm:ss a'),
-            };
+    //     case navigateLabels.NEXT:
+    //         const startDate = moment(date).add(length, previousView).format('MM/DD/YYYY hh:mm:ss a');
+    //         return {
+    //             start: moment(date).add(length, previousView).format('MM/DD/YYYY hh:mm:ss a'),
+    //             end: moment(startDate).endOf('month').format('MM/DD/YYYY hh:mm:ss a'),
+    //         };
 
-        default:
-            return date;
-    }
+    //     default:
+    //         return date;
+    // }
 };
 export default CustomAgenda;
