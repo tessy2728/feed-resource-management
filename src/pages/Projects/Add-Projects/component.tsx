@@ -7,6 +7,7 @@ import AutoComplete from '../../../components/AutoComplete/Component';
 import AutoCompleteChip from '../../../components/AutoCompleteTags/component';
 import { useDispatch } from 'react-redux';
 import { addProjectfuntion, editProject } from '../../../slices/addProjectSlice';
+import Dialog from '../../../components/Popup/Popup';
 import get from 'lodash/get';
 
 const useStyles = makeStyles((theme) => ({
@@ -74,7 +75,8 @@ const FriendList = (props) => {
     const [newResource, setnewResource]: any = useState([]);
     const [editResource, seteditResource]: any = useState([]);
     const [removeTag, setRemoveTag]: any = useState([]);
-
+    const [open, setOpen] = useState(false);
+    const [valueToBeDeleted, setValueToBeDeleted] = useState({});
     useEffect(() => {
         if (props.submitted) {
             if (formRef.current) {
@@ -99,6 +101,13 @@ const FriendList = (props) => {
         if (item.id) {
             setRemoveResources([...removeResource, item.userId]);
         }
+    };
+    const submit = () => {
+        togglePopup(false);
+        addRemoved(valueToBeDeleted);
+    };
+    const togglePopup = (value) => {
+        setOpen(value);
     };
 
     const handleSelectChange = (e) => {
@@ -176,7 +185,7 @@ const FriendList = (props) => {
         if (selectedStatus) {
             values.projectStatus = selectedStatus;
         }
-        const { resources, createdAt, createdBy, id, isActive, technology, ...data } = values;
+        const { resources, createdAt, createdBy, id, isActive, technology, updatedAt, ...data } = values;
         return data;
     };
 
@@ -214,7 +223,7 @@ const FriendList = (props) => {
                         if (tagItem.id) {
                             const { createdAt, isActive, ...data } = tagItem;
                             tagValues.push(data.tag);
-                            existingTagValues.push(data);
+                            existingTagValues.push({ id: data.id, tag: data.tag });
                         } else {
                             tagValues.push(tagItem);
                         }
@@ -223,7 +232,7 @@ const FriendList = (props) => {
                     if (tagItem.id) {
                         const { createdAt, isActive, ...data } = tagItem;
                         tagValues.push(data.tag);
-                        existingTagValues.push(data);
+                        existingTagValues.push({ id: data.id, tag: data.tag });
                     } else {
                         tagValues.push(tagItem);
                     }
@@ -336,13 +345,13 @@ const FriendList = (props) => {
                                                             type="button"
                                                             className={classes.btn_add + ' btn_add'}
                                                             onClick={() => {
-                                                                if(selectedStatus === 'active'){
-                                                                    arrayHelpers.push({
+                                                                if (selectedStatus === 'active') {
+                                                                    arrayHelpers.unshift({
                                                                         userId: '',
                                                                         userType: 'billable',
                                                                     });
                                                                 } else {
-                                                                    arrayHelpers.push({
+                                                                    arrayHelpers.unshift({
                                                                         userId: '',
                                                                         userType: 'booked',
                                                                     });
@@ -505,6 +514,7 @@ const FriendList = (props) => {
                                                                                         addRemoved(
                                                                                             values.resources[index],
                                                                                         );
+                                                                                        togglePopup(true);
                                                                                         arrayHelpers.remove(index);
                                                                                     }}
                                                                                 >
@@ -531,6 +541,19 @@ const FriendList = (props) => {
                     </Form>
                 )}
             </Formik>
+            {
+                <Dialog
+                    state={open}
+                    toggleDialogBox={togglePopup}
+                    heading="Delete Confirmation"
+                    showSave
+                    btnText="Delete"
+                    handleSubmit={submit}
+                    width="xs"
+                >
+                    Do you really want to delete the employee?
+                </Dialog>
+            }
         </React.Fragment>
     );
 };
