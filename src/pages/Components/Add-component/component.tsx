@@ -35,7 +35,7 @@ const ValidationSchema = Yup.object().shape({
     assignee: Yup.object()
         .shape({ id: Yup.string().required('Required') })
         .nullable(),
-    description: Yup.string().min(2, 'Too Short!').max(250, 'Too Long!').required('Required'),
+    description: Yup.string().required('Required'),
     technology: Yup.object()
         .shape({ id: Yup.string().required('Required') })
         .nullable(),
