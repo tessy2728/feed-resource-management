@@ -11,6 +11,10 @@ export const MainContainer = styled.div`
             min-height: 400px;
             .title-container {
                 flex: 1;
+                background-color: #EEE;
+                padding: 2%;
+                border-top-left-radius: 12px;
+                border-top-right-radius: 12px;
             }
             .url-container {
                 max-width: 20em;
@@ -37,7 +41,8 @@ export const MainContainer = styled.div`
             top: 0;
             right: 0;
             bottom: 0;
-
+            padding-top: 0.5rem !important;
+            padding-right: 0.5rem !important;
             .notes {
                 font-color: '#00008B';
                 font-weight: 700;
@@ -77,8 +82,9 @@ export const MainContainer = styled.div`
     .description {
         color: #192d3e;
         font-size: 14px;
-        font-weight: 300;
+        font-weight: normal;
         line-height: 1.3;
+        padding: 2%;
     }
     .email {
         color: #192d3e;
@@ -91,5 +97,8 @@ export const MainContainer = styled.div`
     }
     .table {
         minw-idth: 500;
+    }
+    .link {
+        text-decoration: underline;
     }
 `;
