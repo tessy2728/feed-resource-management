@@ -31,3 +31,26 @@ export const UserListingHeader = [
         label: 'Email'
     },
 ];
+
+export const ComponentsListingHeader = [
+    {
+        key: 'name',
+        label: 'Name',
+    },
+    {
+        key: 'technology',
+        label: 'Technology',
+    },
+    {
+        key: 'owner',
+        label: 'Owner',
+    },
+    {
+        key: 'status',
+        label: 'Status',
+    },
+    {
+        key: 'updatedDate',
+        label: 'Last Updated',
+    },
+];

@@ -83,6 +83,7 @@ const Projects = (props) => {
                     item.id,
                     item.projectName,
                     item.projectType === 'TM' ? 'Time & Material' : 'Fixed Cost',
+                    item.projectStatus === 'upcoming' ? 'Upcoming' : 'Active',
                     item.technology.map((user) => user.tag.tag).join(','),
                     item.resources.length,
                 ),
@@ -94,8 +95,8 @@ const Projects = (props) => {
         }
     }, [projectsList]);
 
-    const createData = (id: string, projectName: string, projectType: string, technology: string, count: number) => {
-        return { id, projectName, projectType, technology, count };
+    const createData = (id: string, projectName: string, projectType: string, projectStatus: string, technology: string, count: number) => {
+        return { id, projectName, projectType, projectStatus, technology, count };
     };
 
     const togglePopup = (value) => {
@@ -168,7 +169,10 @@ const Projects = (props) => {
             url += '&search=' + searchRef.current.value;
         }
         if (projectTypeFilter) {
-            url += '&projectType=' + projectTypeFilter;
+            if(projectTypeFilter !== 'upcoming')
+                url += '&projectType=' + projectTypeFilter;
+            else
+                url += '&projectStatus=' + projectTypeFilter;
         }
         if (searchFilterValue) {
             if (searchFilterValue.length !== 0) {

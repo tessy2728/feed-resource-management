@@ -68,6 +68,7 @@ export const useStyles = makeStyles({
     sectionHeader: {
         width: '100%',
         fontWeight: 600,
+        alignItems: 'flex-end'
     },
     projectSplitUpWrapper: {
         width: '100%',
