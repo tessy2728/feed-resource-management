@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, Children } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Calendar, momentLocalizer } from 'react-big-calendar';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
@@ -12,8 +12,8 @@ import { CustomToolbar } from './components/customToolbar';
 import CustomAgenda from './components/customAgenda';
 import { CalendarWrapper, ViewEventWrapper } from './CalendarStyle';
 import EditViewEvent from './components/editViewEvent';
-import { formatDate } from '../../core/utils/calendarHelper';
-import { colours } from '../../core/utils/tagColors';
+import { formatDateTime, formatDate } from '../../core/utils/calendarHelper';
+import { colours, CALENDAR_COLOURS } from '../../core/config/tagColors';
 import { setCalendarEvent, getCalendarEventList, getSkillset, resetSelectedEvent } from '../../slices/calendarSlice';
 
 const localizer = momentLocalizer(moment);
@@ -21,6 +21,14 @@ const localizer = momentLocalizer(moment);
 const Event = ({ event }) => {
     return <div>{event?.title}</div>;
 };
+const CURRENT_DATE = moment().toDate();
+const ColoredDateCellWrapper = ({ children, value }) =>
+    React.cloneElement(Children.only(children), {
+        style: {
+            ...children.style,
+            cursor: value > +CURRENT_DATE ? 'pointer' : 'auto',
+        },
+    });
 const CalendarView = () => {
     let popoverClickRoot = useRef();
     const [open, setOpen] = useState(false);
@@ -41,9 +49,9 @@ const CalendarView = () => {
     const dispatch = useDispatch();
     const submit = () => {};
     const onSlotChange = (slotInfo) => {
-        let startDate = moment(slotInfo.start.toLocaleString()).format('MM/DD/YYYY');
+        let startDate = moment(slotInfo.start).format('MM/DD/YYYY');
         if (new Date(startDate).setHours(0, 0, 0, 0) >= new Date().setHours(0, 0, 0, 0)) {
-            startDate = moment(`${startDate} ${moment().format('hh:mm:ss a')}`).format('MM/DD/YYYY hh:mm:ss a');
+            startDate = formatDateTime(`${startDate} ${moment().format('hh:mm:ss a')}`);
             setStartDate(startDate);
             setOpenCreateEvent(true);
             setOpenEditViewEvent(false);
@@ -55,8 +63,8 @@ const CalendarView = () => {
             dispatch(
                 getCalendarEventList({
                     type: previousView,
-                    startTime: formatDate(date.start),
-                    endTime: formatDate(date.end),
+                    startTime: formatDateTime(date.start),
+                    endTime: formatDateTime(date.end),
                 }),
             );
             isAgendaView.current = true;
@@ -96,20 +104,20 @@ const CalendarView = () => {
         switch (view) {
             case 'week':
                 return {
-                    startTime: formatDate(date[0]),
+                    startTime: formatDateTime(date[0]),
                     endTime: moment(date[date.length - 1])
                         .endOf('day')
                         .format('MM/DD/YYYY hh:mm:ss a'),
                 };
             case 'day':
                 return {
-                    startTime: formatDate(date[0]),
+                    startTime: formatDateTime(date[0]),
                     endTime: moment(date[0]).endOf('day').format('MM/DD/YYYY hh:mm:ss a'),
                 };
             default:
                 return {
-                    startTime: formatDate(date.start),
-                    endTime: formatDate(date.end),
+                    startTime: formatDateTime(date.start),
+                    endTime: formatDateTime(date.end),
                 };
         }
     };
@@ -117,20 +125,28 @@ const CalendarView = () => {
         const data = {
             ...values,
             takenBy: values.takenBy !== '' ? values.takenBy : null,
-            endTime: formatDate(values.endTime),
-            startTime: formatDate(values.startTime),
+            endTime: formatDateTime(values.endTime),
+            startTime: formatDateTime(values.startTime),
         };
         dispatch(setCalendarEvent(data));
         handleClose();
     };
     const eventStyleGetter = (event, start, end, isSelected) => {
         const style = {
-            backgroundColor: colours[event.group[0]?.tag ?? '#3174ad'],
+            backgroundColor: colours[event.group[0]?.tag ?? CALENDAR_COLOURS.eventBlue],
             borderRadius: '0px',
             opacity: 0.8,
             color: 'white',
             border: '0px',
             display: 'block',
+        };
+        return {
+            style: style,
+        };
+    };
+    const slotStyleGetter = (date: Date) => {
+        const style = {
+            cursor: 'pointer',
         };
         return {
             style: style,
@@ -167,7 +183,9 @@ const CalendarView = () => {
                 onNavigate={(date, view) => handleNavigate(date, view)}
                 onRangeChange={(date, view) => handleRange(date, view)}
                 eventPropGetter={eventStyleGetter}
+                slotPropGetter={slotStyleGetter}
                 onSelectEvent={handleSelectEvent}
+                longPressThreshold={10}
                 views={{
                     month: true,
                     week: true,
@@ -178,6 +196,7 @@ const CalendarView = () => {
                 components={{
                     event: Event,
                     toolbar: CustomToolbar,
+                    dateCellWrapper: ColoredDateCellWrapper,
                 }}
             />
             <Dialog

@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import { Field } from 'formik';
-import { CALENDAR_COLOURS } from '../../core/utils/tagColors';
+import { CALENDAR_COLOURS } from '../../core/config/tagColors';
 
 export const FormikFieldLayout = styled.div`
     margin: 5px;

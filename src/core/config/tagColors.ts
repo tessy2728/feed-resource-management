@@ -38,4 +38,5 @@ export const CALENDAR_COLOURS = {
     almond: '#172b3b',
     errorRed: 'rgb(191, 49, 12)',
     darkBlue: '#192D3E',
+    eventBlue: '#3174ad',
 };

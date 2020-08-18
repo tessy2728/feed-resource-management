@@ -4,7 +4,7 @@ import Autocomplete from '@material-ui/lab/Autocomplete';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import axios from '../../core/axios/index';
 import Chip from '@material-ui/core/Chip';
-import { colours } from '../../core/utils/tagColors';
+import { colours } from '../../core/config/tagColors';
 import Api from '../../core/config/apiUrls';
 
 interface UserType {

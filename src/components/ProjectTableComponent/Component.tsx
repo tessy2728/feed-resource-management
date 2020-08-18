@@ -17,7 +17,7 @@ import DeleteIcon from '@material-ui/icons/Delete';
 import AddIcon from '@material-ui/icons/Add';
 import InfoIcon from '@material-ui/icons/Info';
 import { Roles } from '../PrivateRoutes/roles';
-import { colours } from '../../core/utils/tagColors';
+import { colours } from '../../core/config/tagColors';
 import { PaginationConstant } from '../../core/utils/paginationConstant';
 import MoreVertIcon from '@material-ui/icons/MoreVert';
 import { Layout } from './style';
@@ -99,7 +99,7 @@ const CustomPaginationActionsTable = (props) => {
     const [showButtons, setShowButtons] = React.useState(true);
     const totalCount = props.totalCount;
     const classes = useStyles2();
-    const { page, setPage, tableData} = props;
+    const { page, setPage, tableData } = props;
     const [rowsPerPage, setRowsPerPage] = React.useState(PaginationConstant.user);
     const emptyRows = rowsPerPage - Math.min(rowsPerPage, tableData.length - page * rowsPerPage);
     const rows =
@@ -171,7 +171,7 @@ const CustomPaginationActionsTable = (props) => {
                         <TableRow>
                             {props.tableheader.map((item) => {
                                 return (
-                                    <TableCell className="table-header" key={item.label} >
+                                    <TableCell className="table-header" key={item.label}>
                                         {item.label}
                                         {/* {item.label === 'Days in Bench' ? (
                                             <TableSortLabel

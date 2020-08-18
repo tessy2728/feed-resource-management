@@ -7,7 +7,7 @@ import { FormikFieldLayout } from './style';
 const TextArea = (props) => {
     return (
         <FormikFieldLayout>
-            <Field {...props} as={TextareaAutosize} helperText={<ErrorMessage name={props.name} />} />
+            <Field {...props} as={TextareaAutosize} helpertext={<ErrorMessage name={props.name} />} />
         </FormikFieldLayout>
     );
 };

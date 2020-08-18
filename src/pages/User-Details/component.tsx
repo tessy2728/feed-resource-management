@@ -4,7 +4,7 @@ import { MainContainer } from './style';
 import AccountBoxIcon from '@material-ui/icons/AccountBox';
 import GroupIcon from '@material-ui/icons/Group';
 import TodayIcon from '@material-ui/icons/Today';
-import { colours } from '../../core/utils/tagColors';
+import { colours } from '../../core/config/tagColors';
 
 const UserDetailComponent = (props) => {
     const accesibleRoles = [Roles.Admin, Roles.Manager];
@@ -28,11 +28,12 @@ const UserDetailComponent = (props) => {
                         <div className="skills-container">
                             {props.initialState.technology.split(',').map((item, index) => {
                                 return (
-                                    <div key={index}
+                                    <div
+                                        key={index}
                                         className="skills"
                                         style={{
                                             backgroundColor: colours[item],
-                                            marginTop: '3px'
+                                            marginTop: '3px',
                                         }}
                                     >
                                         {item}

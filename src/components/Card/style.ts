@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { CALENDAR_COLOURS } from '../../core/utils/tagColors';
+import { CALENDAR_COLOURS } from '../../core/config/tagColors';
 
 export const CardLayout = styled.section`
     display: flex;

@@ -7,7 +7,7 @@ import { getEventDetails } from '../../../slices/calendarSlice';
 import Dialog from '../../../components/Popup/Popup';
 import { ViewEventWrapper, FieldWrapper } from '../CalendarStyle';
 import { DefaultStore } from '../../../core/model/store.model';
-import { formatDate } from '../../../core/utils/calendarHelper';
+import { formatDateTime } from '../../../core/utils/calendarHelper';
 import { editCalendarEvent, deleteCalendarEvent } from '../../../slices/calendarSlice';
 import { CreateEventForm } from './createEventForm';
 import { Roles } from '../../../components/PrivateRoutes/roles';
@@ -30,14 +30,13 @@ const EditViewEvent = (props) => {
         setOpen(value);
     };
     const handleSubmit = (values) => {
-        values.groups.map((value) => {});
         const data = {
             ...values,
             groups: values.groups.map((value) => (typeof value === 'string' ? value : value.id)),
             invitees: values.invitees.map((value) => (typeof value === 'string' ? value : value.user.id)),
             takenBy: typeof values.takenBy === 'object' ? values.takenBy.id : values.takenBy,
-            endTime: formatDate(values.endTime),
-            startTime: formatDate(values.startTime),
+            endTime: formatDateTime(values.endTime),
+            startTime: formatDateTime(values.startTime),
         };
         dispatch(editCalendarEvent(data, eventDetails.id));
         props.handleClose();

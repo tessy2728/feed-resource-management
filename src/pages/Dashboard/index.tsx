@@ -23,7 +23,7 @@ import {
 import { getDashboardData, getEmployeeSplitUp, getBenchedEmployeeSplitUp } from '../../slices/dashboardSlice';
 import OverviewCard from './OverviewCard';
 import ProgressBar from './ProgressBar';
-import { colours as technologiesThemeColors, DESIGNATION_COLOR_MAP } from '../../core/utils/tagColors';
+import { colours as technologiesThemeColors, DESIGNATION_COLOR_MAP } from '../../core/config/tagColors';
 import { DefaultStore } from '../../core/model/store.model';
 import { ReactComponent as BillableIcon } from '../../assets/img/billable.svg';
 import { ReactComponent as BenchedIcon } from '../../assets/img/benched.svg';

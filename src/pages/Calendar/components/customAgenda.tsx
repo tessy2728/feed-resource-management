@@ -7,6 +7,7 @@ import Card from '../../../components/Card/component';
 import { AgendaLayout } from '../CalendarStyle';
 import store from '../../../store';
 import { navigateLabels } from '../../../core/config/constants';
+import { formatDate, convertDate } from '../../../core/utils/calendarHelper';
 
 const CustomAgenda = (props) => {
     const events = useSelector((state: DefaultStore) => state.calendar.events);
@@ -25,7 +26,11 @@ CustomAgenda.title = (date) => {
     const state: any = store.getState();
     switch (state?.calendar?.selectedView) {
         case 'week':
-            return `${moment(date).startOf('week').format('MMMM DD')} - ${moment(date).endOf('week').format('DD')}`;
+            return `${convertDate('startOf', { date: date, key: 'week', format: 'MMMM DD' })} - ${convertDate('endOf', {
+                date: date,
+                key: 'week',
+                format: 'DD',
+            })}`;
         case 'day':
             return `${moment(date).format('dddd MMM DD')}`;
         default:
@@ -38,25 +43,25 @@ CustomAgenda.range = (date) => {
     if (previousView !== 'month') {
         let start =
             previousView === 'week'
-                ? moment(date).startOf('week').format('MM/DD/YYYY')
-                : moment(date).format('MM/DD/YYYY');
+                ? (convertDate('startOf', { date: date, key: 'week', format: 'MM/DD/YYYY' }) as string)
+                : (formatDate(date) as string);
         let end =
             previousView === 'week'
-                ? moment(date).endOf('week').format('MM/DD/YYYY')
-                : moment(date).add(7, 'day').format('MM/DD/YYYY');
+                ? (convertDate('endOf', { date: date, key: 'week', format: 'MM/DD/YYYY' }) as string)
+                : (convertDate('add', { date: date, count: 7, key: 'day', format: 'MM/DD/YYYY' }) as string);
 
         let current = start;
         let range: any = [];
 
         while (new Date(current) <= new Date(end)) {
             range.push(current);
-            current = moment(current).add(1, 'day').format('MM/DD/YYYY');
+            current = convertDate('add', { date: current, count: 1, key: 'day', format: 'MM/DD/YYYY' }) as string;
         }
         return range;
     } else {
         return {
-            start: moment(date).startOf('month').format('MM/DD/YYYY hh:mm:ss a'),
-            end: moment(date).endOf('month').format('MM/DD/YYYY hh:mm:ss a'),
+            start: convertDate('startOf', { date: date, key: 'month', format: 'MM/DD/YYYY hh:mm:ss a' }),
+            end: convertDate('endOf', { date: date, key: 'month', format: 'MM/DD/YYYY hh:mm:ss a' }),
         };
     }
 };

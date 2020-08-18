@@ -21,11 +21,17 @@ import { EventTypeList, validationText } from '../../../core/config/constants';
 import AutoComplete from '../../../components/AutoCompleteInvities/component';
 import SingleAutoComplete from '../../../components/AutoComplete/Component';
 import AutoCompleteTags from '../../../components/AutoCompleteTags/component';
+import { formatDate, convertDate } from '../../../core/utils/calendarHelper';
 
 export const CreateEventForm = (props) => {
     const { isSubmitting, handleClose, handleSubmit, startDate, event } = props;
     const [startDatevalue, setStartDatevalue] = useState(event?.startTime ? new Date(event.startTime) : startDate);
-    const endDateTemp = moment(startDate).add(1, 'h').format('MM/DD/YYYY hh:mm:ss a');
+    const endDateTemp = convertDate('add', {
+        date: startDate,
+        count: 1,
+        key: 'h',
+        format: 'MM/DD/YYYY hh:mm:ss a',
+    }) as string;
     const [takenValue, setTakenValue] = useState({});
     const [groupValue, setGroupValue] = useState([]);
     const [participantValue, setParticipantValue] = useState([]);
@@ -66,8 +72,12 @@ export const CreateEventForm = (props) => {
             title: event?.title ?? '',
             type: event?.type ?? '',
             groups: event?.group ?? [],
-            startTime: event?.startTime ? new Date(event.startTime) : startDate,
-            endTime: event?.endTime ? new Date(event?.endTime) : new Date(endDateTemp),
+            startTime: event?.startTime
+                ? moment(event.startTime, 'MM/DD/YYYY hh:mm:ss a').format('DD/MM/YYYY hh:mm:ss a')
+                : startDate,
+            endTime: event?.endTime
+                ? moment(event?.endTime, 'MM/DD/YYYY hh:mm:ss a').format('DD/MM/YYYY hh:mm:ss a')
+                : new Date(endDateTemp),
             invitees: event?.user ?? [],
             details: event?.details ?? '',
             takenBy: event?.takenBy ?? '',
@@ -75,7 +85,14 @@ export const CreateEventForm = (props) => {
     }, [JSON.stringify(event)]);
     useEffect(() => {
         if (event?.startTime !== startDatevalue) {
-            setEndDatevalue(moment(startDatevalue).add(1, 'h').format('MM/DD/YYYY hh:mm:ss a'));
+            setEndDatevalue(
+                convertDate('add', {
+                    date: startDatevalue,
+                    count: 1,
+                    key: 'h',
+                    format: 'MM/DD/YYYY hh:mm:ss a',
+                }) as string,
+            );
         }
     }, [startDatevalue]);
     return (
@@ -206,7 +223,7 @@ export const CreateEventForm = (props) => {
                                             className="textarea-wrapper"
                                             placeholder="Add event description"
                                             multiline
-                                            fullWidth
+                                            // fullWidth
                                             autoComplete="off"
                                             disabled={props.isViewEvent}
                                         />

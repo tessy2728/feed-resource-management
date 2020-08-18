@@ -13,7 +13,7 @@ import UserProject from '../User-Project/component';
 import UserDetail from '../User-Details/component';
 import { PaginationConstant } from '../../core/utils/paginationConstant';
 import { BENCHSTATUS } from '../../core/utils/selectFilter';
-import { DASHBOARD_COLOURS } from '../../core/utils/tagColors';
+import { DASHBOARD_COLOURS } from '../../core/config/tagColors';
 import { Roles } from '../../components/PrivateRoutes/roles';
 
 const Projects = (props) => {
