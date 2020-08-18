@@ -16,6 +16,10 @@ export const BenchFilterSelect = [
         label: 'Benched',
     },
     {
+        value: 'booked',
+        label: 'Booked',
+    },
+    {
         value: 'all',
         label: 'All',
     },
@@ -26,6 +30,7 @@ export const BENCHSTATUS = {
     billable: 'Billable',
     nonBillable: 'Shadow',
     unallocated: 'Bench',
+    booked: 'Booked'
 }
 
 
@@ -85,5 +90,55 @@ export const ProjectTypeFilter = [
         value: 'all',
         label: 'All',
     },
+    {
+        value: 'upcoming',
+        label: 'Upcoming'
+    }
+];
 
+export const componentStatusFilter = [
+    {
+        value: '',
+        label: 'Status',
+    },
+    {
+        value: 'To Do',
+        label: 'To Do',
+    },
+    {
+        value: 'Documentation',
+        label: 'Documentation',
+    },
+    {
+        value: 'Development',
+        label: 'Development',
+    },
+    {
+        value: 'Dev complete',
+        label: 'Dev complete',
+    },
+    {
+        value: 'Dev testing',
+        label: 'Dev testing',
+    },
+    {
+        value: 'Code review',
+        label: 'Code review',
+    },
+    {
+        value: 'QAT',
+        label: 'QAT',
+    },
+    {
+        value: 'Dev rework',
+        label: 'Dev rework',
+    },
+    {
+        value: 'Ready to release',
+        label: 'Ready to release',
+    },
+    {
+        value: 'Released',
+        label: 'Released',
+    },
 ];

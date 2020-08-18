@@ -3,6 +3,7 @@ export interface DefaultStore {
     toaster: any;
     auth: any;
     userCrud: any;
+    componentCrud: any;
     projectCrud: any;
     dashboard: any;
     calendar: any;

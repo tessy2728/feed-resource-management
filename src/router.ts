@@ -5,6 +5,7 @@ import Users from './pages/Users/UserListing';
 import InvoiceGenerator from './pages/Invoice Trcker/component';
 import Calendar from './pages/Calendar';
 import { Roles } from './components/PrivateRoutes/roles';
+import Components from './pages/Components';
 // import Icons from "./views/Icons";
 // import Typography from "./views/Typography";
 // import TableList from "./views/TableList";
@@ -33,6 +34,14 @@ const dashRoutes = [
         name: 'Projects',
         icon: 'location_map-big',
         component: Projects,
+        layout: '/home',
+        role: [Roles.Admin, Roles.Manager, Roles.User],
+    },
+    {
+        path: '/components',
+        name: 'Components',
+        icon: 'design-2_ruler-pencil',
+        component: Components,
         layout: '/home',
         role: [Roles.Admin, Roles.Manager, Roles.User],
     },

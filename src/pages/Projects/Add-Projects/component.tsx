@@ -7,6 +7,7 @@ import AutoComplete from '../../../components/AutoComplete/Component';
 import AutoCompleteChip from '../../../components/AutoCompleteTags/component';
 import { useDispatch } from 'react-redux';
 import { addProjectfuntion, editProject } from '../../../slices/addProjectSlice';
+import Dialog from '../../../components/Popup/Popup';
 import get from 'lodash/get';
 
 const useStyles = makeStyles((theme) => ({
@@ -20,7 +21,7 @@ const useStyles = makeStyles((theme) => ({
         borderRadius: '5px',
         color: 'black',
         fontSize: '1rem',
-        minWidth: '10rem',
+        minWidth: '8rem',
         fontWeight: 500,
         margin: '0',
         padding: '10px 22px',
@@ -41,6 +42,7 @@ const useStyles = makeStyles((theme) => ({
 const ValidationSchema = Yup.object().shape({
     projectName: Yup.string().trim().min(2, 'Too Short!').max(50, 'Too Long!').required('Required'),
     projectType: Yup.string().required('Type Required'),
+    projectStatus: Yup.string().required('Type Required'),
     details: Yup.string().required('Details Required'),
     resources: Yup.array().of(
         Yup.object().shape({
@@ -55,6 +57,7 @@ const FriendList = (props) => {
     const dispatch = useDispatch();
     const formRef = useRef() as any;
     const [selectedType, setSelectedType] = useState('');
+    const [selectedStatus, setSelectedStatus] = useState('active');
     const [buttonClicked, setButtonClicked] = useState(false);
     const [submitted, setSubmitted] = useState(false);
     const [edit, setEdit] = useState(false);
@@ -63,6 +66,7 @@ const FriendList = (props) => {
     const [initialValues, setInitialValues] = useState({
         projectName: '',
         projectType: 'TM',
+        projectStatus: 'active',
         details: '',
         technology: [],
         resources: [] as any,
@@ -71,7 +75,8 @@ const FriendList = (props) => {
     const [newResource, setnewResource]: any = useState([]);
     const [editResource, seteditResource]: any = useState([]);
     const [removeTag, setRemoveTag]: any = useState([]);
-
+    const [open, setOpen] = useState(false);
+    const [valueToBeDeleted, setValueToBeDeleted] = useState({});
     useEffect(() => {
         if (props.submitted) {
             if (formRef.current) {
@@ -86,6 +91,9 @@ const FriendList = (props) => {
         if (props.edit && props.initialState.id) {
             setEdit(true);
             setInitialValues(props.initialState);
+            if (props.initialState.projectStatus) {
+                setSelectedStatus(props.initialState.projectStatus);
+            }
         }
     }, [props.initialState]);
 
@@ -94,12 +102,27 @@ const FriendList = (props) => {
             setRemoveResources([...removeResource, item.userId]);
         }
     };
+    const submit = () => {
+        togglePopup(false);
+        addRemoved(valueToBeDeleted);
+    };
+    const togglePopup = (value) => {
+        setOpen(value);
+    };
 
     const handleSelectChange = (e) => {
         if (e.target.value === 'TM') {
             setSelectedType('TM');
         } else if (e.target.value === 'FC') {
             setSelectedType('FC');
+        }
+    };
+
+    const handleSelectStatusChange = (e) => {
+        if (e.target.value === 'active') {
+            setSelectedStatus('active');
+        } else if (e.target.value === 'upcoming') {
+            setSelectedStatus('upcoming');
         }
     };
 
@@ -159,7 +182,10 @@ const FriendList = (props) => {
         if (editResource.length) {
             values.editResource = editResource;
         }
-        const { resources, createdAt, createdBy, updatedAt, id, isActive, projectStatus, technology, ...data } = values;
+        if (selectedStatus) {
+            values.projectStatus = selectedStatus;
+        }
+        const { resources, createdAt, createdBy, id, isActive, technology, updatedAt, ...data } = values;
         return data;
     };
 
@@ -197,7 +223,7 @@ const FriendList = (props) => {
                         if (tagItem.id) {
                             const { createdAt, isActive, ...data } = tagItem;
                             tagValues.push(data.tag);
-                            existingTagValues.push(data);
+                            existingTagValues.push({ id: data.id, tag: data.tag });
                         } else {
                             tagValues.push(tagItem);
                         }
@@ -206,7 +232,7 @@ const FriendList = (props) => {
                     if (tagItem.id) {
                         const { createdAt, isActive, ...data } = tagItem;
                         tagValues.push(data.tag);
-                        existingTagValues.push(data);
+                        existingTagValues.push({ id: data.id, tag: data.tag });
                     } else {
                         tagValues.push(tagItem);
                     }
@@ -245,15 +271,18 @@ const FriendList = (props) => {
                                     return (
                                         <div className="modal-body-content">
                                             <div className="row">
-                                                <div className="col-6 col-xs-12">
+                                                <div className="col-5 col-xs-12">
                                                     <label>Name</label>
                                                 </div>
                                                 <div className="col-3 col-xs-12">
                                                     <label>Type</label>
                                                 </div>
+                                                <div className="col-2 col-xs-12">
+                                                    <label>Status</label>
+                                                </div>
                                             </div>
                                             <div className="row">
-                                                <div className="col-6 col-xs-12">
+                                                <div className="col-5 col-xs-12">
                                                     <Field
                                                         type="text"
                                                         placeholder="Name"
@@ -287,20 +316,51 @@ const FriendList = (props) => {
                                                         <option value="FC">Fixed Cost</option>
                                                     </Field>
                                                 </div>
-                                                <div className="col-3">
+                                                <div className="col-2 col-xs-12">
+                                                    <Field
+                                                        as="select"
+                                                        className={
+                                                            errors.projectStatus && submitted
+                                                                ? 'input-danger mySelect'
+                                                                : 'mySelect'
+                                                        }
+                                                        placeholder="Select Status"
+                                                        value={values.projectStatus}
+                                                        onChange={(e) => {
+                                                            handleChange(e);
+                                                            handleSelectStatusChange(e);
+                                                        }}
+                                                        name="projectStatus"
+                                                    >
+                                                        <option value="" disabled>
+                                                            Select Status
+                                                        </option>
+                                                        <option value="active">Active</option>
+                                                        <option value="upcoming">Upcoming</option>
+                                                    </Field>
+                                                </div>
+                                                <div className="col-2.5">
                                                     <div>
                                                         <button
                                                             type="button"
                                                             className={classes.btn_add + ' btn_add'}
                                                             onClick={() => {
-                                                                arrayHelpers.push({
-                                                                    userId: '',
-                                                                    userType: 'billable',
-                                                                });
+                                                                if (selectedStatus === 'active') {
+                                                                    arrayHelpers.unshift({
+                                                                        userId: '',
+                                                                        userType: 'billable',
+                                                                    });
+                                                                } else {
+                                                                    arrayHelpers.unshift({
+                                                                        userId: '',
+                                                                        userType: 'booked',
+                                                                    });
+                                                                }
+
                                                                 setButtonClicked(true);
                                                             }}
                                                         >
-                                                            Add Employees
+                                                            Add Employee
                                                         </button>
                                                     </div>
                                                 </div>
@@ -400,7 +460,7 @@ const FriendList = (props) => {
                                                                             }
                                                                         ></AutoComplete>
                                                                     </div>
-                                                                    {!props.view ? (
+                                                                    {selectedStatus === 'active' ? (
                                                                         <div className="col-3">
                                                                             <Field
                                                                                 type="hidden"
@@ -422,7 +482,28 @@ const FriendList = (props) => {
                                                                                 <option value="nonBillable">No</option>
                                                                             </Field>
                                                                         </div>
-                                                                    ) : null}
+                                                                    ) : (
+                                                                        <div className="col-3">
+                                                                            <Field
+                                                                                type="hidden"
+                                                                                as="select"
+                                                                                className={
+                                                                                    get(
+                                                                                        errors,
+                                                                                        `resources.${index}.userType`,
+                                                                                        // ['resources', index, 'userId'],
+                                                                                        false,
+                                                                                    ) && submitted
+                                                                                        ? 'input-danger mySelect'
+                                                                                        : 'mySelect'
+                                                                                }
+                                                                                placeholder="Billable"
+                                                                                name={`resources[${index}].userType`}
+                                                                            >
+                                                                                <option value="booked">Booking</option>
+                                                                            </Field>
+                                                                        </div>
+                                                                    )}
                                                                     {!props.view ? (
                                                                         <div className="col-3">
                                                                             <div className="">
@@ -435,6 +516,7 @@ const FriendList = (props) => {
                                                                                         addRemoved(
                                                                                             values.resources[index],
                                                                                         );
+                                                                                        togglePopup(true);
                                                                                         arrayHelpers.remove(index);
                                                                                     }}
                                                                                 >
@@ -461,6 +543,19 @@ const FriendList = (props) => {
                     </Form>
                 )}
             </Formik>
+            {
+                <Dialog
+                    state={open}
+                    toggleDialogBox={togglePopup}
+                    heading="Delete Confirmation"
+                    showSave
+                    btnText="Delete"
+                    handleSubmit={submit}
+                    width="xs"
+                >
+                    Do you really want to delete the employee?
+                </Dialog>
+            }
         </React.Fragment>
     );
 };

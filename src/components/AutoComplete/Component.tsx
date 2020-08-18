@@ -90,16 +90,20 @@ const Asynchronous = (props) => {
             // getOptionLabel={(option) => option.fullName}
             options={options}
             loading={loading}
-            onChange={(event, val) => {
+            onChange={(event, val, reason) => {
                 if (val && val.id) {
                     handleChange(val);
                     props.onChange(val);
+                }
+                // To reset variable value on pressing the clear icon.
+                if (props.resetOnClear && reason === 'clear') {
+                    props.onChange(initailValue);
                 }
             }}
             value={initailValue}
             renderInput={(params) => (
                 <TextField
-                    className={'TextField ' + (props.errors ? 'input-danger' : '')}
+                    className={'TextField ' + (props.errors ? 'input-danger ' : '' + props.styleClass)}
                     {...params}
                     fullWidth
                     placeholder={props.placeholder ?? 'Resource Name'}

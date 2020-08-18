@@ -100,7 +100,7 @@ const CustomPaginationActionsTable = (props) => {
     const totalCount = props.totalCount;
     const classes = useStyles2();
     const { page, setPage, tableData } = props;
-    const [rowsPerPage, setRowsPerPage] = React.useState(PaginationConstant.user);
+    const [rowsPerPage, setRowsPerPage] = React.useState(props.paginationConstant || PaginationConstant.user);
     const emptyRows = rowsPerPage - Math.min(rowsPerPage, tableData.length - page * rowsPerPage);
     const rows =
         rowsPerPage > 0 && tableData.length > 0
@@ -336,11 +336,119 @@ const CustomPaginationActionsTable = (props) => {
                                                 ) : null}
                                             </>
                                         ) : null}
+                                        {props.isComponent ? (
+                                            <>
+                                                <div className="large-devices">
+                                                    <button
+                                                        type="button"
+                                                        title="View Details"
+                                                        className={classes.btn_icon + ' btn-mini-info'}
+                                                        onClick={() => props.gotoDetails && props.gotoDetails(row)}
+                                                    >
+                                                        <InfoIcon className="deleteIcon"></InfoIcon>
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        title="Add Notes"
+                                                        className={classes.btn_icon + ' btn-mini-primary'}
+                                                        onClick={() => props.addNotes(row)}
+                                                    >
+                                                        <AddIcon className="editIcon"></AddIcon>
+                                                    </button>
+                                                    {showButtons ||
+                                                    row.owner.email === profileData.email ||
+                                                    row.assignee.email === profileData.email ? (
+                                                        <button
+                                                            title="Edit"
+                                                            type="button"
+                                                            className={classes.btn_icon + ' btn-mini-primary'}
+                                                            onClick={() => props.editModal(row)}
+                                                        >
+                                                            <EditIcon className="editIcon"></EditIcon>
+                                                        </button>
+                                                    ) : null}
+                                                    {showButtons ||
+                                                    row.owner.email === profileData.email ||
+                                                    row.assignee.email === profileData.email ? (
+                                                        <button
+                                                            title="Delete"
+                                                            type="button"
+                                                            className={classes.btn_icon + ' btn-mini-secondary'}
+                                                            onClick={() => props.deleteModal(row)}
+                                                        >
+                                                            <DeleteIcon className="deleteIcon"></DeleteIcon>
+                                                        </button>
+                                                    ) : null}
+                                                </div>
+
+                                                <div className="small-device">
+                                                    <MoreVertIcon
+                                                        onClick={(event) => handleClick(event, row.id)}
+                                                        style={{ cursor: 'pointer' }}
+                                                    ></MoreVertIcon>
+                                                    <Menu
+                                                        id="simple-menu"
+                                                        anchorEl={anchorEl}
+                                                        keepMounted
+                                                        open={id === row.id}
+                                                        onClose={handleClose}
+                                                        className="menu"
+                                                    >
+                                                        <MenuItem
+                                                            onClick={() => {
+                                                                handleClose();
+                                                                props.gotoDetails && props.gotoDetails(row);
+                                                            }}
+                                                        >
+                                                            View Details
+                                                        </MenuItem>
+                                                        <MenuItem
+                                                            onClick={() => {
+                                                                handleClose();
+                                                                props.addNotes(row);
+                                                            }}
+                                                        >
+                                                            Add Notes
+                                                        </MenuItem>
+                                                        {showButtons ||
+                                                        row.owner.email === profileData.email ||
+                                                        row.assignee.email === profileData.email ? (
+                                                            <MenuItem
+                                                                onClick={() => {
+                                                                    handleClose();
+                                                                    props.editModal(row);
+                                                                }}
+                                                            >
+                                                                Edit
+                                                            </MenuItem>
+                                                        ) : null}
+                                                        {showButtons ||
+                                                        row.owner.email === profileData.email ||
+                                                        row.assignee.email === profileData.email ? (
+                                                            <MenuItem
+                                                                onClick={() => {
+                                                                    handleClose();
+                                                                    props.deleteModal(row);
+                                                                }}
+                                                            >
+                                                                Delete
+                                                            </MenuItem>
+                                                        ) : null}
+                                                    </Menu>
+                                                </div>
+                                            </>
+                                        ) : null}
                                     </div>
                                 );
                                 return (
                                     <TableRow key={row.id}>
                                         {props.tableheader.map((itemHeader, index) => {
+                                            let cellData = '';
+                                            if (itemHeader.label === 'Owner') {
+                                                cellData = row[itemHeader.key].fullName;
+                                            } else {
+                                                cellData = row[itemHeader.key];
+                                            }
                                             return (
                                                 <TableCell
                                                     className={
@@ -350,22 +458,35 @@ const CustomPaginationActionsTable = (props) => {
                                                     key={`${row.id} ${String(index)}`}
                                                 >
                                                     {' '}
-                                                    {itemHeader.label === 'Technologies'
-                                                        ? row[itemHeader.key].split(',').map((item, index) => {
-                                                              return (
-                                                                  <span
-                                                                      key={index}
-                                                                      className="skills"
-                                                                      style={{
-                                                                          marginLeft: '3px',
-                                                                          backgroundColor: colours[item],
-                                                                      }}
-                                                                  >
-                                                                      {item}
-                                                                  </span>
-                                                              );
-                                                          })
-                                                        : row[itemHeader.key]}
+                                                    {itemHeader.label === 'Technologies' ? (
+                                                        row[itemHeader.key].split(',').map((item, index) => {
+                                                            return (
+                                                                <span
+                                                                    key={index}
+                                                                    className="skills"
+                                                                    style={{
+                                                                        marginLeft: '3px',
+                                                                        backgroundColor: colours[item],
+                                                                    }}
+                                                                >
+                                                                    {item}
+                                                                </span>
+                                                            );
+                                                        })
+                                                    ) : itemHeader.label === 'Technology' ? (
+                                                        <span
+                                                            key={index}
+                                                            className="skills"
+                                                            style={{
+                                                                marginLeft: '3px',
+                                                                backgroundColor: colours[row[itemHeader.key].tag],
+                                                            }}
+                                                        >
+                                                            {row[itemHeader.key].tag}
+                                                        </span>
+                                                    ) : (
+                                                        cellData
+                                                    )}
                                                 </TableCell>
                                             );
                                         })}

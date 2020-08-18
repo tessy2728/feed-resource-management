@@ -23,6 +23,7 @@ export const DASHBOARD_COLOURS = {
         primary: 'rgb(230, 57, 70)',
         light: 'rgb(230, 57, 70, 0.3)',
     },
+    Booked: 'rgb(214, 65, 6)',
     users: {
         primary: 'rgb(69, 73, 74)',
         light: 'rgb(69, 73, 74, 0.3)',

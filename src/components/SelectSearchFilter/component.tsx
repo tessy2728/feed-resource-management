@@ -15,7 +15,7 @@ const selectSearchFilter = (props) => {
                         {props.searchTag(item.map(e => e.tag ? e.tag: e))}
                     }}
                     classTag='tags-filter'
-                    tagPlaceHolder="Filter skills"
+                    tagPlaceHolder={props.placeholder || "Filter skills"}
                     clear
                     onDelete={deleteMethod}
                     value={props.skillValue}

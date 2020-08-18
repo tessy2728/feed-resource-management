@@ -114,6 +114,9 @@ select:disabled {
 .deleteIcon {
     color: rgb(50, 118, 177);
 }
+.notesIcon {
+    color: rgb(98, 141, 173);
+}
 
 .btn-mini-primary {
     border: 1px solid #283144;
@@ -190,6 +193,7 @@ label {
     .MuiInputBase-root {
         font-size: 0.9rem;
         color: rgb(70, 132, 186) !important;
+        font-weight: 600 !important;
     }
 }
 .MuiInput-underline:before {
@@ -326,4 +330,17 @@ circle {
 .detail-project {
     display: flex;
     align-items: center;
+}
+
+.link:link {
+    color: blue;
+}
+  
+.link:hover {
+    color: blue;
+    text-decoration: underline;
+}
+
+.error-message {
+    color: red;
 }

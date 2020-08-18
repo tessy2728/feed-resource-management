@@ -100,6 +100,13 @@ export const Layout = styled.div`
         align-items: center;
     }
 
+    .autocomplete-search {
+        margin-right: 8px;
+        padding: 5px 5px !important;
+        border-radius: 5px !important;
+        width: 13rem !important;
+    }
+
     @media (max-width: 1368px) {
         .search-container {
             width: 11rem;
