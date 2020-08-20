@@ -13,7 +13,7 @@ import AccountBoxIcon from '@material-ui/icons/AccountBox';
 import TodayIcon from '@material-ui/icons/Today';
 import QuestionAnswerRoundedIcon from '@material-ui/icons/QuestionAnswerRounded';
 
-import { colours } from '../../../core/utils/tagColors';
+import { colours } from '../../../core/config/tagColors';
 
 interface ComponentDetailsProps {
     initialState: any;
