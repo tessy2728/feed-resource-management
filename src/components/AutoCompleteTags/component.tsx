@@ -81,7 +81,7 @@ const Asynchronous = (props) => {
     return (
         <Autocomplete
             multiple
-            disableClearable={props.clear}
+            disableClearable={props.clear || props.disableClearable}
             limitTags={props.clear ? 1 : 10}
             onInputChange={onChangeHandle}
             getOptionLabel={(option: any) => (option.tag ? option.tag : option.skill ? option.skill : option)}

@@ -148,6 +148,7 @@ export const CreateEventForm = (props) => {
                                         }}
                                         multiple
                                         disabled={props.isViewEvent}
+                                        disableClearable={true}
                                         value={event?.group ?? groupValue}
                                         name="groups"
                                         listType="group"
