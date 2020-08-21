@@ -66,7 +66,8 @@ export const CreateEventFormLayout = styled.section`
         border-right: 0 !important;
         color: ${CALENDAR_COLOURS.black} !important;
         input {
-            color: ${CALENDAR_COLOURS.black} !important;
+            //color: ${CALENDAR_COLOURS.black} !important;
+            color: rgba(51, 51, 51, 0.8) !important;
         }
         .MuiChip-deleteIcon {
             height: 16px;
@@ -91,6 +92,9 @@ export const CreateEventFormLayout = styled.section`
     }
     .participant-error {
         margin-left: 34px;
+    }
+    .invities .MuiAutocomplete-clearIndicator {
+        display: none;
     }
 `;
 

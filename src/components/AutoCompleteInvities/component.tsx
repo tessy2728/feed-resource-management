@@ -88,16 +88,17 @@ const Asynchronous = (props) => {
         <Autocomplete
             multiple
             disableClearable={props.clear}
-            limitTags={props.clear ? 1 : 10}
+            limitTags={props.disabled ? -1 : 10}
             onInputChange={onChangeHandle}
             fullWidth
+            className="invities"
             getOptionLabel={(option: any) => handleLabel(option)}
             options={[...initailValue, ...(props.options ?? options)]}
             filterSelectedOptions
             value={initailValue}
             inputValue={inputValue}
             disabled={props.disabled}
-            onChange={(event, val) => {
+            onChange={(event, val, reason) => {
                 if (val) {
                     const len = val.length;
                     if (len) {
@@ -114,7 +115,7 @@ const Asynchronous = (props) => {
                 return value.map((option: any, index: number) => (
                     <Chip
                         {...getTagProps({ index })}
-                        style={{ backgroundColor: '#fff', color: '#333' }}
+                        style={{ backgroundColor: '#fff', color: 'rgba(51, 51, 51, 0.8)' }}
                         onDelete={(e) => {
                             handleDelete(option);
                         }}

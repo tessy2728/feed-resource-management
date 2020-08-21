@@ -49,16 +49,8 @@ export const CreateEventForm = (props) => {
         details: event?.details ?? '',
         takenBy: event?.takenBy ?? '',
     });
-    const parseDateString = (value, originalValue) => {
-        console.log('value', value);
-        const parsedDate = isDate(originalValue)
-            ? originalValue
-            : parse(originalValue, 'dd/MM/yyyy hh:mm:ss aaaa', new Date());
-
-        console.log(originalValue);
-        console.log(parsedDate);
-        return parsedDate;
-    };
+    const parseDateString = (originalValue) =>
+        isDate(originalValue) ? originalValue : parse(originalValue, 'dd/MM/yyyy hh:mm:ss aaaa', new Date());
     const ValidationSchema = Yup.object().shape({
         title: Yup.string().required(validationText.requireTitle),
         type: Yup.string().required(validationText.requireType),
@@ -68,7 +60,6 @@ export const CreateEventForm = (props) => {
                 message: validationText.requireParticipant,
             });
         }),
-        //startTime: Yup.date().transform(parseDateString).min(new Date(), validationText.startDateText),
         startTime: Yup.date().min(new Date(), validationText.startDateText),
         endTime: Yup.date().when('startTime', (startTime, schema) => {
             return (
@@ -81,18 +72,6 @@ export const CreateEventForm = (props) => {
             then: Yup.string().required('This field is required now'),
             otherwise: Yup.string().notRequired(),
         }),
-        // endTime: Yup.date()
-        //     .transform(parseDateString)
-        //     .when('startTime', (startTime, schema) => {
-        //         console.log(startTime);
-        //         console.log();
-
-        //         return (
-        //             (parseDateString(startTime, startTime) &&
-        //                 schema.min(parseDateString(startTime, startTime), validationText.endDateText)) ||
-        //             schema.min(new Date(), validationText.endDateText)
-        //         );
-        //     }),
     });
 
     const skillset = useSelector((state: DefaultStore) => state.calendar.skillset);
@@ -103,14 +82,8 @@ export const CreateEventForm = (props) => {
             title: event?.title ?? '',
             type: event?.type ?? '',
             groups: event?.group ?? [],
-            startTime: event?.startTime ? parseDateString(event.startTime, event.startTime) : startDate,
-            endTime: event?.endTime ? parseDateString(event?.endTime, event?.endTime) : new Date(endDateTemp),
-            // startTime: event?.startTime
-            //     ? moment(event.startTime, 'MM/DD/YYYY hh:mm:ss a').format('DD/MM/YYYY hh:mm:ss a')
-            //     : startDate,
-            // endTime: event?.endTime
-            //     ? moment(event?.endTime, 'MM/DD/YYYY hh:mm:ss a').format('DD/MM/YYYY hh:mm:ss a')
-            //     : new Date(endDateTemp),
+            startTime: event?.startTime ? parseDateString(event.startTime) : startDate,
+            endTime: event?.endTime ? parseDateString(event?.endTime) : new Date(endDateTemp),
             invitees: event?.user ?? [],
             details: event?.details ?? '',
             takenBy: event?.takenBy ?? '',
@@ -137,7 +110,6 @@ export const CreateEventForm = (props) => {
         >
             {({ setFieldValue, errors, touched, values }) => {
                 values.endTime = endDatevalue;
-                console.log(errors);
                 return (
                     <Form name="Add event" method="post">
                         <MuiPickersUtilsProvider utils={DateFnsUtils}>
@@ -231,9 +203,9 @@ export const CreateEventForm = (props) => {
                                         <AutoComplete
                                             onChange={(values) => {
                                                 setParticipantValue(values);
-                                                const data = values.map((value) =>
-                                                    value.user ? value.user.id : value.id,
-                                                );
+                                                const data = values
+                                                    ? values.map((value) => (value.user ? value.user.id : value.id))
+                                                    : [];
                                                 setFieldValue('invitees', data);
                                             }}
                                             multiple
@@ -257,7 +229,6 @@ export const CreateEventForm = (props) => {
                                             className="textarea-wrapper"
                                             placeholder="Add event description"
                                             multiline
-                                            // fullWidth
                                             autoComplete="off"
                                             disabled={props.isViewEvent}
                                         />
