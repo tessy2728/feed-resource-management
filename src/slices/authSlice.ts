@@ -96,11 +96,13 @@ export const refresh = () => async (dispatch) => {
         return response;
     } catch (error) {
         dispatch(authFail(error));
-        dispatch(
-            showToaster({
-                message: 'Unable to sign in. Please try again.',
-            }),
-        );
+        if (error.message !== 'Request failed with status code 401') {
+            dispatch(
+                showToaster({
+                    message: 'Unable to sign in. Please try again.',
+                }),
+            );
+        }
         return error;
     }
 };
@@ -124,7 +126,9 @@ export const logoutEvent = () => async (dispatch) => {
     } catch (error) {
         dispatch(
             showToaster({
-                message: error.response?.data?.error?.message ? error.response?.data?.error?.message: error.response?.data?.message,
+                message: error.response?.data?.error?.message
+                    ? error.response?.data?.error?.message
+                    : error.response?.data?.message,
             }),
         );
     }

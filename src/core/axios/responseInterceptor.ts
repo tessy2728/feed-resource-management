@@ -1,5 +1,6 @@
 import { refresh } from '../../slices/authSlice';
 import { logoutInterceptor } from '../../slices/authSlice';
+import { showToaster } from '../../slices/toasterSlice';
 import store from '../../store/index';
 import axios from './index';
 
@@ -36,7 +37,7 @@ export const onResponseError = async (error) => {
     /* eslint-disable-next-line no-param-reassign */
     error.mesage = error.message;
     const { dispatch }: any = store;
-    if (error.response && error.response.status === 401 && !isRefreshing ) {
+    if (error.response && error.response.status === 401 && !isRefreshing) {
         try {
             isRefreshing = true;
             const resp = await dispatch(refresh());
@@ -48,6 +49,18 @@ export const onResponseError = async (error) => {
         }
         // localStorage.clear();
         // history.push('/login');
+    } else if (error.message === 'Network Error') {
+        dispatch(
+            showToaster({
+                message: error?.message,
+            }),
+        );
+    } else if (error.response.status === 401) {
+        dispatch(
+            showToaster({
+                message: 'session expired',
+            }),
+        );
     }
     return Promise.reject(error);
 };

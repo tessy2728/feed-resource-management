@@ -59,7 +59,7 @@ const dashboard = createSlice({
         getBenchedEmployeeSplitUpEnd(state, action) {
             state.benchedEmployeeSplitUpLoading = false;
             state.benchedEmployeeDesignationCount = action.payload;
-        }
+        },
     },
 });
 
@@ -77,15 +77,17 @@ export const getDashboardData = () => async (dispatch) => {
         dispatch(authStart());
         dispatch(getDashboardDataStart());
         const response = await axios.get('dashboard');
-        dispatch(getDashboardDataEnd(response.data));
+        dispatch(getDashboardDataEnd(response?.data));
         dispatch(authFinished());
     } catch (error) {
         dispatch(authFail(error));
-        dispatch(
-            showToaster({
-                message: 'Unable to fetch dashboard data. Please try again.',
-            }),
-        );
+        if (error.message !== 'Network Error' && error.message !== 'Request failed with status code 401') {
+            dispatch(
+                showToaster({
+                    message: 'Unable to fetch dashboard data. Please try again.',
+                }),
+            );
+        }
     }
 };
 
